@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Banner, Button, Card, EmptyState, Input, Screen, Section } from '../ui.jsx'
+import { BadgeCheck, CalendarClock, ChevronRight, Plus, TrendingUp, Users } from 'lucide-react'
+import { Badge, Banner, Button, Card, EmptyState, Input, Screen, Section, Stat, StatusBadge, cx } from '../ui.jsx'
 import { useNav } from '../nav.jsx'
 import { authService } from '../services/authService.js'
 
 const date = (value) => value ? new Date(value).toLocaleString() : '—'
+const shortDate = (value) => value ? new Date(value).toLocaleDateString() : '—'
 const message = (result) => result.message || 'Could not load this information. Try again.'
 
 function useResource(path) {
@@ -30,21 +32,132 @@ export function RemoteAgentHome() {
   const nav = useNav()
   const leads = useResource('/agent/leads')
   const performance = useResource('/agent/performance')
-  return <Screen title="Sales agent" subtitle="Your assigned prospective vendors">
-    <Result resource={leads} /><Result resource={performance} />
-    {performance.data && <div className="grid grid-cols-3 gap-2">{[
-      ['Leads', performance.data.totalLeads], ['Converted', performance.data.convertedLeads], ['Elapsed follow-ups', performance.data.followUpActivitiesElapsed],
-    ].map(([label, value]) => <Card key={label}><p className="text-xs text-ink-500">{label}</p><p className="text-xl font-bold">{value}</p></Card>)}</div>}
-    <Button full onClick={() => nav.go('a_lead_new')}>Add prospective vendor</Button>
-    <Button full variant="secondary" onClick={() => nav.go('a_leads')}>View assigned leads</Button>
-    <Section title="Recent leads">{leads.data?.items?.slice(0, 5).map((lead) => <Card key={lead.id} onClick={() => nav.go('a_lead', { id: lead.id })}><b>{lead.businessName || lead.prospectName}</b><p className="text-xs text-ink-500">{lead.status}</p></Card>)}{leads.data?.items?.length === 0 && <EmptyState title="No assigned leads" />}</Section>
-  </Screen>
+  const items = leads.data?.items || []
+  const recentLeads = items.slice(0, 5)
+  const totalLeads = performance.data?.totalLeads ?? items.length
+  const convertedLeads = performance.data?.convertedLeads ?? 0
+  const elapsedFollowups = performance.data?.followUpActivitiesElapsed ?? 0
+  const conversionRate = totalLeads ? Math.round((convertedLeads / totalLeads) * 100) : 0
+  const health = [
+    ['Total leads', totalLeads, totalLeads ? 100 : 0, 'bg-emerald-500'],
+    ['Converted', convertedLeads, totalLeads ? Math.round((convertedLeads / totalLeads) * 100) : 0, 'bg-amber-400'],
+    ['Elapsed follow-ups', elapsedFollowups, totalLeads ? Math.min(100, Math.round((elapsedFollowups / totalLeads) * 100)) : 0, 'bg-rose-500'],
+  ]
+
+  return (
+    <Screen headerless pad={false}>
+      <div className="vv-admin-reference-dashboard vv-agent-reference-dashboard">
+        <div className="vv-admin-reference-heading">
+          <div>
+            <p>Your assigned prospective vendors</p>
+            <h1>Sales Dashboard</h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="green">Live</Badge>
+            <Button size="sm" variant="secondary" onClick={() => nav.go('a_leads')}>View assigned leads</Button>
+            <Button size="sm" icon={Plus} onClick={() => nav.go('a_lead_new')}>Add prospective vendor</Button>
+          </div>
+        </div>
+
+        {leads.error && <div className="mb-4"><Result resource={leads} /></div>}
+        {performance.error && <div className="mb-4"><Result resource={performance} /></div>}
+
+        <div className="vv-admin-reference-kpis">
+          <Stat label="Total leads" value={performance.loading && !performance.data ? '…' : totalLeads} icon={Users} tone="violet" caption="↗ Assigned to you" onClick={() => nav.go('a_leads')} />
+          <Stat label="Converted" value={performance.loading && !performance.data ? '…' : convertedLeads} icon={BadgeCheck} tone="rose" caption={`↗ ${conversionRate}% conversion`} onClick={() => nav.go('a_perf')} />
+          <Stat label="Elapsed follow-ups" value={performance.loading && !performance.data ? '…' : elapsedFollowups} icon={CalendarClock} tone="amber" caption="↗ Check follow-ups" onClick={() => nav.go('a_followups')} />
+          <Stat label="Workspace status" value="Live" icon={TrendingUp} tone="emerald" caption="↗ Assigned leads only" onClick={() => nav.go('a_perf')} />
+        </div>
+
+        <div className="vv-admin-reference-grid">
+          <Card className="vv-admin-reference-panel !p-0">
+            <div className="vv-admin-reference-panel-head">
+              <div>
+                <h2>Recent leads</h2>
+                <p>Latest assigned prospective vendors and status</p>
+              </div>
+              <Button size="sm" variant="secondary" onClick={() => nav.go('a_leads')}>View all</Button>
+            </div>
+            {recentLeads.length > 0 && (
+              <div className="vv-admin-reference-table-head">
+                <span>Prospect</span><span>Contact</span><span>Updated</span><span>Status</span>
+              </div>
+            )}
+            {recentLeads.map((lead) => (
+              <button type="button" key={lead.id} onClick={() => nav.go('a_lead', { id: lead.id })} className="vv-admin-reference-row">
+                <span className="truncate font-bold">{lead.businessName || lead.prospectName}</span>
+                <span className="truncate">{lead.prospectName}</span>
+                <span className="truncate">{shortDate(lead.updatedAt)}</span>
+                <StatusBadge s={lead.status} />
+              </button>
+            ))}
+            {leads.loading && !leads.data && (
+              <div className="px-5 py-8 text-sm text-ink-500">Loading assigned leads…</div>
+            )}
+            {!leads.loading && !leads.error && recentLeads.length === 0 && (
+              <EmptyState
+                icon={Users}
+                title="No assigned leads"
+                body="Add a prospective vendor to start tracking outreach."
+                action={<Button size="sm" icon={Plus} onClick={() => nav.go('a_lead_new')}>Add prospective vendor</Button>}
+              />
+            )}
+          </Card>
+
+          <div className="space-y-4">
+            <Card className="vv-admin-reference-panel">
+              <h2>Pipeline health</h2>
+              {health.map(([label, value, pct, color]) => (
+                <div key={label} className="mt-4">
+                  <div className="flex justify-between text-xs font-semibold text-ink-600">
+                    <span>{label}</span>
+                    <span>{performance.loading && !performance.data ? '…' : value}</span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink-100">
+                    <div className={cx('h-full rounded-full', color)} style={{ width: `${Math.max(pct, value ? 8 : 0)}%` }} />
+                  </div>
+                </div>
+              ))}
+            </Card>
+
+            <Card className="vv-admin-reference-panel">
+              <h2>Quick actions</h2>
+              <button type="button" onClick={() => nav.go('a_lead_new')} className="vv-admin-moderation-row text-amber-800">
+                <Plus size={16} />Add prospective vendor <ChevronRight size={15} />
+              </button>
+              <button type="button" onClick={() => nav.go('a_leads')} className="vv-admin-moderation-row text-rose-800">
+                <Users size={16} />View assigned leads <ChevronRight size={15} />
+              </button>
+              <button type="button" onClick={() => nav.go('a_followups')} className="vv-admin-moderation-row text-violet-800">
+                <CalendarClock size={16} />Check follow-ups <ChevronRight size={15} />
+              </button>
+            </Card>
+          </div>
+        </div>
+
+        <div className="vv-admin-reference-footer-stats">
+          <button type="button" onClick={() => nav.go('a_leads')}>
+            <b>{performance.loading && !performance.data ? '…' : totalLeads}</b>
+            <span>Assigned leads</span>
+          </button>
+          <button type="button" onClick={() => nav.go('a_perf')}>
+            <b>{performance.loading && !performance.data ? '…' : convertedLeads}</b>
+            <span>Converted vendors</span>
+          </button>
+          <button type="button" onClick={() => nav.go('a_followups')}>
+            <b>{performance.loading && !performance.data ? '…' : elapsedFollowups}</b>
+            <span>Elapsed follow-ups</span>
+          </button>
+        </div>
+      </div>
+    </Screen>
+  )
 }
 
 export function RemoteAgentLeads() {
   const nav = useNav()
   const leads = useResource('/agent/leads')
-  return <Screen title="Assigned leads" right={<Button size="sm" onClick={() => nav.go('a_lead_new')}>Add</Button>}>
+  return <Screen title="Assigned leads" back={false} right={<Button size="sm" onClick={() => nav.go('a_lead_new')}>Add</Button>}>
     <Result resource={leads} />
     {leads.data?.items?.map((lead) => <Card key={lead.id} onClick={() => nav.go('a_lead', { id: lead.id })}>
       <b>{lead.businessName || lead.prospectName}</b><p className="text-sm">{lead.prospectName} · {lead.status}</p>
@@ -129,7 +242,7 @@ export function RemoteAgentLogActivity({ params = {} }) {
 export function RemoteAgentFollowups() {
   const nav = useNav()
   const leads = useResource('/agent/leads')
-  return <Screen title="Follow-ups" subtitle="Open a lead to see and log follow-up activity">
+  return <Screen title="Follow-ups" subtitle="Open a lead to see and log follow-up activity" back={false}>
     <Result resource={leads} />
     {leads.data?.items?.map((lead) => <Card key={lead.id} onClick={() => nav.go('a_lead', { id: lead.id })}><b>{lead.businessName || lead.prospectName}</b><p className="text-xs text-ink-500">{lead.status}</p></Card>)}
     {leads.data?.items?.length === 0 && <EmptyState title="No leads yet" />}
@@ -138,7 +251,7 @@ export function RemoteAgentFollowups() {
 
 export function RemoteAgentPerformance() {
   const performance = useResource('/agent/performance')
-  return <Screen title="Performance" subtitle="Your assigned leads only">
+  return <Screen title="Performance" subtitle="Your assigned leads only" back={false}>
     <Result resource={performance} />
     {performance.data && <>
       <Card><b>Total leads</b><p className="text-2xl font-bold">{performance.data.totalLeads}</p></Card>
