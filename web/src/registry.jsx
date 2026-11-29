@@ -122,7 +122,7 @@ export const SCREENS = Object.fromEntries([
   R('ad_more', AD.AdminMore, 'admin', 'More', ['FR-02'], { tab: true }),
   R('ad_analytics', AD.AdminReports, 'admin', 'Analytics', ['FR-13']),
   R('ad_customers', AD.UsersScreen, 'admin', 'Customers', ['FR-02'], { defaultParams: { role: 'Customer' } }),
-  R('ad_coupons', AD.AdminSettings, 'admin', 'Coupons', ['FR-14']),
+  R('ad_coupons', AD.AdminCoupons, 'admin', 'Coupons', ['FR-14']),
 
   // ---- Phase 1 sync screens (docs/03-mockup-sync-matrix.md) ----
   R('acct_state', ACC.AccountState, 'shared', 'Account status'),

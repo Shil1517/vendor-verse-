@@ -53,11 +53,13 @@ export function RemoteVendorProfile({ params = {} }) {
     <div className="vv-remote-vendor-page">
       <div className="vv-remote-vendor-inner">
         <section className="vv-remote-vendor-hero" aria-labelledby="vendor-name">
-          <span className="vv-remote-vendor-eyebrow">Vendor profile</span>
+          <div className="vv-remote-vendor-identity">
           <div className="vv-remote-vendor-avatar" aria-hidden="true">{v.name?.trim().charAt(0).toUpperCase() || 'V'}</div>
+          <div className="vv-remote-vendor-identity-copy"><span className="vv-remote-vendor-eyebrow">Vendor profile</span>
           <h1 id="vendor-name">{v.name}</h1>
           <p className="vv-remote-vendor-role">{roles.join(' · ') || 'Marketplace vendor'}</p>
           {v.description && <p className="vv-remote-vendor-description">{v.description}</p>}
+          </div></div>
           <div className="vv-remote-vendor-action">
             {failure && <Banner tone="red" title="Could not message vendor">{failure}</Banner>}
             {v.seeded ? (

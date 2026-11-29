@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ShieldCheck } from 'lucide-react'
 import { Banner, Button, Card, EmptyState, Input, Screen, Section } from '../ui.jsx'
 import { useNav } from '../nav.jsx'
 import { authService } from '../services/authService.js'
@@ -158,5 +159,10 @@ export function RemoteVendorReviews() {
 }
 
 export function RemoteTrustUnavailable({ title }) {
-  return <Screen title={title}><Banner tone="amber">This workflow is not available in the live API yet. Review moderation and vendor-target appeals still need backend support.</Banner></Screen>
+  if (title !== 'Review moderation') return <Screen title={title}><Banner tone="amber">This workflow is not available in the live API yet. Review moderation and vendor-target appeals still need backend support.</Banner></Screen>
+  return <Screen title={title} subtitle="Review and manage marketplace feedback" back={false} scrollClass="vv-verification-scroll vv-moderation-scroll">
+    <section className="vv-company-review-panel" aria-labelledby="moderation-title"><div className="vv-company-review-heading"><div><h2 id="moderation-title">Moderation queue</h2><p>Review moderation and vendor-target appeals</p></div><span>Unavailable</span></div>
+      <div className="vv-admin-reports-empty"><span className="vv-admin-report-icon"><ShieldCheck size={23} /></span><h3>Review moderation is not available yet</h3><p>The live API does not yet support review moderation or vendor-target appeals.</p></div>
+    </section>
+  </Screen>
 }
