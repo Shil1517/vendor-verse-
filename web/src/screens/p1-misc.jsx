@@ -194,17 +194,17 @@ export function CustomerDashboard() {
     { label: 'My reviews', icon: Star, to: 'c_reviews' },
     { label: 'Edit profile', subtitle: 'Name, photo and contact details', icon: UserRound, to: 'c_profile_edit' },
   ]
-  return <Page title="Dashboard" subtitle={me.name}>
+  return <Page title="Dashboard" subtitle={`Welcome back, ${me.name || 'Customer'}`} back={false} scrollClass="vv-customer-dashboard-scroll">
     <div className="vv-customer-dashboard">
-      <div className="vv-customer-dashboard-stats" aria-label="Account activity">
+      <section className="vv-cdash-activity"><div className="vv-cdash-section-head"><div><h2>Account activity</h2><p>Keep track of your requests and orders</p></div></div><div className="vv-customer-dashboard-stats" aria-label="Account activity">
         {metrics.map(({ label, value, icon: Icon, to }) => <Card key={label} onClick={() => nav.go(to)} className="vv-customer-dashboard-stat">
           <span className="vv-customer-dashboard-icon"><Icon size={20} aria-hidden="true" /></span>
           <span className="vv-customer-dashboard-stat-copy"><span>{label}</span><strong>{value}</strong></span>
           <ChevronRight size={18} className="vv-customer-dashboard-chevron" aria-hidden="true" />
         </Card>)}
-      </div>
-      <section className="vv-customer-dashboard-actions-section" aria-labelledby="customer-dashboard-actions">
-        <h2 id="customer-dashboard-actions">Quick actions</h2>
+      </div></section>
+      <section className="vv-customer-dashboard-actions-section vv-cdash-actions-panel" aria-labelledby="customer-dashboard-actions">
+        <div className="vv-cdash-section-head"><div><h2 id="customer-dashboard-actions">Quick actions</h2><p>Pick up where you left off</p></div></div>
         <div className="vv-customer-dashboard-actions">
           {actions.map(({ label, subtitle, icon: Icon, to }) => <Card key={label} onClick={() => nav.go(to)} className="vv-customer-dashboard-action">
             <span className="vv-customer-dashboard-icon"><Icon size={19} aria-hidden="true" /></span>
@@ -244,8 +244,8 @@ export function ConfigRegister() {
 export function Maintenance() {
   const { toast, addAudit } = useApp()
   const [m, setM] = useState({ on: false, force: false, min: '1.4.0' })
-  return <Page title="Maintenance and updates" subtitle="Maintenance screen and forced update" footer={<Button full onClick={() => { addAudit(`Maintenance ${m.on ? 'on' : 'off'}, force update ${m.force ? 'on' : 'off'}`, 'App availability', 'setting'); toast('Saved') }}>Save</Button>}>
-    <Card className="space-y-2"><Toggle label="Show maintenance screen" desc="Users see a calm page and a retry button" on={m.on} onChange={(v) => setM({ ...m, on: v })} /><Toggle label="Force update" desc="Block versions below the minimum" on={m.force} onChange={(v) => setM({ ...m, force: v })} /><Input label="Minimum version" value={m.min} onChange={(e) => setM({ ...m, min: e.target.value })} /></Card>
+  return <Page title="Maintenance and updates" subtitle="Manage service availability and minimum version" back={false} scrollClass="vv-verification-scroll vv-maintenance-scroll">
+    <Card className="vv-maintenance-panel space-y-2"><div className="vv-admin-roles-heading"><div><h2>Availability controls</h2><p>Configure maintenance and update requirements.</p></div></div><Toggle label="Show maintenance screen" desc="Users see a calm page and a retry button" on={m.on} onChange={(v) => setM({ ...m, on: v })} /><Toggle label="Force update" desc="Block versions below the minimum" on={m.force} onChange={(v) => setM({ ...m, force: v })} /><Input label="Minimum version" value={m.min} onChange={(e) => setM({ ...m, min: e.target.value })} /><div className="vv-maintenance-actions"><Button onClick={() => { addAudit(`Maintenance ${m.on ? 'on' : 'off'}, force update ${m.force ? 'on' : 'off'}`, 'App availability', 'setting'); toast('Saved') }}>Save changes</Button></div></Card>
     {m.on && <Banner tone="amber" title="Preview — maintenance">We are making VendorVerse better. Back shortly.</Banner>}
   </Page>
 }

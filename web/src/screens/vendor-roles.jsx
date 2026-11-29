@@ -177,23 +177,23 @@ export function AdminRoleReviews() {
   }
 
   return (
-    <Screen title="Vendor role reviews">
-      <div className="mx-auto w-full max-w-3xl space-y-3">
-        <Banner tone="blue">Each role is reviewed on its own. A reason is required and audited. A role is shown publicly only once it is verified.</Banner>
-        <Chips value={status} onChange={setStatus} options={[{ id: 'pending', label: 'Pending' }, { id: 'verified', label: 'Verified' }, { id: 'rejected', label: 'Rejected' }, { id: 'revoked', label: 'Revoked' }]} />
+    <Screen title="Vendor role reviews" subtitle="Review vendor roles and record decisions" back={false} scrollClass="vv-verification-scroll vv-role-review-scroll">
+      <div className="vv-role-review-content">
+        <div className="vv-verification-notice"><ShieldCheck size={18} /><div><strong>Role review</strong><p>Each role is reviewed separately. Decisions require a reason and are audited; only verified roles appear publicly.</p></div></div>
+        <div className="vv-verification-filters"><Chips scroll={false} value={status} onChange={setStatus} options={[{ id: 'pending', label: 'Pending' }, { id: 'verified', label: 'Verified' }, { id: 'rejected', label: 'Rejected' }, { id: 'revoked', label: 'Revoked' }]} /></div>
         {error && <Banner tone="red" title="Review request failed">{error}</Banner>}
         {loading && <p className="text-sm text-ink-500">Loading review queue…</p>}
-        <div className="space-y-3">
+        <div className="vv-verification-grid">
           {items.map((i) => (
-            <Card key={key(i)} className="space-y-2.5 !p-3.5">
-              <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-sm font-bold">{i.label}</p><p className="text-xs text-ink-500">{i.vendorName}</p></div><Badge tone={(STATE[i.status] || ['gray'])[0]}>{(STATE[i.status] || [0, i.status])[1]}</Badge></div>
-              <DocsNeeded docs={docsOf(i.code)} />
+            <Card key={key(i)} className="vv-verification-card vv-role-review-card">
+              <div className="vv-verification-card-head"><span className="vv-verification-avatar"><ShieldCheck size={19} /></span><div className="vv-verification-identity"><p>{i.label}</p><span>{i.vendorName}</span></div><Badge tone={(STATE[i.status] || ['gray'])[0]}>{(STATE[i.status] || [0, i.status])[1]}</Badge></div>
+              <div className="vv-role-review-docs"><span>Required documents</span><DocsNeeded docs={docsOf(i.code)} /></div>
               {i.reason && <p className="rounded-lg bg-ink-50 p-2 text-xs text-ink-600">Last decision: {i.reason}</p>}
               {['pending', 'verified'].includes(i.status) && <>
-                <Input textarea rows={2} label="Review reason" value={reasons[key(i)] || ''} onChange={(e) => setReasons((cur) => ({ ...cur, [key(i)]: e.target.value }))} />
-                <div className="flex gap-2">
-                  {i.status === 'pending' && <><Button size="sm" disabled={busy} onClick={() => decide(i, 'verified')}>Verify</Button><Button size="sm" variant="danger" disabled={busy} onClick={() => decide(i, 'rejected')}>Reject</Button></>}
-                  {i.status === 'verified' && <Button size="sm" variant="danger" disabled={busy} onClick={() => decide(i, 'revoked')}>Revoke</Button>}
+                <Input textarea rows={2} label="Review reason" placeholder="Add a reason for your decision" value={reasons[key(i)] || ''} onChange={(e) => setReasons((cur) => ({ ...cur, [key(i)]: e.target.value }))} />
+                <div className="vv-verification-actions">
+                  {i.status === 'pending' && <><Button size="sm" disabled={busy} onClick={() => decide(i, 'verified')}>Verify</Button><Button size="sm" variant="dangerSoft" disabled={busy} onClick={() => decide(i, 'rejected')}>Reject</Button></>}
+                  {i.status === 'verified' && <Button size="sm" variant="dangerSoft" disabled={busy} onClick={() => decide(i, 'revoked')}>Revoke</Button>}
                 </div>
               </>}
             </Card>
@@ -247,24 +247,16 @@ export function AdminRoleDefinitions() {
   }
 
   return (
-    <Screen title="Vendor roles catalogue">
-      <div className="mx-auto w-full max-w-3xl space-y-3">
-        <Banner tone="blue" title="Roles are configuration">A new kind of vendor is added here, not in code. Retiring a role stops new vendors picking it; vendors that already hold it keep it.</Banner>
+    <Screen title="Vendor roles catalogue" subtitle="Manage the roles available to vendors" back={false} scrollClass="vv-verification-scroll vv-role-catalogue-scroll">
+      <div className="vv-role-review-content">
+        <div className="vv-verification-notice"><Tag size={18} /><div><strong>Managing vendor roles</strong><p>Retired roles cannot be selected by new vendors. Vendors who already hold a role keep it.</p></div></div>
         {!remote && <Banner tone="amber" title="Backend not connected">This list is the mockup registry. Connect the backend to create or retire roles.</Banner>}
         {error && <Banner tone="red" title="Role request failed">{error}</Banner>}
         {loading && <p className="text-sm text-ink-500">Loading roles…</p>}
-        <div className="space-y-2.5">
-          {roles.map((r) => (
-            <Card key={r.code} className="space-y-1.5 !p-3.5">
-              <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-sm font-bold">{r.label}</p><p className="text-xs text-ink-500">{r.code}{r.offerType ? ` · ${OFFER[r.offerType]}` : ''}</p></div><Badge tone={r.isActive === false ? 'gray' : 'green'}>{r.isActive === false ? 'Retired' : 'Active'}</Badge></div>
-              <DocsNeeded docs={r.requiredDocuments} />
-              {remote && <Button size="sm" variant="secondary" disabled={busy} onClick={() => setActive(r, r.isActive === false)}>{r.isActive === false ? 'Restore' : 'Retire'}</Button>}
-            </Card>
-          ))}
-        </div>
+        <div className="vv-role-catalogue-layout">
         {remote && (
-          <Card className="space-y-3 !p-3.5">
-            <p className="flex items-center gap-1.5 text-sm font-bold"><Tag size={15} /> Add a role</p>
+          <Card className="vv-role-catalogue-create space-y-3">
+            <div className="vv-role-catalogue-create-heading"><span className="vv-verification-avatar"><Plus size={19} /></span><div><h2>Add a role</h2><p>Create a role vendors can select.</p></div></div>
             <Input label="Role name" value={f.label} onChange={(e) => setF({ ...f, label: e.target.value })} placeholder="e.g. Retailer" />
             <Input label="Code" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} placeholder="RETAILER" hint="Upper case letters, digits and underscores. It cannot change later." />
             <Select label="What it offers" value={f.offerType} onChange={(e) => setF({ ...f, offerType: e.target.value })} options={[{ value: '', label: 'Not decided' }, { value: 'products', label: 'Products' }, { value: 'services', label: 'Services' }]} />
@@ -272,6 +264,18 @@ export function AdminRoleDefinitions() {
             <Button full disabled={busy} onClick={create}>Create role</Button>
           </Card>
         )}
+        <section className="vv-role-catalogue-list"><div className="vv-role-catalogue-list-heading"><strong>Existing roles</strong><span>{roles.length} roles</span></div>
+        <div className="vv-role-catalogue-rows">
+          {roles.map((r) => (
+            <div key={r.code} className="vv-role-catalogue-row">
+              <div className="vv-role-catalogue-row-title"><div><strong>{r.label}</strong>{r.offerType && <small>{OFFER[r.offerType]}</small>}</div></div>
+              <div className="vv-role-catalogue-row-docs"><span>Required documents</span><DocsNeeded docs={r.requiredDocuments} /></div>
+              <Badge tone={r.isActive === false ? 'gray' : 'green'}>{r.isActive === false ? 'Retired' : 'Active'}</Badge>
+              {remote && <Button size="sm" variant="secondary" disabled={busy} onClick={() => setActive(r, r.isActive === false)}>{r.isActive === false ? 'Restore' : 'Retire'}</Button>}
+            </div>
+          ))}
+        </div></section>
+        </div>
       </div>
     </Screen>
   )

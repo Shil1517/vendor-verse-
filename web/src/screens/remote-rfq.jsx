@@ -114,7 +114,7 @@ export function RemoteActivity() {
     </div>
   )
   return (
-    <Screen title="Activity" back={false} pad={false}>
+    <Screen title="Activity" back={false} pad={false} scrollClass="vv-customer-activity-scroll">
       <ActivityTabs tabs={tabs} value={tab} onChange={setTab} />
       {tab === 'bookings' && <BookingRows state={bookings} detail="c_booking" empty="When you book a service it shows up here." />}
       {tab === 'rfqs' && (
@@ -330,8 +330,10 @@ export function RemoteRfqNew({ params = {} }) {
   }
 
   return (
-    <Screen title="Request quotation" subtitle="Structured request for eligible vendors" headerClass="bg-[#f8fbff]" bg="bg-[#f4efe6]" footer={<Button className="!border !border-[#d8cdbb] !bg-[#e7dfd1] !text-[#0e1b2c] hover:!border-[#0e1b2c] hover:!bg-[#0e1b2c] hover:!text-white" full size="lg" icon={Send} disabled={busy} onClick={submit}>{busy ? 'Sending…' : draftId ? 'Send draft RFQ' : 'Send RFQ'}</Button>}>
+    <Screen title="Request quotation" subtitle="Structured request for eligible vendors" headerClass="bg-[#f8fbff]" bg="bg-[#f6f8f9]" scrollClass="vv-rfq-form" footer={<Button className="!border !border-[#315f82] !bg-[#315f82] !text-white hover:!border-[#254b69] hover:!bg-[#254b69]" full size="lg" icon={Send} disabled={busy} onClick={submit}>{busy ? 'Sending…' : draftId ? 'Send draft RFQ' : 'Send RFQ'}</Button>}>
       {failure && <Banner tone="red" title="Could not send">{failure}</Banner>}
+      <div className="vv-rfq-intro"><span className="vv-rfq-intro-icon" aria-hidden="true"><Send size={20} /></span><div><h2>Tell us what you need</h2><p>Share a few details so vendors can prepare a relevant quote.</p></div></div>
+      <section className="vv-rfq-section"><div className="vv-rfq-section-heading"><span>01</span><div><h3>Request details</h3><p>Describe the product or service you are looking for.</p></div></div>
       <CategorySelect
         label="Category"
         required
@@ -344,14 +346,17 @@ export function RemoteRfqNew({ params = {} }) {
         }}
         options={[{ value: '', label: 'Choose a category' }, ...categoryOptions]}
       />
-      <Segmented value={f.kind} onChange={(v) => setF((x) => ({ ...x, kind: v }))} options={[{ id: 'service', label: 'Service' }, { id: 'goods', label: 'Goods' }]} />
+      <Segmented className="vv-rfq-kind" value={f.kind} onChange={(v) => setF((x) => ({ ...x, kind: v }))} options={[{ id: 'service', label: 'Service' }, { id: 'goods', label: 'Goods' }]} />
       <Input label="What do you need?" required placeholder="e.g. Repair kitchen pipe leak" value={f.title} onChange={set('title')} error={errs.title} />
       <Input label="Scope" required textarea placeholder="Describe the work or the items" value={f.scope} onChange={set('scope')} error={errs.scope} />
+      </section>
+      <section className="vv-rfq-section"><div className="vv-rfq-section-heading"><span>02</span><div><h3>Quantity and timing</h3><p>Add the details vendors need to plan their response.</p></div></div>
       <div className="flex gap-3"><Input label="Quantity" value={f.quantity} onChange={set('quantity')} /><Input label="Budget (optional)" value={f.budget} onChange={set('budget')} /></div>
       <div className="flex gap-3"><Input label="Timeline (optional)" value={f.timeline} onChange={set('timeline')} /><Input label="Quotes needed by" required type="date" min={new Date().toISOString().slice(0, 10)} value={f.deadline} onChange={set('deadline')} error={errs.deadline} /></div>
       {f.categoryId && usingRemoteVendors && vendors.length > 0 && (
         <Select label={f.kind === 'service' ? 'Book a specific listing' : 'For a specific listing (optional)'} hint="Picking a listing is what makes the accepted quote a booking on that listing (the vendor offers one of its time slots). It then goes only to that listing's vendor. Leave it empty to ask several vendors for a quote; what is created on acceptance then depends on the category." value={f.listingId} onChange={set('listingId')} options={[{ value: '', label: 'No specific listing' }, ...categoryListings.map((l) => ({ value: l.id, label: `${l.title} · ${l.vendor.name}` }))]} />
       )}
+      </section>
       <Card>
         <p className="text-sm font-bold">Who receives it</p>
         {!f.categoryId && <p className="mt-1 text-xs text-ink-500">Choose a category to see eligible vendors in {locale.city || 'your area'}.</p>}

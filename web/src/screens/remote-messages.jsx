@@ -53,11 +53,13 @@ export function RemoteVendorProfile({ params = {} }) {
     <div className="vv-remote-vendor-page">
       <div className="vv-remote-vendor-inner">
         <section className="vv-remote-vendor-hero" aria-labelledby="vendor-name">
-          <span className="vv-remote-vendor-eyebrow">Vendor profile</span>
+          <div className="vv-remote-vendor-identity">
           <div className="vv-remote-vendor-avatar" aria-hidden="true">{v.name?.trim().charAt(0).toUpperCase() || 'V'}</div>
+          <div className="vv-remote-vendor-identity-copy"><span className="vv-remote-vendor-eyebrow">Vendor profile</span>
           <h1 id="vendor-name">{v.name}</h1>
           <p className="vv-remote-vendor-role">{roles.join(' · ') || 'Marketplace vendor'}</p>
           {v.description && <p className="vv-remote-vendor-description">{v.description}</p>}
+          </div></div>
           <div className="vv-remote-vendor-action">
             {failure && <Banner tone="red" title="Could not message vendor">{failure}</Banner>}
             {v.seeded ? (
@@ -158,10 +160,10 @@ export function RemoteMessages() {
     )
   }
   const remoteList = state.data?.conversations || []
-  if (state.loading && !state.data && directoryThreads.length === 0) return <Screen title="Messages" back={false}><Loading variant="rows" /></Screen>
-  if (state.error && directoryThreads.length === 0) return <Screen title="Messages" back={false}><ErrorBox message={state.error} onRetry={state.reload} /></Screen>
+  if (state.loading && !state.data && directoryThreads.length === 0) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><Loading variant="rows" /></Screen>
+  if (state.error && directoryThreads.length === 0) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><ErrorBox message={state.error} onRetry={state.reload} /></Screen>
   const firstId = remoteList[0]?.id || directoryThreads[0]?.id
-  if (!firstId) return <Screen title="Messages" back={false}><EmptyState icon={MessageCircle} title="No conversations yet" body="Open a vendor profile to start one." /></Screen>
+  if (!firstId) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><EmptyState icon={MessageCircle} title="No conversations yet" body="Open a vendor profile to start one." /></Screen>
   return <RemoteChat params={{ id: firstId }} initialConversations={remoteList} />
 }
 

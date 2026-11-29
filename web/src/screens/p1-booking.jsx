@@ -190,7 +190,7 @@ export function WorkOrder({ params = {} }) {
 export function CustomerOrders() {
   const { orders, listings } = useApp()
   const nav = useNav()
-  return <Page title="Purchase orders" subtitle="Goods and supplier orders" headerClass="vv-purchase-orders-header" scrollClass="vv-purchase-orders-scroll" bg="bg-[#f8f5ee]">
+  return <Page title="Purchase orders" subtitle="Goods and supplier orders" back={false} headerClass="vv-purchase-orders-header" scrollClass="vv-purchase-orders-scroll vv-customer-orders-scroll" bg="bg-[#f8f5ee]">
     {orders.length === 0 ? <EmptyState icon={Package} title="No purchase orders" /> : <Group className="vv-purchase-order-list">{orders.map((o, i) => <ListRow key={o.id} icon={Package} title={`${o.id} · ${listings.find((l) => l.id === o.listingId)?.title || 'Order'}`} subtitle={`${o.qty} units · ${o.date}`} right={<StatusBadge s={o.status} className="vv-purchase-order-status" />} onClick={() => nav.go('c_order', { id: o.id })} last={i === orders.length - 1} />)}</Group>}
   </Page>
 }

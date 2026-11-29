@@ -123,7 +123,7 @@ export function RemoteOrders({ side = 'customer' }) {
   const orders = useLoad(load, [load])
   const detail = side === 'vendor' ? 'v_order' : 'c_order'
   return (
-    <Screen title="Purchase orders" subtitle={side === 'vendor' ? 'Orders placed with you' : 'Orders you placed'} headerClass="vv-purchase-orders-header" scrollClass="vv-purchase-orders-scroll" bg="bg-[#f8f5ee]">
+    <Screen title="Purchase orders" subtitle={side === 'vendor' ? 'Orders placed with you' : 'Orders you placed'} back={side !== 'customer'} headerClass="vv-purchase-orders-header" scrollClass={`vv-purchase-orders-scroll${side === 'customer' ? ' vv-customer-orders-scroll' : ''}`} bg="bg-[#f8f5ee]">
       {(orders.loading || (side === 'vendor' && mine.loading)) && !orders.data && <Loading variant="rows" />}
       {orders.error && <ErrorBox message={orders.error} onRetry={orders.reload} />}
       {orders.data && <OrderRows items={orders.data.purchaseOrders} detail={detail} empty={side === 'vendor' ? 'Orders from accepted goods quotes appear here.' : 'Accept a goods quote on an RFQ to create an order.'} />}

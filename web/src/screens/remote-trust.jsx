@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ShieldCheck } from 'lucide-react'
 import { Banner, Button, Card, EmptyState, Input, Screen, Section } from '../ui.jsx'
 import { useNav } from '../nav.jsx'
 import { authService } from '../services/authService.js'
@@ -63,7 +64,7 @@ export function RemoteWriteReview({ params = {} }) {
     setSaving(false)
     if (result.ok) nav.replace('c_reviews'); else setError(errorText(result))
   }
-  return <Screen title="Rate a vendor" footer={<Button full disabled={saving || !selected || rating < 1} onClick={submit}>Submit review</Button>}>
+  return <Screen title="Rate a vendor" back={false} scrollClass="vv-customer-review-scroll">
     <Banner tone="blue">Reviews are accepted only for your completed transactions. Each transaction can be reviewed once.</Banner>
     {eligible.loading && <Card>Loading eligible transactions…</Card>}{eligible.error && <Banner tone="red">{eligible.error}</Banner>}
     {eligible.items.length > 0 && <><label className="block text-sm font-semibold">Transaction<select className="mt-1 w-full rounded-xl border p-3" value={selected} onChange={(e) => setSelected(e.target.value)}>{eligible.items.map((item) => <option key={`${item.type}:${item.id}`} value={`${item.type}:${item.id}`}>{item.label}</option>)}</select></label>
@@ -72,6 +73,7 @@ export function RemoteWriteReview({ params = {} }) {
     </>}
     {!eligible.loading && !eligible.error && eligible.items.length === 0 && <EmptyState title="No eligible transaction yet" body="Complete a recorded booking, work order or purchase order first." />}
     {error && <Banner tone="red">{error}</Banner>}
+    <div className="vv-review-submit"><Button disabled={saving || !selected || rating < 1} onClick={submit}>Submit review</Button></div>
   </Screen>
 }
 
@@ -113,7 +115,7 @@ export function RemoteCases() {
   const nav = useNav()
   const reports = useGet('/me/reports')
   const cases = useGet('/me/cases')
-  return <Screen title="Support cases" right={<Button size="sm" onClick={() => nav.go('c_report')}>Report</Button>}>
+  return <Screen title="Support cases" back={false} scrollClass="vv-customer-cases-scroll" right={<Button size="sm" onClick={() => nav.go('c_report')}>Report</Button>}>
     <ReadState resource={reports} /><ReadState resource={cases} />
     <Section title="Cases">{cases.data?.items?.map((item) => <Card key={item.id} onClick={() => nav.go('c_case', { id: item.id })}><b>{item.subject}</b><p>{item.state}</p><p className="text-xs text-ink-500">{date(item.createdAt)}</p></Card>)}{cases.data?.items?.length === 0 && <EmptyState title="No cases yet" />}</Section>
     <Section title="Reports awaiting triage">{reports.data?.items?.filter((item) => !item.caseId).map((item) => <Card key={item.id}><b>{item.reason}</b><p className="text-xs text-ink-500">Submitted {date(item.createdAt)} · {item.targetType}</p></Card>)}{reports.data?.items?.filter((item) => !item.caseId).length === 0 && <p className="text-sm text-ink-500">No reports awaiting triage.</p>}</Section>
@@ -158,5 +160,10 @@ export function RemoteVendorReviews() {
 }
 
 export function RemoteTrustUnavailable({ title }) {
-  return <Screen title={title}><Banner tone="amber">This workflow is not available in the live API yet. Review moderation and vendor-target appeals still need backend support.</Banner></Screen>
+  if (title !== 'Review moderation') return <Screen title={title}><Banner tone="amber">This workflow is not available in the live API yet. Review moderation and vendor-target appeals still need backend support.</Banner></Screen>
+  return <Screen title={title} subtitle="Review and manage marketplace feedback" back={false} scrollClass="vv-verification-scroll vv-moderation-scroll">
+    <section className="vv-company-review-panel" aria-labelledby="moderation-title"><div className="vv-company-review-heading"><div><h2 id="moderation-title">Moderation queue</h2><p>Review moderation and vendor-target appeals</p></div><span>Unavailable</span></div>
+      <div className="vv-admin-reports-empty"><span className="vv-admin-report-icon"><ShieldCheck size={23} /></span><h3>Review moderation is not available yet</h3><p>The live API does not yet support review moderation or vendor-target appeals.</p></div>
+    </section>
+  </Screen>
 }

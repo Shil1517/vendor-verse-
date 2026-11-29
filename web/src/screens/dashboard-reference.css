@@ -773,3 +773,32 @@
   background: var(--vv-ws-top-bg);
   box-shadow: var(--vv-ws-top-shadow);
 }
+/* Align the admin search with the page content column. */
+@media (min-width: 1024px) {
+  .vv-admin-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] { display: flex; padding-inline: clamp(20px, 3vw, 40px); }
+  .vv-admin-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] > .vv-admin-header-search { flex: 0 1 440px; margin: 0; }
+  .vv-admin-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] > div:last-child { margin-left: auto; }
+}
+@media (min-width: 768px) {
+  .vv-admin-shell .vv-agent-sidebar.vv-admin-sidebar { padding-top: 0; }
+  .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-brand { box-sizing: border-box; height: 64px; min-height: 64px; margin-bottom: 4px; padding: 0 6px; border-bottom-color: #e0e9ee; }
+  .vv-admin-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] { box-sizing: border-box; height: 64px; }
+}
+@media (min-width: 1024px) {
+  .vv-admin-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] { padding-left: clamp(36px, 5vw, 68px); padding-right: clamp(36px, 5vw, 68px); }
+}
+/* Admin quick-jump menu */
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestions { top: calc(100% + 8px); overflow: hidden; border: 1px solid #dce8ee; border-radius: 14px; background: #fff; box-shadow: 0 14px 35px rgba(35,65,84,.14); }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestions-head { padding: 11px 14px; border-bottom: 1px solid #edf2f5; background: #f8fbfc; color: #718a99; font-size: 11px; font-weight: 700; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestions-list { display: grid; gap: 2px; max-height: min(320px, 45vh); overflow-y: auto; padding: 7px; scrollbar-width: thin; scrollbar-color: #c5d7df transparent; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestions-list::-webkit-scrollbar { width: 7px; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestions-list::-webkit-scrollbar-track { background: transparent; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestions-list::-webkit-scrollbar-thumb { border: 2px solid #fff; border-radius: 999px; background: #c5d7df; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestion-item { min-height: 48px; gap: 10px; padding: 7px 9px; border-radius: 9px; color: #294455; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestion-item:is(:hover, :focus-visible, .is-highlighted) { background: #eef5f8; color: #315f82; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestion-item:focus-visible { outline: 2px solid #8eb4c8; outline-offset: -2px; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestion-ico { width: 30px; height: 30px; border-radius: 8px; background: #eaf3f7; color: #315f82; }
+.vv-admin-main > header .vv-admin-header-search .vv-nav-suggestion-copy strong { color: #294455; font-size: 12px; }
+.vv-admin-main > header .vv-admin-header-search .vv-nav-suggestion-sub { color: #8297a4; font-size: 11px; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestion-meta { padding: 4px 8px; background: #f0f5f7; color: #718b9b; font-size: 10px; }
+.vv-admin-main > header .vv-admin-header-search .vv-mock-suggestion-arrow { color: #7898a9; }

@@ -237,10 +237,10 @@ export function RemoteCustomerDashboard() {
     [Star, 'My reviews', 'Ratings you have given', 'c_reviews'],
     [UserRound, 'Edit profile', 'Name, photo and contact details', 'c_profile_edit'],
   ]
-  return <Page title="Dashboard" subtitle={me?.name}>
+  return <Page title="Dashboard" subtitle={`Welcome back, ${me?.name || 'Customer'}`} back={false} scrollClass="vv-customer-dashboard-scroll">
     <div className="vv-cdash">
       {dash.error && <ErrorBox message={dash.error} onRetry={dash.reload} />}
-      {!dash.error && <section aria-label="Your activity" aria-busy={dash.loading && !d ? 'true' : undefined} className="vv-cdash-stats">
+      {!dash.error && <section className="vv-cdash-activity"><div className="vv-cdash-section-head"><div><h2>Account activity</h2><p>Keep track of your requests and orders</p></div></div><div aria-label="Your activity" aria-busy={dash.loading && !d ? 'true' : undefined} className="vv-cdash-stats">
         {CUSTOMER_STAT_ITEMS.map(({ key, label, icon: Icon, count, go }) => (
           <button key={key} type="button" onClick={() => go(nav)} className="vv-cdash-stat">
             <span className="vv-cdash-stat-icon"><Icon size={18} /></span>
@@ -248,9 +248,8 @@ export function RemoteCustomerDashboard() {
             <span className="vv-cdash-stat-label">{label}</span>
           </button>
         ))}
-      </section>}
-      <h2 className="vv-cdash-heading">Quick actions</h2>
-      <section className="vv-cdash-actions">
+      </div></section>}
+      <section className="vv-cdash-actions-panel"><div className="vv-cdash-section-head"><div><h2>Quick actions</h2><p>Pick up where you left off</p></div></div><div className="vv-cdash-actions">
         {actions.map(([Icon, title, desc, id]) => (
           <button key={id} type="button" onClick={() => nav.go(id)} className="vv-cdash-action">
             <span className="vv-cdash-action-icon"><Icon size={22} /></span>
@@ -258,7 +257,7 @@ export function RemoteCustomerDashboard() {
             <ChevronRight size={18} className="vv-cdash-action-arrow" />
           </button>
         ))}
-      </section>
+      </div></section>
     </div>
   </Page>
 }

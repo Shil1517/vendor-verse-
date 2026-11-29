@@ -304,11 +304,11 @@ export function LocationWait({ params = {} }) {
 export function GeoManager() {
   const { settings, setSettings, addAudit, toast } = useApp()
   const rows = [...settings.locations, { city: 'Dubai (UAE)', on: false, p2: true }, { city: 'Singapore', on: false, p2: true }]
-  return <Page title="Geo rollout manager" subtitle="Launch Market Register">
+  return <Page title="Geo rollout manager" subtitle="Manage market availability" back={false} scrollClass="vv-verification-scroll vv-geo-scroll">
     <Banner tone="blue">Phase 1 launch cities: Jaipur, Ajmer, Sikar and Delhi NCR. Each change is written to the audit log. Dual approval for activation is an open decision (O-05).</Banner>
-    <Group>{rows.map((l, i) => <div key={l.city} className={i < rows.length - 1 ? 'border-b border-ink-100 px-4 py-3' : 'px-4 py-3'}>
+    <section className="vv-company-review-panel vv-geo-panel"><div className="vv-company-review-heading"><div><h2>Markets</h2><p>Review launch status by location</p></div><span>{rows.length} locations</span></div><Group>{rows.map((l, i) => <div key={l.city} className={i < rows.length - 1 ? 'border-b border-ink-100 px-4 py-3' : 'px-4 py-3'}>
       <Toggle label={<>{l.city} {l.p2 && <Badge tone="purple">Phase 2</Badge>}</>} desc={l.p2 ? 'Not available in Phase 1' : l.on ? 'Live' : 'Waitlist open'} on={l.on} onChange={(v) => { if (l.p2) return toast('Phase 2 market', 'warn'); setSettings({ ...settings, locations: settings.locations.map((x) => (x.city === l.city ? { ...x, on: v } : x)) }); addAudit(`${v ? 'Opened' : 'Closed'} market ${l.city}`, 'Launch Market Register', 'setting') }} />
-    </div>)}</Group>
+    </div>)}</Group></section>
   </Page>
 }
 
@@ -318,7 +318,7 @@ export function CatSuggest() {
   const nav = useNav()
   const [f, setF] = useState({ name: '', industry: industries[0] || 'Construction', why: '' })
   const [done, setDone] = useState(false)
-  return <Page title="Suggest a category" subtitle="Tell us what is missing">
+  return <Page title="Suggest a category" subtitle="Tell us what is missing" scrollClass="vv-category-suggest">
     {done ? <><Banner tone="green" title="Suggestion sent">An admin reviews it in the taxonomy queue. Your listing stays under its current category meanwhile.</Banner><Button full onClick={() => nav.back()}>Done</Button></> : <>
       <Input label="Category name" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
       <Select label="Closest industry" value={f.industry} onChange={(e) => setF({ ...f, industry: e.target.value })} options={industries.length ? industries : ['Construction']} />
@@ -333,10 +333,11 @@ export function AdminTaxonomy() {
   const [sel, setSel] = useState(null)
   const life = (c) => categoryOverrides[c.id]?.lifecycle || 'active'
   const set = (c, lifecycle) => { setCategoryOverrides({ ...categoryOverrides, [c.id]: { ...(categoryOverrides[c.id] || {}), lifecycle } }); addAudit(`Category ${c.name} → ${lifecycle}`, 'Taxonomy', 'setting'); toast(`${c.name}: ${lifecycle}`) }
-  return <Page title="Taxonomy builder" subtitle="Lifecycle, merge, retire, aliases, country scope">
+  return <Page title="Taxonomy builder" subtitle="Manage category lifecycle, aliases and merges" back={false} scrollClass="vv-verification-scroll vv-taxonomy-scroll">
     <Banner tone="blue">Lifecycle: draft → active → retired. Retiring keeps existing listings readable. Merging moves listings to the target category.</Banner>
-    <Group>{categories.slice(0, 12).map((c, i) => <ListRow key={c.id} title={c.name} subtitle={`${c.type} · aliases: ${(categoryOverrides[c.id]?.aliases || []).join(', ') || 'none'} · India`} right={<StatusBadge s={life(c) === 'active' ? 'active' : life(c) === 'retired' ? 'removed' : 'draft'} />} onClick={() => setSel(sel === c.id ? null : c.id)} last={i === 11} />)}</Group>
-    {sel && (() => { const c = categories.find((x) => x.id === sel); return <Card className="space-y-3"><p className="text-sm font-bold">{c.name}</p><div className="flex flex-wrap gap-2"><Button size="sm" variant="soft" onClick={() => set(c, 'active')}>Activate</Button><Button size="sm" variant="secondary" onClick={() => set(c, 'draft')}>Back to draft</Button><Button size="sm" variant="dangerSoft" onClick={() => set(c, 'retired')}>Retire</Button></div><Input label="Add alias" placeholder="e.g. Wiring" onKeyDown={(e) => { if (e.key === 'Enter' && e.target.value.trim()) { const a = [...(categoryOverrides[c.id]?.aliases || []), e.target.value.trim()]; setCategoryOverrides({ ...categoryOverrides, [c.id]: { ...(categoryOverrides[c.id] || {}), aliases: a } }); e.target.value = ''; toast('Alias added') } }} hint="Press Enter to add" /><Select label="Merge into" value="" onChange={(e) => e.target.value && toast(`Merge into ${e.target.value} queued for approval`)} options={['', ...categories.filter((x) => x.id !== c.id).slice(0, 6).map((x) => x.name)]} /></Card> })()}
+    <div className="vv-taxonomy-layout"><section className="vv-company-review-panel vv-taxonomy-list"><div className="vv-company-review-heading"><div><h2>Categories</h2><p>Select a category to manage its taxonomy</p></div><span>{categories.slice(0, 12).length} shown</span></div><Group>{categories.slice(0, 12).map((c, i) => <ListRow key={c.id} title={c.name} subtitle={`${c.type} · aliases: ${(categoryOverrides[c.id]?.aliases || []).join(', ') || 'none'} · India`} right={<StatusBadge s={life(c) === 'active' ? 'active' : life(c) === 'retired' ? 'removed' : 'draft'} />} onClick={() => setSel(sel === c.id ? null : c.id)} last={i === 11} />)}</Group></section>
+    {sel && (() => { const c = categories.find((x) => x.id === sel); return <Card className="vv-taxonomy-editor space-y-3"><div className="vv-admin-roles-heading"><div><h2>{c.name}</h2><p>Manage lifecycle and category details</p></div></div><div className="flex flex-wrap gap-2"><Button size="sm" variant="soft" onClick={() => set(c, 'active')}>Activate</Button><Button size="sm" variant="secondary" onClick={() => set(c, 'draft')}>Back to draft</Button><Button size="sm" variant="dangerSoft" onClick={() => set(c, 'retired')}>Retire</Button></div><Input label="Add alias" placeholder="e.g. Wiring" onKeyDown={(e) => { if (e.key === 'Enter' && e.target.value.trim()) { const a = [...(categoryOverrides[c.id]?.aliases || []), e.target.value.trim()]; setCategoryOverrides({ ...categoryOverrides, [c.id]: { ...(categoryOverrides[c.id] || {}), aliases: a } }); e.target.value = ''; toast('Alias added') } }} hint="Press Enter to add" /><Select label="Merge into" value="" onChange={(e) => e.target.value && toast(`Merge into ${e.target.value} queued for approval`)} options={['', ...categories.filter((x) => x.id !== c.id).slice(0, 6).map((x) => x.name)]} /></Card> })()}
+    {!sel && <aside className="vv-taxonomy-placeholder"><span className="vv-admin-report-icon">+</span><strong>Select a category</strong><p>Choose a category to manage its lifecycle, aliases and merge options.</p></aside>}</div>
   </Page>
 }
 
