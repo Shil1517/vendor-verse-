@@ -19,7 +19,7 @@ const openRequest = (requests, type) => (requests || []).find((r) => r.type === 
 
 export function RemoteCustomerSettings() {
   const nav = useNav()
-  const { lang, setLang, toast } = useApp()
+  const { toast } = useApp()
   const [prefs, setPrefs] = useState(DEFAULT_ON)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -85,10 +85,11 @@ export function RemoteCustomerSettings() {
   return (
     <Screen
       title="Settings & privacy"
+      back={false}
+      scrollClass="vv-customer-settings-scroll"
       overlay={<Dialog open={confirmDelete} onClose={() => setConfirmDelete(false)} title="Request account deletion?" actions={<><Button variant="secondary" className="flex-1" onClick={() => setConfirmDelete(false)}>Cancel</Button><Button variant="danger" className="flex-1" disabled={busy} onClick={() => { setConfirmDelete(false); dataRequest('deletion', 'Deletion request submitted') }}>Request deletion</Button></>}><p>Open bookings, orders, RFQs or contracts must be closed first, and some records are kept where the law requires it. You can cancel the request while it is pending.</p></Dialog>}
     >
       <Section title="Profile"><Group><ListRow icon={UserRound} title="Edit profile" subtitle="Name, photo and contact details" onClick={() => nav.go('c_profile_edit')} last /></Group></Section>
-      <Section title="Language"><Segmented value={lang} onChange={setLang} options={[{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }]} /></Section>
 
       <Section title="Notifications">
         {stored.error && <ErrorBox message={stored.error} onRetry={stored.reload} />}

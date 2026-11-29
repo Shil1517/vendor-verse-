@@ -5514,3 +5514,151 @@ html[data-theme] .vv-vendor-workspace.vx-shell :is(.vx-side, .vx-top, .vx-panel,
     height: 34px;
   }
 }
+/* Customer dashboard: aligned with the admin workspace. */
+.vv-customer-route .vv-vendor-workspace { font-family: var(--font-sans); }
+.vv-customer-route .vv-vendor-workspace .vx-top { display: flex !important; align-items: center !important; height: 64px !important; min-height: 64px !important; padding: 0 clamp(20px, 3vw, 40px) !important; gap: 16px !important; border-bottom: 1px solid #e0e9ee !important; background: #fff !important; box-shadow: none !important; }
+.vv-customer-route .vv-vendor-workspace .vx-search { flex: 0 1 520px !important; width: 100%; max-width: 520px; height: 40px !important; margin: 0 !important; padding: 0 13px; border: 1px solid #dce7ed !important; border-radius: 10px !important; background: #f7fafb !important; color: #718b9b; }
+.vv-customer-route .vv-vendor-workspace .vx-search:focus-within { border-color: #9ebdcc !important; box-shadow: 0 0 0 3px rgba(49,95,130,.1) !important; }
+.vv-customer-route .vv-vendor-workspace .vx-search input { min-width: 0; outline: none; background: transparent; font-size: 13px; }
+.vv-customer-route .vv-vendor-workspace .vx-top-actions { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 10px; margin-left: auto; }
+.vv-customer-route .vv-vendor-workspace .vx-ico { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #dce7ed; border-radius: 10px; background: #fff; color: #45687c; }
+.vv-customer-route .vv-vendor-workspace .vx-me { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 3px 9px 3px 3px; border: 1px solid #e2eaef; border-radius: 10px; background: #fff; }
+.vv-customer-route .vv-vendor-workspace .vx-av { background: #e8f2f7; color: #315f82; }
+.vv-customer-route .vv-vendor-workspace .vx-panel:has(.vv-customer-dashboard-scroll), .vv-customer-route .vv-screen-layout:has(.vv-customer-dashboard-scroll), .vv-customer-route .vv-customer-dashboard-scroll { background: #f4f7f9 !important; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-dashboard-scroll) > header { height: auto; min-height: 0; padding: 30px clamp(20px, 3vw, 40px) 12px; border: 0; background: #f4f7f9; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-dashboard-scroll) > header h1 { color: #1c3445; font: 750 clamp(24px, 2vw, 30px)/1.15 var(--font-sans); letter-spacing: -.035em; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-dashboard-scroll) > header p { color: #718896; font-size: 13px; }
+.vv-customer-route .vv-customer-dashboard-scroll > div { width: 100% !important; max-width: 1440px !important; padding: 12px clamp(20px, 3vw, 40px) 48px !important; margin: 0 !important; }
+.vv-customer-route :is(.vv-cdash, .vv-customer-dashboard) { display: grid; gap: 18px; width: 100%; max-width: none; padding: 0; }
+.vv-customer-route :is(.vv-cdash-activity, .vv-cdash-actions-panel) { padding: 22px; border: 1px solid #e0e9ee; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px rgba(42,75,96,.04); }
+.vv-customer-route .vv-cdash-section-head { margin-bottom: 17px; }
+.vv-customer-route .vv-cdash-section-head h2 { margin: 0 0 4px; color: #203b4d; font: 750 16px/1.3 var(--font-sans); text-decoration: none; }
+.vv-customer-route .vv-cdash-section-head p { margin: 0; color: #718896; font-size: 12px; }
+.vv-customer-route :is(.vv-cdash-stats, .vv-customer-dashboard-stats) { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.vv-customer-route :is(.vv-cdash-stat, .vv-customer-dashboard .vv-customer-dashboard-stat) { position: relative; display: flex; min-height: 138px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 15px !important; border: 1px solid #e1eaf0; border-radius: 12px; background: #fbfdfe; box-shadow: none; text-align: left; }
+.vv-customer-route :is(.vv-cdash-stat-icon, .vv-cdash-action-icon, .vv-customer-dashboard-icon) { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 10px; background: #e8f2f7; color: #315f82; }
+.vv-customer-route :is(.vv-cdash-stat-value, .vv-customer-dashboard-stat-copy > strong) { color: #203b4d; font: 750 25px/1 var(--font-sans); }
+.vv-customer-route :is(.vv-cdash-stat-label, .vv-customer-dashboard-stat-copy > span) { color: #496272; font-size: 12px; font-weight: 650; }
+.vv-customer-route .vv-customer-dashboard-stat-copy { display: flex; flex-direction: column-reverse; gap: 7px; }
+.vv-customer-route :is(.vv-cdash-actions, .vv-customer-dashboard-actions) { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.vv-customer-route :is(.vv-cdash-action, .vv-customer-dashboard .vv-customer-dashboard-action) { display: flex; min-height: 76px; align-items: center; gap: 11px; padding: 13px !important; border: 1px solid #e1eaf0; border-radius: 12px; background: #fbfdfe; box-shadow: none; text-align: left; }
+.vv-customer-route :is(.vv-cdash-action-text b, .vv-customer-dashboard-action-copy strong) { color: #294455; font-size: 12px; }
+.vv-customer-route :is(.vv-cdash-action-text small, .vv-customer-dashboard-action-copy small) { color: #8297a4; font-size: 11px; line-height: 1.4; }
+.vv-customer-route :is(.vv-cdash-action-arrow, .vv-customer-dashboard-chevron) { color: #8ba4b2; }
+.vv-customer-route :is(.vv-cdash-stat, .vv-cdash-action, .vv-customer-dashboard-stat, .vv-customer-dashboard-action):hover { border-color: #aac7d7; background: #f6fafc; box-shadow: none; transform: none; }
+@media (max-width: 1050px) { .vv-customer-route :is(.vv-cdash-stats, .vv-customer-dashboard-stats, .vv-cdash-actions, .vv-customer-dashboard-actions) { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .vv-customer-route .vv-vendor-workspace .vx-top { padding-inline: 14px !important; gap: 8px !important; } .vv-customer-route .vv-vendor-workspace .vx-search { flex: 1 1 auto !important; min-width: 0; } .vv-customer-route .vv-vendor-workspace .vx-me > div:last-child { display: none; } .vv-customer-route :is(.vv-cdash-activity, .vv-cdash-actions-panel) { padding: 16px; } .vv-customer-route :is(.vv-cdash-actions, .vv-customer-dashboard-actions) { grid-template-columns: 1fr; } }
+/* Customer workspace identity and wider dashboard canvas */
+.vv-customer-route .vv-vendor-workspace .vx-side .vx-logo { background: #fff !important; border: 1px solid #e2eaf0 !important; box-shadow: none !important; }
+.vv-customer-route .vv-vendor-workspace .vx-brand .vx-bt b { color: #1c3445; }
+.vv-customer-route .vv-vendor-workspace .vx-customer-account { display: flex; align-items: center; gap: 9px; margin: auto 12px 8px; padding: 10px; border: 1px solid #dce8ee; border-radius: 12px; background: #f5f9fb; }
+.vv-customer-route .vv-vendor-workspace .vx-customer-account-avatar { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 10px; background: #315f82; color: #fff; font-size: 11px; font-weight: 750; }
+.vv-customer-route .vv-vendor-workspace .vx-customer-account-copy { display: grid; min-width: 0; gap: 3px; }
+.vv-customer-route .vv-vendor-workspace .vx-customer-account-copy b { overflow: hidden; color: #294455; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.vv-customer-route .vv-vendor-workspace .vx-customer-account-copy small { color: #8297a4; font-size: 11px; }
+.vv-customer-route .vv-vendor-workspace .vx-panel:has(.vv-customer-dashboard-scroll) { padding: 0 !important; }
+.vv-customer-route .vv-vendor-workspace .vv-customer-dashboard-scroll > div { width: 100% !important; max-width: none !important; padding-inline: clamp(20px, 3vw, 40px) !important; }
+.vv-customer-route :is(.vv-cdash, .vv-customer-dashboard) { width: 100% !important; max-width: none !important; margin: 0 !important; }
+.vv-customer-route :is(.vv-cdash-stat-icon, .vv-cdash-action-icon, .vv-customer-dashboard-icon) svg { width: 19px; height: 19px; stroke-width: 1.8; }
+.vv-customer-route .vv-cdash-section-head h2 { text-decoration: none !important; }
+
+/* Give the customer dashboard room to fill the workspace. */
+.vv-customer-route .vv-vendor-workspace .vx-top { position: relative; }
+.vv-customer-route .vv-vendor-workspace .vx-search { margin-inline: auto !important; }
+.vv-customer-route .vv-vendor-workspace .vx-top-actions { position: absolute; right: clamp(20px, 3vw, 40px); }
+.vv-customer-route .vx-customer-notification { display: grid; width: 44px; height: 44px; place-items: center; border: 0; background: transparent; color: #315f82; }
+.vv-customer-route .vx-customer-notification:hover { background: #eff6ff; }
+.vv-customer-route .vx-customer-language { display: inline-flex; min-height: 40px; gap: 8px; padding: 0 12px; border: 1px solid #dce7ed; border-radius: 10px; background: #fff; color: #294455; font: 600 13px/1 var(--font-sans); }
+.vv-customer-route .vx-customer-language svg { color: #527a91; }
+.vv-customer-route .vx-customer-language:hover { border-color: #b5cedb; background: #f6fafc; }
+.vv-customer-route .vx-customer-language:focus-within { outline: 2px solid #8eb4c8; outline-offset: 2px; }
+.vv-customer-route .vx-customer-search-icon { display: grid; flex: none; place-items: center; padding: 0; border: 0; background: transparent; color: #2563eb; cursor: pointer; }
+.vv-customer-route .vx-customer-search-menu { position: absolute; z-index: 100; top: calc(100% + 8px); left: 0; right: 0; padding: 8px; border: 1px solid #dce7ed; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px rgba(42,75,96,.14); }
+.vv-customer-route .vx-customer-search-menu > span { display: block; padding: 8px 10px; color: #718896; font-size: 12px; font-weight: 600; }
+.vv-customer-route .vx-customer-search-menu button { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: #203b4d; text-align: left; cursor: pointer; }
+.vv-customer-route .vx-customer-search-menu button:hover, .vv-customer-route .vx-customer-search-menu button:focus-visible { background: #eff6ff; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vx-side .vx-brand { box-sizing: border-box; height: 50px; min-height: 50px; }
+.vv-customer-route .vv-vendor-workspace .vx-customer-account { margin: auto 0 8px; padding: 7px 10px; }
+.vv-customer-route.vv-vendor-workspace-route .vv-screen-layout .vv-customer-dashboard-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) { max-width: none !important; width: 100% !important; }
+.vv-customer-route :is(.vv-cdash-activity, .vv-cdash-actions-panel) { padding: clamp(22px, 2vw, 32px); }
+.vv-customer-route :is(.vv-cdash-stat, .vv-customer-dashboard .vv-customer-dashboard-stat) { min-height: 180px; padding: 20px !important; }
+.vv-customer-route :is(.vv-cdash-action, .vv-customer-dashboard .vv-customer-dashboard-action) { min-height: 100px; padding: 18px !important; }
+.vv-customer-route .vv-cdash-section-head h2 { font-size: 20px; }
+.vv-customer-route .vv-cdash-section-head p { font-size: 14px; }
+.vv-customer-route :is(.vv-cdash-stat-label, .vv-customer-dashboard-stat-copy > span, .vv-cdash-action-text b, .vv-customer-dashboard-action-copy strong) { font-size: 14px; }
+.vv-customer-route :is(.vv-cdash-action-text small, .vv-customer-dashboard-action-copy small) { font-size: 13px; }
+@media (max-width: 600px) {
+  .vv-customer-route .vv-vendor-workspace .vx-top-actions { position: static; }
+  .vv-customer-route .vv-vendor-workspace .vx-search { margin: 0 !important; }
+  .vv-customer-route :is(.vv-cdash-activity, .vv-cdash-actions-panel) { padding: 16px; }
+  .vv-customer-route :is(.vv-cdash-stat, .vv-customer-dashboard .vv-customer-dashboard-stat) { min-height: 140px; }
+}
+
+/* Match the dashboard's full-width customer workspace canvas. */
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vx-panel:has(.vv-saved-scroll) { padding: 0 !important; background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-saved-scroll) > header {
+  height: auto; min-height: 0; padding: 30px clamp(20px, 3vw, 40px) 12px; border: 0; background: #f4f7f9;
+}
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-saved-scroll) > header h1 {
+  color: #1c3445; font: 750 19px/1.2 var(--font-sans); letter-spacing: -.02em;
+}
+.vv-customer-route.vv-vendor-workspace-route .vv-saved-tabs { width: min(100%, 440px); margin-inline: auto; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout .vv-saved-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) {
+  width: 100% !important; max-width: none !important; margin: 0 !important; padding: 12px clamp(20px, 3vw, 40px) 48px !important;
+}
+
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vx-panel:has(.vv-customer-messages-scroll) { padding: 0 !important; background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-messages-scroll) > header {
+  height: auto; min-height: 0; padding: 30px clamp(20px, 3vw, 40px) 12px; border: 0; background: #f4f7f9;
+}
+.vv-customer-route .vv-screen-layout:has(.vv-customer-messages-scroll) > header > .w-2 { display: none; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-messages-scroll) > header h1 { color: #1c3445; font: 750 19px/1.2 var(--font-sans); letter-spacing: -.02em; }
+.vv-customer-route .vv-customer-messages-scroll { background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout .vv-customer-messages-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) {
+  width: auto !important; max-width: none !important; min-height: 340px; margin: 12px clamp(20px, 3vw, 40px) 48px !important; padding: clamp(22px, 2vw, 32px) !important; border: 1px solid #e0e9ee; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px rgba(42,75,96,.04);
+}
+
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vx-panel:has(.vv-customer-activity-scroll) { padding: 0 !important; background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-activity-scroll) > header { height: auto; min-height: 0; padding: 30px clamp(20px, 3vw, 40px) 12px; border: 0; background: #f4f7f9; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-activity-scroll) > header > .w-2 { display: none; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-activity-scroll) > header h1 { color: #1c3445; font: 750 19px/1.2 var(--font-sans); letter-spacing: -.02em; }
+.vv-customer-route .vv-customer-activity-scroll { background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout .vv-customer-activity-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) { width: auto !important; max-width: none !important; min-height: 340px; margin: 12px clamp(20px, 3vw, 40px) 48px !important; padding: clamp(22px, 2vw, 32px) !important; border: 1px solid #e0e9ee; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px rgba(42,75,96,.04); }
+.vv-customer-route .vv-customer-activity-scroll [role="tablist"] { padding-inline: 0; }
+.vv-customer-route .vv-customer-activity-scroll .space-y-3 > button { border: 1px solid #e1eaf0; background: #fbfdfe; box-shadow: none; }
+
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vx-panel:has(.vv-customer-orders-scroll) { padding: 0 !important; background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-orders-scroll) > header { height: auto; min-height: 0; padding: 30px clamp(20px, 3vw, 40px) 12px; border: 0; background: #f4f7f9; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-orders-scroll) > header > .w-2 { display: none; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-orders-scroll) > header h1 { color: #1c3445; font: 750 19px/1.2 var(--font-sans); letter-spacing: -.02em; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-orders-scroll) > header p { color: #718896; font-size: 13px; }
+.vv-customer-route .vv-customer-orders-scroll { background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout .vv-customer-orders-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) { width: auto !important; max-width: none !important; min-height: 340px; margin: 12px clamp(20px, 3vw, 40px) 48px !important; padding: clamp(22px, 2vw, 32px) !important; border: 1px solid #e0e9ee; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px rgba(42,75,96,.04); }
+
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vx-panel:has(.vv-customer-review-scroll) { padding: 0 !important; background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-review-scroll) > header { height: auto; min-height: 0; padding: 30px clamp(20px, 3vw, 40px) 12px; border: 0; background: #f4f7f9; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-review-scroll) > header > .w-2 { display: none; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-review-scroll) > header h1 { color: #1c3445; font: 750 19px/1.2 var(--font-sans); letter-spacing: -.02em; }
+.vv-customer-route .vv-customer-review-scroll { background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout .vv-customer-review-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) { width: auto !important; max-width: none !important; min-height: 340px; margin: 12px clamp(20px, 3vw, 40px) 24px !important; padding: clamp(22px, 2vw, 32px) !important; border: 1px solid #e0e9ee; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px rgba(42,75,96,.04); }
+.vv-customer-route .vv-customer-review-scroll select { min-height: 46px; border: 1px solid #dce7ed; background: #fbfdfe; color: #203b4d; }
+.vv-customer-route .vv-review-submit { display: flex; justify-content: flex-end; padding-top: 8px; }
+.vv-customer-route .vv-review-submit button { min-width: 180px; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vx-panel:has(.vv-customer-cases-scroll) { padding: 0 !important; background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-cases-scroll) > header { height: auto; min-height: 0; padding: 30px clamp(20px, 3vw, 40px) 12px; border: 0; background: #f4f7f9; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-cases-scroll) > header > .w-2 { display: none; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-cases-scroll) > header h1 { color: #1c3445; font: 750 19px/1.2 var(--font-sans); letter-spacing: -.02em; }
+.vv-customer-route .vv-customer-cases-scroll { background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout .vv-customer-cases-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) { width: auto !important; max-width: none !important; min-height: 340px; margin: 12px clamp(20px, 3vw, 40px) 48px !important; padding: clamp(22px, 2vw, 32px) !important; border: 1px solid #e0e9ee; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px rgba(42,75,96,.04); }
+.vv-customer-route .vv-customer-cases-scroll section + section { padding-top: 24px; border-top: 1px solid #e0e9ee; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vx-panel:has(.vv-customer-settings-scroll) { padding: 0 !important; background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-settings-scroll) > header { height: auto; min-height: 0; padding: 30px clamp(20px, 3vw, 40px) 12px; border: 0; background: #f4f7f9; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-settings-scroll) > header > .w-2 { display: none; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout:has(.vv-customer-settings-scroll) > header h1 { color: #1c3445; font: 750 19px/1.2 var(--font-sans); letter-spacing: -.02em; }
+.vv-customer-route .vv-customer-settings-scroll { background: #f4f7f9 !important; }
+.vv-customer-route.vv-vendor-workspace-route .vv-vendor-workspace.vx-shell .vv-screen-layout .vv-customer-settings-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) { width: auto !important; max-width: none !important; margin: 12px clamp(20px, 3vw, 40px) 48px !important; padding: clamp(22px, 2vw, 32px) !important; border: 1px solid #e0e9ee; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px rgba(42,75,96,.04); }
+.vv-customer-route .vv-customer-settings-scroll section + section { margin-top: 24px; }
+.vv-customer-route .vv-customer-settings-scroll section > h2 { color: #203b4d; }
+.vv-customer-route .vv-customer-settings-scroll section > .flex.rounded-xl { max-width: 440px; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-review-scroll) > .shrink-0.border-t { display: flex; justify-content: flex-end; padding: 12px clamp(20px, 3vw, 40px) 20px; border: 0; background: #f4f7f9; }
+.vv-customer-route .vv-screen-layout:has(.vv-customer-review-scroll) > .shrink-0.border-t button { width: auto; min-width: 180px; }

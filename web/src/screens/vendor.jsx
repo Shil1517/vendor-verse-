@@ -761,7 +761,7 @@ export const CUSTOMER_WORKSPACE_IDS = [...CUSTOMER_NAV.flatMap(([, items]) => it
 
 function CustomerSidebar({ active, collapsed, onNavigate }) {
   const nav = useNav()
-  const { setMe, threads } = useApp()
+  const { me, setMe, threads } = useApp()
   const unread = authService.isRemote ? 0 : (threads?.customer || []).reduce((sum, thread) => sum + thread.unread, 0)
   const current = CUSTOMER_PARENT[active] || active
   const navRef = useRef(null)
@@ -779,7 +779,7 @@ function CustomerSidebar({ active, collapsed, onNavigate }) {
 
   return (
     <aside className="vx-side">
-      <div className="vx-brand"><span className="vx-logo" style={{ background: '#ffffff', border: '1px solid rgba(22, 41, 68, 0.12)', boxShadow: '0 4px 12px rgba(22, 41, 68, 0.08)' }}><BrandLogoMark size={22} /></span><div className="vx-bt"><b>VendorVerse</b><small>Customer workspace</small></div></div>
+      <div className="vx-brand"><span className="vx-logo" style={{ background: '#ffffff', border: '1px solid rgba(22, 41, 68, 0.12)', boxShadow: '0 4px 12px rgba(22, 41, 68, 0.08)' }}><BrandLogoMark size={22} /></span><div className="vx-bt"><b>VendorVerse</b></div></div>
       <button type="button" className="vx-home-back" aria-label="Back to home" title={collapsed ? 'Back to home' : undefined} onClick={() => { nav.go('c_home'); onNavigate?.() }}><ArrowLeft size={14} strokeWidth={2} aria-hidden="true" /><span className="vx-lbl">Back to home</span></button>
       <nav id="customer-workspace-navigation" className="vx-nav" ref={navRef} aria-label="Customer workspace">
         <span className="vx-pill" aria-hidden="true" style={pill ? { transform: `translateY(${pill.y}px)`, height: pill.h, opacity: 1 } : undefined} />
@@ -795,6 +795,7 @@ function CustomerSidebar({ active, collapsed, onNavigate }) {
           </Fragment>
         ))}
       </nav>
+      <div className="vx-customer-account"><span className="vx-customer-account-avatar">{(me.name || 'Customer').split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</span><span className="vx-customer-account-copy"><b>{me.name || 'Customer'}</b><small>Customer</small></span></div>
       <button type="button" className="vx-nav-item vx-logout" title={collapsed ? 'Log out' : undefined} onClick={logout}><LogOut size={15} strokeWidth={1.85} aria-hidden="true" /><span className="vx-lbl">Log out</span></button>
     </aside>
   )
@@ -854,11 +855,13 @@ export function VendorWorkspace({ children, variant = 'vendor', header }) {
   const vendorRecord = useMyVendor()
   const vendor = variant === 'vendor' ? vendorRecord : null
   const customer = variant === 'customer'
+  useEffect(() => { if (customer && lang !== 'en') setLang('en') }, [customer, lang, setLang])
   const { theme } = useTheme()
   const collapseAt = variant === 'business' ? 1100 : 760
   const [collapsed, setCollapsed] = useState(() => customer ? false : window.innerWidth <= collapseAt)
   const [mobile, setMobile] = useState(() => window.innerWidth <= 767)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [customerSearchOpen, setCustomerSearchOpen] = useState(false)
   useEffect(() => {
     const handleResize = () => {
       const isMobile = window.innerWidth <= 767
@@ -896,10 +899,11 @@ export function VendorWorkspace({ children, variant = 'vendor', header }) {
                   </button>
                 ))}
               </nav>}
-              <form className="vx-search" role="search" onSubmit={(e) => {
+              <form className="vx-search" role="search" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setCustomerSearchOpen(false) }} onSubmit={(e) => {
                 e.preventDefault()
                 const q = new FormData(e.currentTarget).get('q')?.toString().trim()
                 if (customer) {
+                  setCustomerSearchOpen(false)
                   nav.go('c_explore', q ? { q } : {})
                   return
                 }
@@ -909,11 +913,12 @@ export function VendorWorkspace({ children, variant = 'vendor', header }) {
                 else if (lower.includes('mess') || lower.includes('chat')) nav.go('messages')
                 else if (lower.includes('order')) nav.go('v_orders')
                 else nav.go('v_listings')
-              }}><Search size={16} /><input name="q" placeholder={customer ? 'Search services, vendors, products…' : 'Search listings, quotes, messages…'} aria-label="Search" />{!customer && <button type="submit" className="vx-search-submit" aria-label="Search"><ArrowRight size={14} /></button>}</form>
+              }}>{customer ? <button type="button" className="vx-customer-search-icon" aria-label="Open search options" aria-expanded={customerSearchOpen} onClick={() => setCustomerSearchOpen((open) => !open)}><Search size={16} /></button> : <Search size={16} />}<input name="q" placeholder={customer ? 'Search services, vendors, products…' : 'Search listings, quotes, messages…'} aria-label="Search" onFocus={() => customer && setCustomerSearchOpen(true)} />{!customer && <button type="submit" className="vx-search-submit" aria-label="Search"><ArrowRight size={14} /></button>}{customer && customerSearchOpen && <div className="vx-customer-search-menu"><span>Explore marketplace</span>{[['Services', 'services'], ['Vendors', 'vendors'], ['Products', 'products']].map(([label, mode]) => <button key={mode} type="button" onClick={() => { setCustomerSearchOpen(false); nav.go('c_explore', { mode }) }}>{label}<ArrowRight size={14} aria-hidden="true" /></button>)}</div>}</form>
               <div className="vx-top-actions">
                 {!customer && <button type="button" className="vx-locale" onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} aria-label="Switch language"><Globe size={14} />{lang === 'en' ? 'English' : 'हिन्दी'} <ChevronDown size={12} /></button>}
-                <div className="vx-ico"><NotifBell role={customer ? 'customer' : 'vendor'} dropdown /></div>
-                {customer && <div className="vx-me"><div className="vx-av">{(me.name || 'V').split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</div><div><b>{me.name || 'Customer'}</b><small>Customer</small></div></div>}
+                {customer && <label className="vv-mock-header-select vv-mock-language vx-customer-language"><select aria-label="Language" value="en" onChange={(event) => setLang(event.target.value)}><option value="en">English</option><option value="hi" disabled>हिन्दी</option></select></label>}
+                {customer ? <NotifBell role="customer" className="vx-customer-notification" /> : <div className="vx-ico"><NotifBell role="vendor" dropdown /></div>}
+
               </div>
             </header>}
           <main className="vx-panel">{children}</main>

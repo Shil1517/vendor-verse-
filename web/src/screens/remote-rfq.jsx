@@ -114,7 +114,7 @@ export function RemoteActivity() {
     </div>
   )
   return (
-    <Screen title="Activity" back={false} pad={false}>
+    <Screen title="Activity" back={false} pad={false} scrollClass="vv-customer-activity-scroll">
       <ActivityTabs tabs={tabs} value={tab} onChange={setTab} />
       {tab === 'bookings' && <BookingRows state={bookings} detail="c_booking" empty="When you book a service it shows up here." />}
       {tab === 'rfqs' && (

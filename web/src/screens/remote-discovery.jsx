@@ -1203,8 +1203,9 @@ export function RemoteSaved({ params = {} }) {
     }
   }
 
-  return <Screen title="Saved & compare">
-    <Segmented value={tab} onChange={setTab} options={[{ id: 'saved', label: 'Saved', count: saved.data ? items.length : undefined }, { id: 'compare', label: 'Compare' }]} />
+  return <Screen title="Saved & compare" subtitle="Keep track of your favorites and compare listings." back={false} scrollClass="vv-saved-scroll">
+    <div className="vv-saved-panel">
+    <Segmented className="vv-saved-tabs" value={tab} onChange={setTab} options={[{ id: 'saved', label: 'Saved', count: saved.data ? items.length : undefined }, { id: 'compare', label: 'Compare' }]} />
     {tab === 'saved' && <>
       {saved.loading && !saved.data && <Loading />}
       {saved.error && <ErrorBox message={saved.error} onRetry={saved.reload} />}
@@ -1229,5 +1230,6 @@ export function RemoteSaved({ params = {} }) {
       </div> : <EmptyState icon={Heart} title="Nothing saved yet" body="Tap the heart on any vendor to keep it here." action={<Button size="sm" onClick={() => nav.go('c_explore')}>Explore</Button>} />)}
     </>}
     {tab === 'compare' && <EmptyState icon={GitCompare} title="Compare is not available for live listings yet" body="Saved vendors can be opened and messaged from the Saved tab. Side-by-side comparison of listings is not connected to the live service yet." />}
+    </div>
   </Screen>
 }

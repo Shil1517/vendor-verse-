@@ -160,10 +160,10 @@ export function RemoteMessages() {
     )
   }
   const remoteList = state.data?.conversations || []
-  if (state.loading && !state.data && directoryThreads.length === 0) return <Screen title="Messages" back={false}><Loading variant="rows" /></Screen>
-  if (state.error && directoryThreads.length === 0) return <Screen title="Messages" back={false}><ErrorBox message={state.error} onRetry={state.reload} /></Screen>
+  if (state.loading && !state.data && directoryThreads.length === 0) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><Loading variant="rows" /></Screen>
+  if (state.error && directoryThreads.length === 0) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><ErrorBox message={state.error} onRetry={state.reload} /></Screen>
   const firstId = remoteList[0]?.id || directoryThreads[0]?.id
-  if (!firstId) return <Screen title="Messages" back={false}><EmptyState icon={MessageCircle} title="No conversations yet" body="Open a vendor profile to start one." /></Screen>
+  if (!firstId) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><EmptyState icon={MessageCircle} title="No conversations yet" body="Open a vendor profile to start one." /></Screen>
   return <RemoteChat params={{ id: firstId }} initialConversations={remoteList} />
 }
 

@@ -194,17 +194,17 @@ export function CustomerDashboard() {
     { label: 'My reviews', icon: Star, to: 'c_reviews' },
     { label: 'Edit profile', subtitle: 'Name, photo and contact details', icon: UserRound, to: 'c_profile_edit' },
   ]
-  return <Page title="Dashboard" subtitle={me.name}>
+  return <Page title="Dashboard" subtitle={`Welcome back, ${me.name || 'Customer'}`} back={false} scrollClass="vv-customer-dashboard-scroll">
     <div className="vv-customer-dashboard">
-      <div className="vv-customer-dashboard-stats" aria-label="Account activity">
+      <section className="vv-cdash-activity"><div className="vv-cdash-section-head"><div><h2>Account activity</h2><p>Keep track of your requests and orders</p></div></div><div className="vv-customer-dashboard-stats" aria-label="Account activity">
         {metrics.map(({ label, value, icon: Icon, to }) => <Card key={label} onClick={() => nav.go(to)} className="vv-customer-dashboard-stat">
           <span className="vv-customer-dashboard-icon"><Icon size={20} aria-hidden="true" /></span>
           <span className="vv-customer-dashboard-stat-copy"><span>{label}</span><strong>{value}</strong></span>
           <ChevronRight size={18} className="vv-customer-dashboard-chevron" aria-hidden="true" />
         </Card>)}
-      </div>
-      <section className="vv-customer-dashboard-actions-section" aria-labelledby="customer-dashboard-actions">
-        <h2 id="customer-dashboard-actions">Quick actions</h2>
+      </div></section>
+      <section className="vv-customer-dashboard-actions-section vv-cdash-actions-panel" aria-labelledby="customer-dashboard-actions">
+        <div className="vv-cdash-section-head"><div><h2 id="customer-dashboard-actions">Quick actions</h2><p>Pick up where you left off</p></div></div>
         <div className="vv-customer-dashboard-actions">
           {actions.map(({ label, subtitle, icon: Icon, to }) => <Card key={label} onClick={() => nav.go(to)} className="vv-customer-dashboard-action">
             <span className="vv-customer-dashboard-icon"><Icon size={19} aria-hidden="true" /></span>

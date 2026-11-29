@@ -413,8 +413,9 @@ export function Saved({ params = {} }) {
   const cl = compare.map((id) => listings.find((l) => l.id === id)).filter(Boolean)
   const rows = [['Price', (l) => <b>{fmt(l.price)}</b>], ['Rating', (l) => (l.rating ? `${l.rating} ★` : '—')], ['Vendor', (l) => vendor(l.vendorId).name.split(' ')[0]], ['Verified', (l) => (vendor(l.vendorId).status === 'approved' ? '✓' : '✕')], ['Lead time', (l) => (l.lead ? `${l.lead}d` : `${l.duration}m`)], ['Stock', (l) => (l.type === 'service' ? 'Bookable' : l.stock || 'Out')]]
   return (
-    <Screen title="Saved & compare">
-      <Segmented value={tab} onChange={setTab} options={[{ id: 'saved', label: 'Saved', count: sl.length + sv.length }, { id: 'compare', label: 'Compare', count: cl.length }]} />
+    <Screen title="Saved & compare" subtitle="Keep track of your favorites and compare listings." back={false} scrollClass="vv-saved-scroll">
+      <div className="vv-saved-panel">
+      <Segmented className="vv-saved-tabs" value={tab} onChange={setTab} options={[{ id: 'saved', label: 'Saved', count: sl.length + sv.length }, { id: 'compare', label: 'Compare', count: cl.length }]} />
       {tab === 'saved' && (
         <div className="vv-saved-grid">
           {sv.map((v) => <VendorRow key={v.id} v={v} />)}
@@ -444,6 +445,7 @@ export function Saved({ params = {} }) {
           </>
         )
       )}
+      </div>
     </Screen>
   )
 }
@@ -462,7 +464,7 @@ export function Issues() {
   const { disputes } = useApp()
   const mine = disputes.filter((d) => d.raisedBy === ME_NAME)
   return (
-    <Screen title="Cases" right={<IconBtn label="New" onClick={() => nav.go('c_report')}><Plus size={21} /></IconBtn>}>
+    <Screen title="Cases" back={false} scrollClass="vv-customer-cases-scroll" right={<IconBtn label="New" onClick={() => nav.go('c_report')}><Plus size={21} /></IconBtn>}>
       {mine.length === 0 && <EmptyState icon={HelpCircle} title="No cases raised" body="If something goes wrong with an order or booking, report it here." action={<Button size="sm" onClick={() => nav.go('c_report')}>Report an issue</Button>} />}
       {mine.map((d) => (
         <Card key={d.id} onClick={() => nav.go('c_case', { id: d.id })} className="!p-3.5">
@@ -682,17 +684,18 @@ export function ProfileEdit({ params = {} }) {
 /* ================= SETTINGS / PRIVACY ================= */
 export function CustomerSettings() {
   const nav = useNav()
-  const { lang, setLang, prefs, setPrefs, toast, setMe } = useApp()
+  const { prefs, setPrefs, toast, setMe } = useApp()
   const [del, setDel] = useState(false)
   const [sessions, setSessions] = useState([{ id: 1, d: 'This device · Chrome', w: 'Jaipur · Active now' }, { id: 2, d: 'Pixel 8 · VendorVerse app', w: 'Jaipur · 2 days ago' }])
   const P = (k) => (v) => setPrefs({ ...prefs, [k]: v })
   return (
     <Screen
       title="Settings & privacy"
+      back={false}
+      scrollClass="vv-customer-settings-scroll"
       overlay={<Dialog open={del} onClose={() => setDel(false)} title="Delete your account?" actions={<><Button variant="secondary" className="flex-1" onClick={() => setDel(false)}>Cancel</Button><Button variant="danger" className="flex-1" onClick={() => { setDel(false); setMe({ role: null, loggedIn: false, guest: false, vendorId: 'v-me', name: '' }); nav.reset('welcome'); toast('Deletion requested') }}>Delete</Button></>}><p>Your profile will be removed after a 30-day grace period. Order and payment records are retained for tax and legal compliance as per the retention policy.</p></Dialog>}
     >
       <Section title="Profile"><Group><ListRow icon={UserRound} title="Edit profile" subtitle="Name, photo and contact details" onClick={() => nav.go('c_profile_edit')} last /></Group></Section>
-      <Section title="Language"><Segmented value={lang} onChange={setLang} options={[{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }]} /></Section>
       <Section title="Notifications">
         <Card className="space-y-1">
           <Toggle label="In-app notifications" desc="Always on — order, booking, quote & payment updates" on={true} onChange={() => toast('In-app alerts are required')} />
@@ -728,7 +731,7 @@ export function Quotes() {
   const list = mine.filter((r) => (flt === 'active') === !['accepted', 'closed'].includes(r.status))
   const myBookings = bookings.filter((b) => b.customer === (me.name || ME_NAME))
   return (
-    <Screen title="My quote requests" back={false} right={<IconBtn label="New RFQ" onClick={() => nav.go('c_rfq_new')}><Plus size={21} /></IconBtn>}>
+    <Screen title="My quote requests" back={false} scrollClass="vv-customer-activity-scroll" right={<IconBtn label="New RFQ" onClick={() => nav.go('c_rfq_new')}><Plus size={21} /></IconBtn>}>
       <Segmented value={kind} onChange={(v) => { setKind(v); }} options={[{ id: 'quotes', label: 'Quotes' }, { id: 'bookings', label: `Bookings (${myBookings.length})` }]} />
       {kind === 'quotes' ? <>
       <Banner tone="blue">Post what you need and vendors reply with a quotation. Agree on the deal directly with the vendor in Messages.</Banner>
@@ -769,6 +772,7 @@ export function Messages() {
       title="Messages"
       back={false}
       pad={false}
+      scrollClass={role === 'customer' ? 'vv-customer-messages-scroll' : ''}
       right={role === 'customer' ? <IconBtn label="New enquiry" onClick={() => setPick(true)}><Plus size={21} /></IconBtn> : null}
       overlay={
         <Sheet open={pick} onClose={() => setPick(false)} title="Start an enquiry">
@@ -968,7 +972,7 @@ export function WriteReview({ params }) {
     nav.back()
   }
   return (
-    <Screen title="Rate this vendor" footer={eligible && !done ? <Button full size="lg" onClick={submit}>Submit review</Button> : null}>
+    <Screen title="Rate this vendor" scrollClass="vv-customer-review-scroll">
       <Card className="!p-3.5"><div className="flex items-center gap-3"><Thumb tone={v.tone} icon={cat(v.cat).icon} size={52} round="rounded-xl" /><div><p className="text-sm font-bold">{v.name}</p><p className="text-xs text-ink-500">{cat(v.cat).name} · {v.city}</p></div></div></Card>
       {!eligible && <Banner tone="amber" title="Vendor unavailable">This vendor profile is not available for review.</Banner>}
       {done && <Banner tone="green" title="Already reviewed">Thank you — you have already reviewed this vendor.</Banner>}
@@ -977,6 +981,7 @@ export function WriteReview({ params }) {
           <Card className="text-center"><p className="text-sm font-semibold text-ink-600">How was your experience?</p><div className="mt-3 flex justify-center"><Stars value={rating} onChange={(n) => { setRating(n); setErr('') }} size={38} /></div>{err && <p className="mt-2 text-xs font-medium text-red-600">{err}</p>}</Card>
           <div><p className="mb-2 text-[13px] font-semibold text-ink-700">What went well?</p><Chips scroll={false} multi value={tags} onChange={setTags} options={['Quick replies', 'Helpful advice', 'Fair pricing', 'Professional', 'Clear communication']} /></div>
           <Input label="Tell us more (optional)" textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="Share details to help other customers" />
+          <div className="vv-review-submit"><Button size="lg" onClick={submit}>Submit review</Button></div>
         </>
       )}
     </Screen>
