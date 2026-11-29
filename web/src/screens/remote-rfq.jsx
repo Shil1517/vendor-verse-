@@ -330,7 +330,7 @@ export function RemoteRfqNew({ params = {} }) {
   }
 
   return (
-    <Screen title="Request quotation" subtitle="Structured request for eligible vendors" headerClass="bg-[#fffdf8]" bg="bg-[#f4efe6]" footer={<Button className="!border !border-[#d8cdbb] !bg-[#e7dfd1] !text-[#0e1b2c] hover:!border-[#0e1b2c] hover:!bg-[#0e1b2c] hover:!text-white" full size="lg" icon={Send} disabled={busy} onClick={submit}>{busy ? 'Sending…' : draftId ? 'Send draft RFQ' : 'Send RFQ'}</Button>}>
+    <Screen title="Request quotation" subtitle="Structured request for eligible vendors" headerClass="bg-[#f8fbff]" bg="bg-[#f4efe6]" footer={<Button className="!border !border-[#d8cdbb] !bg-[#e7dfd1] !text-[#0e1b2c] hover:!border-[#0e1b2c] hover:!bg-[#0e1b2c] hover:!text-white" full size="lg" icon={Send} disabled={busy} onClick={submit}>{busy ? 'Sending…' : draftId ? 'Send draft RFQ' : 'Send RFQ'}</Button>}>
       {failure && <Banner tone="red" title="Could not send">{failure}</Banner>}
       <CategorySelect
         label="Category"

@@ -279,7 +279,7 @@ export function EmptyState({ icon: Icon = Inbox, title, body, action }) {
   )
 }
 
-export function Stat({ label, value, icon: Icon, tone = 'teal', delta, onClick }) {
+export function Stat({ label, value, icon: Icon, tone = 'teal', delta, caption, onClick }) {
   return (
     <Card onClick={onClick} className="!p-3.5">
       <div className="flex items-start justify-between">
@@ -287,7 +287,8 @@ export function Stat({ label, value, icon: Icon, tone = 'teal', delta, onClick }
         {Icon && <span className={cx('grid size-8 place-items-center rounded-lg', SOFT[tone])}><Icon size={16} /></span>}
       </div>
       <p className="mt-1 text-[22px] font-extrabold leading-none tracking-tight text-ink-900">{value}</p>
-      {delta && <p className={cx('mt-1.5 text-[11px] font-semibold', delta.startsWith('-') ? 'text-red-600' : 'text-emerald-600')}>{delta} <span className="font-normal text-ink-400">vs last week</span></p>}
+      {caption ? <p className="mt-1.5 text-[11px] font-semibold text-emerald-600">{caption}</p>
+        : delta && <p className={cx('mt-1.5 text-[11px] font-semibold', delta.startsWith('-') ? 'text-red-600' : 'text-emerald-600')}>{delta} <span className="font-normal text-ink-400">vs last week</span></p>}
     </Card>
   )
 }
@@ -388,15 +389,15 @@ export function CategorySelect({ label, hint, error, required, options, value, o
               return next
             })
           }}
-          className={cx('group flex h-12 w-full items-center justify-between rounded-xl bg-white px-3.5 text-left text-sm text-ink-900 outline-none ring-1 ring-inset transition hover:bg-white', open ? 'ring-2 ring-[#0e1b2c]' : 'ring-[#e4ddd0] hover:ring-[#b9b2a5]', error && '!ring-red-400')}
+          className={cx('group flex h-12 w-full items-center justify-between rounded-xl bg-white px-3.5 text-left text-sm text-ink-900 outline-none ring-1 ring-inset transition hover:bg-white', open ? 'ring-2 ring-[#0e1b2c]' : 'ring-[#cfe2ff] hover:ring-[#93c5fd]', error && '!ring-red-400')}
         >
           <span className={cx('truncate', !value && 'text-ink-400')}>{selectedLabel}</span>
           <ChevronDown size={17} className={cx('shrink-0 text-[#8c9a98] transition-transform', open && 'rotate-180 text-[#0e1b2c]')} />
         </button>
         {open && (
-          <div className="absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-xl border border-[#e4ddd0] bg-[#fffdf8] shadow-[0_16px_35px_-18px_rgba(15,43,53,.28)]">
+          <div className="absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-xl border border-[#cfe2ff] bg-[#f8fbff] shadow-[0_16px_35px_-18px_rgba(15,43,53,.28)]">
             {normalizedOptions.length > 8 && (
-              <div className="border-b border-[#eee7da] p-2">
+              <div className="border-b border-[#dbeafe] p-2">
                 <div className="relative flex items-center">
                   <Search size={15} className="pointer-events-none absolute left-3 text-[#8c9a98]" />
                   <input
@@ -406,7 +407,7 @@ export function CategorySelect({ label, hint, error, required, options, value, o
                     placeholder="Search categories…"
                     aria-label="Search categories"
                     autoFocus
-                    className="h-9 w-full rounded-lg border border-[#e4ddd0] bg-white pl-8 pr-3 text-sm text-ink-900 outline-none placeholder:text-ink-400 focus:border-[#0e1b2c]"
+                    className="h-9 w-full rounded-lg border border-[#cfe2ff] bg-white pl-8 pr-3 text-sm text-ink-900 outline-none placeholder:text-ink-400 focus:border-[#0e1b2c]"
                   />
                 </div>
               </div>
@@ -424,10 +425,10 @@ export function CategorySelect({ label, hint, error, required, options, value, o
                       role="option"
                       aria-selected={active}
                       onClick={() => choose(option.value)}
-                      className={cx('flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition', active ? 'bg-[#efeae0] font-bold text-[#0e1b2c]' : 'text-ink-700 hover:bg-[#f7f4ee] hover:text-ink-900')}
+                      className={cx('flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition', active ? 'bg-[#dbeafe] font-bold text-[#0e1b2c]' : 'text-ink-700 hover:bg-[#eff6ff] hover:text-ink-900')}
                     >
                       <span className="truncate">{option.label}</span>
-                      {active && <Check size={16} className="shrink-0 text-[#8a6420]" />}
+                      {active && <Check size={16} className="shrink-0 text-[#2563eb]" />}
                     </button>
                   )
                 })

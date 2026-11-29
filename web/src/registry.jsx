@@ -23,6 +23,8 @@ import * as RL from './screens/remote-listings.jsx'
 import * as RDB from './screens/remote-dashboard.jsx'
 import * as RPF from './screens/remote-performance.jsx'
 import * as RSET from './screens/remote-settings.jsx'
+import * as RAD from './screens/remote-admin.jsx'
+import * as RAG from './screens/remote-agent.jsx'
 import { authService } from './services/authService.js'
 
 /* With the real API (VITE_API_BASE_URL) these screens read and write through it; otherwise the seed-data screen is used. */
@@ -85,18 +87,18 @@ export const SCREENS = Object.fromEntries([
   R('v_profile', V.VendorProfile, 'vendor', 'Business profile & plan', ['FR-03', 'FR-14']),
 
   // ---- sales agent ----
-  R('a_home', A.AgentHome, 'agent', 'Home & pipeline', ['FR-12'], { tab: true, bar: 'brand-dark' }),
-  R('a_leads', A.Leads, 'agent', 'Prospective vendors', ['FR-12'], { tab: true }),
-  R('a_lead', A.LeadDetail, 'agent', 'Lead detail', ['FR-12', 'FR-15'], { defaultParams: { id: 'ld1' } }),
-  R('a_lead_new', A.LeadNew, 'agent', 'Add lead', ['FR-12']),
-  R('a_log', A.LogActivity, 'agent', 'Log call / message / visit', ['FR-12'], { defaultParams: { id: 'ld1' } }),
-  R('a_followups', A.Followups, 'agent', 'Follow-ups', ['FR-12'], { tab: true }),
+  R('a_home', live(RAG.RemoteAgentHome, A.AgentHome), 'agent', 'Home & pipeline', ['FR-12'], { tab: true, bar: 'brand-dark' }),
+  R('a_leads', live(RAG.RemoteAgentLeads, A.Leads), 'agent', 'Prospective vendors', ['FR-12'], { tab: true }),
+  R('a_lead', live(RAG.RemoteAgentLeadDetail, A.LeadDetail), 'agent', 'Lead detail', ['FR-12', 'FR-15'], { defaultParams: { id: 'ld1' } }),
+  R('a_lead_new', live(RAG.RemoteAgentLeadNew, A.LeadNew), 'agent', 'Add lead', ['FR-12']),
+  R('a_log', live(RAG.RemoteAgentLogActivity, A.LogActivity), 'agent', 'Log call / message / visit', ['FR-12'], { defaultParams: { id: 'ld1' } }),
+  R('a_followups', live(RAG.RemoteAgentFollowups, A.Followups), 'agent', 'Follow-ups', ['FR-12'], { tab: true }),
   R('a_onboard', A.Onboard, 'agent', 'Assisted onboarding (consent)', ['FR-12', 'FR-03'], { defaultParams: { id: 'ld1' } }),
   R('a_earnings', A.AgentEarnings, 'agent', 'Commissions', ['FR-12'], { tab: true }),
   R('a_profile', A.AgentProfile, 'agent', 'Profile', ['FR-02', 'FR-12'], { tab: true }),
 
   // ---- super admin ----
-  R('ad_dash', AD.AdminReferenceDashboard, 'admin', 'Dashboard', ['FR-13'], { tab: true, bar: 'ink' }),
+  R('ad_dash', live(RAD.RemoteAdminDashboard, AD.AdminReferenceDashboard), 'admin', 'Dashboard', ['FR-13'], { tab: true, bar: 'ink' }),
   R('ad_approvals', AD.Approvals, 'admin', 'Approvals hub', ['FR-03', 'FR-04', 'FR-11'], { tab: true }),
   R('ad_vendors', AD.AdminVendors, 'admin', 'Vendor verification queue', ['FR-03']),
   R('ad_role_reviews', VR.AdminRoleReviews, 'admin', 'Vendor role reviews', ['FR-03']),
@@ -110,13 +112,13 @@ export const SCREENS = Object.fromEntries([
   R('ad_roles', AD.Roles, 'admin', 'Roles & permissions', ['FR-02']),
   R('ad_categories', AD.AdminCategories, 'admin', 'Categories', ['FR-04']),
   R('ad_category', AD.AdminCategory, 'admin', 'Category & required fields', ['FR-04'], { defaultParams: { id: 'elec' } }),
-  R('ad_agents', AD.AdminAgents, 'admin', 'Sales agents', ['FR-12']),
+  R('ad_agents', live(RAD.RemoteAdminAgents, AD.AdminAgents), 'admin', 'Sales agents', ['FR-12']),
   R('ad_agent', AD.AdminAgent, 'admin', 'Agent & commissions', ['FR-12', 'FR-09'], { defaultParams: { id: 'ag1' } }),
-  R('ad_cases', AD.AdminDisputes, 'admin', 'Cases', ['FR-11']),
-  R('ad_case', AD.AdminDispute, 'admin', 'Resolve case', ['FR-11', 'FR-15'], { defaultParams: { id: 'DSP-204' } }),
-  R('ad_reports', AD.AdminReports, 'admin', 'Reports & export', ['FR-13'], { tab: true }),
-  R('ad_settings', AD.AdminSettings, 'admin', 'Platform settings', ['FR-14']),
-  R('ad_audit', AD.AuditLog, 'admin', 'Audit log', ['FR-15']),
+  R('ad_cases', live(RAD.RemoteAdminCases, AD.AdminDisputes), 'admin', 'Cases', ['FR-11']),
+  R('ad_case', live(RAD.RemoteAdminCaseDetail, AD.AdminDispute), 'admin', 'Resolve case', ['FR-11', 'FR-15'], { defaultParams: { id: 'DSP-204' } }),
+  R('ad_reports', live(RAD.RemoteAdminReports, AD.AdminReports), 'admin', 'Reports & export', ['FR-13'], { tab: true }),
+  R('ad_settings', live(RAD.RemoteAdminSettings, AD.AdminSettings), 'admin', 'Platform settings', ['FR-14']),
+  R('ad_audit', live(RAD.RemoteAdminAudit, AD.AuditLog), 'admin', 'Audit log', ['FR-15']),
   R('ad_more', AD.AdminMore, 'admin', 'More', ['FR-02'], { tab: true }),
   R('ad_analytics', AD.AdminReports, 'admin', 'Analytics', ['FR-13']),
   R('ad_customers', AD.UsersScreen, 'admin', 'Customers', ['FR-02'], { defaultParams: { role: 'Customer' } }),
@@ -221,17 +223,17 @@ export const SCREENS = Object.fromEntries([
   // ---- agent ----
   R('a_tasks', MS.AgentTasks, 'agent', 'Onboarding tasks'),
   R('a_perms', MS.AgentPerms, 'agent', 'What agents can and cannot do'),
-  R('a_perf', DP.AgentPerformance, 'agent', 'Performance', [], { tab: true }),
+  R('a_perf', live(RAG.RemoteAgentPerformance, DP.AgentPerformance), 'agent', 'Performance', [], { tab: true }),
 
   // ---- admin ----
   R('ad_geo', ACC.GeoManager, 'admin', 'Geo rollout manager'),
   R('ad_taxonomy', ACC.AdminTaxonomy, 'admin', 'Taxonomy builder'),
   R('ad_cat_new', ACC.AdminCatNew, 'admin', 'Create category'),
   R('ad_company', BZ.AdminCompany, 'admin', 'Company verification queue'),
-  R('ad_plans', BZ.AdminPlans, 'admin', 'Plans & entitlements'),
-  R('ad_sponsored', BZ.AdminSponsored, 'admin', 'Sponsored campaigns'),
-  R('ad_subs', BZ.AdminSubs, 'admin', 'Subscriptions'),
-  R('ad_sub', BZ.AdminSub, 'admin', 'Subscription & billing events', [], { defaultParams: { id: 'v-me' } }),
+  R('ad_plans', live(RAD.RemoteAdminPlans, BZ.AdminPlans), 'admin', 'Plans & entitlements'),
+  R('ad_sponsored', live(RAD.RemoteAdminSponsored, BZ.AdminSponsored), 'admin', 'Sponsored campaigns'),
+  R('ad_subs', live(RAD.RemoteAdminSubscriptions, BZ.AdminSubs), 'admin', 'Subscriptions'),
+  R('ad_sub', live(RAD.RemoteAdminSubscriptions, BZ.AdminSub), 'admin', 'Subscription & billing events', [], { defaultParams: { id: 'v-me' } }),
   R('ad_reviews', MS.AdminReviews, 'admin', 'Review moderation'),
   R('ad_cfg', MS.ConfigRegister, 'admin', 'Open configuration register'),
   R('ad_maintenance', MS.Maintenance, 'admin', 'Maintenance & force update'),

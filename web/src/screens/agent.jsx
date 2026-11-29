@@ -171,26 +171,110 @@ function AgentLeadAnalytics({ leads }) {
 export function AgentHome() {
   if (authService.isRemote) return <RemoteAgentHome />
   const nav = useNav()
-  const { leads, commissions, me, t } = useApp()
+  const { leads, commissions } = useApp()
   const today = leads.filter((l) => dueKind(l.next?.date) === 'today' || dueKind(l.next?.date) === 'overdue')
   const active = leads.filter((l) => !['Lost', 'Inactive', 'Approved/Converted'].includes(l.stage))
   const conv = leads.filter((l) => l.stage === 'Approved/Converted').length
   const pend = commissions.filter((c) => ['pending', 'awaiting', 'approved'].includes(c.status)).reduce((s, c) => s + c.amount, 0)
+  const recent = leads.slice(0, 5)
+  const total = leads.length || 1
+  const health = [
+    ['Active leads', active.length, Math.round((active.length / total) * 100), 'bg-emerald-500'],
+    ['Follow-ups due', today.length, Math.round((today.length / total) * 100), 'bg-amber-400'],
+    ['Converted', conv, Math.round((conv / total) * 100), 'bg-rose-500'],
+  ]
   return (
     <Screen headerless pad={false}>
-      <div className="vv-agent-hero bg-gradient-to-b from-brand-700 to-brand-600 px-4 pb-14 pt-3 text-white">
-        <div className="flex items-center justify-between"><div><p className="text-sm text-white/75">{t('hello')},</p><h1 className="text-xl font-extrabold">{(me.name || 'Neha Verma').split(' ')[0]} 👋</h1></div><div className="[&_button]:text-white [&_button:hover]:bg-white/15 [&_span]:ring-brand-700"><NotifBell role="agent" /></div></div>
-      </div>
-      <div className="vv-agent-dashboard-content space-y-4 px-4 pb-6">
-        <div className="vv-agent-kpi-grid grid grid-cols-2 gap-3"><Stat label="Active leads" value={active.length} icon={Users} tone="sky" onClick={() => nav.go('a_leads')} /><Stat label="Follow-ups due" value={today.length} icon={CalendarClock} tone="amber" onClick={() => nav.go('a_followups')} /><Stat label="Converted" value={conv} icon={BadgeCheck} tone="emerald" /><Stat label="Commission due" value={fmt(pend)} icon={Wallet} tone="violet" onClick={() => nav.go('a_earnings')} /></div>
-        <Button full size="lg" icon={Plus} onClick={() => nav.go('a_lead_new')}>Add new lead</Button>
-        <Section title="Pipeline" action="Board" onAction={() => nav.go('a_leads')}>
-          <PipelineFunnel leads={leads} onPick={(s) => nav.go('a_leads', { stage: s })} />
-        </Section>
-        <AgentLeadAnalytics leads={leads} />
-        <Section title="Today’s follow-ups" action="All" onAction={() => nav.go('a_followups')}>
-          <div className="space-y-2.5">{today.slice(0, 3).map((l) => <LeadCard key={l.id} l={l} onClick={() => nav.go('a_lead', { id: l.id })} />)}{today.length === 0 && <Card className="text-center text-sm text-ink-500">Nothing due — great job! 🎉</Card>}</div>
-        </Section>
+      <div className="vv-admin-reference-dashboard vv-agent-reference-dashboard">
+        <div className="vv-admin-reference-heading">
+          <div>
+            <p>Your assigned prospective vendors</p>
+            <h1>Sales Dashboard</h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="green">Live</Badge>
+            <Button size="sm" variant="secondary" onClick={() => nav.go('a_leads')}>View assigned leads</Button>
+            <Button size="sm" icon={Plus} onClick={() => nav.go('a_lead_new')}>Add new lead</Button>
+          </div>
+        </div>
+
+        <div className="vv-admin-reference-kpis">
+          <Stat label="Active leads" value={active.length} icon={Users} tone="violet" caption={`↗ ${leads.length} total`} onClick={() => nav.go('a_leads')} />
+          <Stat label="Follow-ups due" value={today.length} icon={CalendarClock} tone="amber" caption="↗ Check follow-ups" onClick={() => nav.go('a_followups')} />
+          <Stat label="Converted" value={conv} icon={BadgeCheck} tone="rose" caption={`↗ ${Math.round((conv / total) * 100)}% conversion`} onClick={() => nav.go('a_perf')} />
+          <Stat label="Commission due" value={fmt(pend)} icon={Wallet} tone="emerald" caption="↗ View commissions" onClick={() => nav.go('a_earnings')} />
+        </div>
+
+        <div className="vv-admin-reference-grid">
+          <Card className="vv-admin-reference-panel !p-0">
+            <div className="vv-admin-reference-panel-head">
+              <div>
+                <h2>Recent leads</h2>
+                <p>Latest assigned prospective vendors and status</p>
+              </div>
+              <Button size="sm" variant="secondary" onClick={() => nav.go('a_leads')}>View all</Button>
+            </div>
+            {recent.length > 0 && (
+              <div className="vv-admin-reference-table-head">
+                <span>Prospect</span><span>Contact</span><span>City</span><span>Stage</span>
+              </div>
+            )}
+            {recent.map((l) => (
+              <button type="button" key={l.id} onClick={() => nav.go('a_lead', { id: l.id })} className="vv-admin-reference-row">
+                <span className="truncate font-bold">{l.name}</span>
+                <span className="truncate">{l.contact}</span>
+                <span className="truncate">{l.city}</span>
+                <StageBadge s={l.stage} />
+              </button>
+            ))}
+            {!recent.length && (
+              <EmptyState icon={Users} title="No assigned leads" body="Add a prospective vendor to begin." action={<Button size="sm" icon={Plus} onClick={() => nav.go('a_lead_new')}>Add new lead</Button>} />
+            )}
+          </Card>
+
+          <div className="space-y-4">
+            <Card className="vv-admin-reference-panel">
+              <h2>Pipeline health</h2>
+              {health.map(([label, value, pct, color]) => (
+                <div key={label} className="mt-4">
+                  <div className="flex justify-between text-xs font-semibold text-ink-600">
+                    <span>{label}</span>
+                    <span>{value}</span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink-100">
+                    <div className={cx('h-full rounded-full', color)} style={{ width: `${Math.max(pct, value ? 8 : 0)}%` }} />
+                  </div>
+                </div>
+              ))}
+            </Card>
+
+            <Card className="vv-admin-reference-panel">
+              <h2>Quick actions</h2>
+              <button type="button" onClick={() => nav.go('a_lead_new')} className="vv-admin-moderation-row text-amber-800">
+                <Plus size={16} />Add new lead <ChevronRight size={15} />
+              </button>
+              <button type="button" onClick={() => nav.go('a_followups')} className="vv-admin-moderation-row text-rose-800">
+                <CalendarClock size={16} />{today.length} follow-ups due <ChevronRight size={15} />
+              </button>
+              <button type="button" onClick={() => nav.go('a_leads')} className="vv-admin-moderation-row text-violet-800">
+                <Users size={16} />Open pipeline board <ChevronRight size={15} />
+              </button>
+            </Card>
+          </div>
+        </div>
+
+        <div className="mt-5 space-y-5">
+          <Section title="Pipeline" action="Board" onAction={() => nav.go('a_leads')}>
+            <PipelineFunnel leads={leads} onPick={(s) => nav.go('a_leads', { stage: s })} />
+          </Section>
+          <AgentLeadAnalytics leads={leads} />
+        </div>
+
+        <div className="vv-admin-reference-footer-stats">
+          <button type="button" onClick={() => nav.go('a_leads')}><b>{leads.length}</b><span>Assigned leads</span></button>
+          <button type="button" onClick={() => nav.go('a_perf')}><b>{conv}</b><span>Converted vendors</span></button>
+          <button type="button" onClick={() => nav.go('a_followups')}><b>{today.length}</b><span>Follow-ups due</span></button>
+        </div>
       </div>
     </Screen>
   )

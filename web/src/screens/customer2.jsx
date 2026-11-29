@@ -104,7 +104,7 @@ export function RfqNew({ params = {} }) {
     nav.replace('c_rfq', { id })
   }
   return (
-    <Screen title="Request quotation" subtitle={targetVendor ? `Direct to ${targetVendor.name}` : 'Structured request for eligible vendors'} headerClass="bg-[#fffdf8]" bg="bg-[#f4efe6]" footer={<Button className="!border !border-[#d8cdbb] !bg-[#e7dfd1] !text-[#0e1b2c] hover:!border-[#0e1b2c] hover:!bg-[#0e1b2c] hover:!text-white" full size="lg" icon={Send} onClick={submit}>Send RFQ</Button>}>
+    <Screen title="Request quotation" subtitle={targetVendor ? `Direct to ${targetVendor.name}` : 'Structured request for eligible vendors'} headerClass="bg-[#f8fbff]" bg="bg-[#f4efe6]" footer={<Button className="!border !border-[#d8cdbb] !bg-[#e7dfd1] !text-[#0e1b2c] hover:!border-[#0e1b2c] hover:!bg-[#0e1b2c] hover:!text-white" full size="lg" icon={Send} onClick={submit}>Send RFQ</Button>}>
       <CategorySelect label="Category" required value={f.cat} error={errs.cat} onChange={(e) => { setF({ ...f, cat: e.target.value, answers: {} }); setErrs({ ...errs, cat: '' }) }} options={[{ value: '', label: 'Choose a category' }, ...INDUSTRIES.map((x) => ({ value: x.id, label: x.name }))]} />
       <Segmented value={f.kind} onChange={(kind) => setF({ ...f, kind })} options={[{ id: 'service', label: 'Service' }, { id: 'goods', label: 'Goods' }]} />
       <Input label="What do you need?" required placeholder="e.g. Repair kitchen pipe leak" value={f.title} onChange={set('title')} error={errs.title} />

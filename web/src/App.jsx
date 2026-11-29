@@ -660,7 +660,169 @@ function AdminHeaderSearch({ onNavigate }) {
   )
 }
 
-function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme = false, blueBrand = false, adminHeader = false, workspaceToggle, workspaceMobile = false, workspaceMobileOpen = false, workspaceCollapsed = false, marketplaceCategories = true, marketplaceAnnouncement = true }) {
+function AgentHeaderSearch({ onNavigate }) {
+  const { leads = [] } = useApp()
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const [highlighted, setHighlighted] = useState(-1)
+  const rootRef = useRef(null)
+
+  const pageItems = useMemo(() => ([
+    { key: 'page:a_home', kind: 'Page', title: 'Home', subtitle: 'Sales Dashboard', routeId: 'a_home', Icon: Home },
+    { key: 'page:a_leads', kind: 'Page', title: 'Leads', subtitle: 'Prospective vendors', routeId: 'a_leads', Icon: Users2 },
+    { key: 'page:a_lead_new', kind: 'Page', title: 'Add prospective vendor', subtitle: 'New lead', routeId: 'a_lead_new', Icon: ClipboardList },
+    { key: 'page:a_followups', kind: 'Page', title: 'Follow-ups', subtitle: 'Scheduled activity', routeId: 'a_followups', Icon: CalendarDays },
+    { key: 'page:a_perf', kind: 'Page', title: 'Performance', subtitle: 'Conversion & metrics', routeId: 'a_perf', Icon: LayoutDashboard },
+    { key: 'page:a_profile', kind: 'Page', title: 'Profile', subtitle: 'Account & permissions', routeId: 'a_profile', Icon: User },
+  ]), [])
+
+  const suggestions = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return pageItems
+    const results = []
+    for (const page of pageItems) {
+      if (`${page.title} ${page.subtitle}`.toLowerCase().includes(q)) results.push(page)
+    }
+    for (const lead of leads) {
+      if (`${lead.name || ''} ${lead.contact || ''} ${lead.city || ''} ${lead.stage || ''}`.toLowerCase().includes(q)) {
+        results.push({
+          key: `lead:${lead.id}`,
+          kind: 'Lead',
+          title: lead.name,
+          subtitle: [lead.contact, lead.city, lead.stage].filter(Boolean).join(' · ') || 'Assigned lead',
+          routeId: 'a_lead',
+          params: { id: lead.id },
+          Icon: Store,
+        })
+      }
+    }
+    return results.slice(0, 8)
+  }, [query, pageItems, leads])
+
+  useEffect(() => { setHighlighted(-1) }, [query])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const handleOutside = (event) => {
+      if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false)
+    }
+    document.addEventListener('mousedown', handleOutside)
+    return () => document.removeEventListener('mousedown', handleOutside)
+  }, [open])
+
+  const selectSuggestion = (item) => {
+    if (!item) return
+    setOpen(false)
+    setQuery(item.kind === 'Page' ? '' : item.title)
+    onNavigate(item.routeId, item.params)
+  }
+
+  const submitSearch = (event) => {
+    event.preventDefault()
+    const target = (highlighted >= 0 && suggestions[highlighted]) || suggestions[0]
+    if (target) selectSuggestion(target)
+  }
+
+  const handleKeyDown = (event) => {
+    if (!open && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+      setOpen(true)
+      return
+    }
+    if (!suggestions.length) return
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      setHighlighted((prev) => (prev + 1) % suggestions.length)
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      setHighlighted((prev) => (prev <= 0 ? suggestions.length - 1 : prev - 1))
+    } else if (event.key === 'Escape') {
+      setOpen(false)
+      setHighlighted(-1)
+    } else if (event.key === 'Enter' && highlighted >= 0) {
+      event.preventDefault()
+      selectSuggestion(suggestions[highlighted])
+    }
+  }
+
+  return (
+    <div ref={rootRef} className="vv-mock-header-search vv-admin-header-search">
+      <form className="vv-nav-search-form" onSubmit={submitSearch} role="search" aria-label="Search sales workspace">
+        <Search size={17} className="vv-nav-search-icon" aria-hidden="true" />
+        <input
+          type="search"
+          value={query}
+          onFocus={() => setOpen(true)}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setOpen(true)
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder="Search leads, follow-ups, or pages..."
+          aria-label="Search sales workspace"
+          aria-expanded={open}
+          aria-autocomplete="list"
+          autoComplete="off"
+        />
+        {query && (
+          <button
+            type="button"
+            className="vv-nav-search-clear"
+            aria-label="Clear search"
+            onClick={() => {
+              setQuery('')
+              setOpen(true)
+            }}
+          >
+            <X size={15} />
+          </button>
+        )}
+        <button type="submit" className="vv-nav-search-submit" aria-label="Go to top search result">
+          <ArrowRight size={16} />
+        </button>
+      </form>
+      {open && (
+        <div className="vv-mock-suggestions" role="listbox" aria-label="Sales workspace search results">
+          <div className="vv-mock-suggestions-head">
+            <span>{query.trim() ? 'Matching results' : 'Quick jump'}</span>
+            <span>{suggestions.length} shown</span>
+          </div>
+          {suggestions.length ? (
+            <div className="vv-mock-suggestions-list">
+              {suggestions.map((item, idx) => {
+                const Icon = item.Icon || LayoutGrid
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    role="option"
+                    aria-selected={idx === highlighted}
+                    className={cx('vv-mock-suggestion-item', idx === highlighted && 'is-highlighted')}
+                    onMouseEnter={() => setHighlighted(idx)}
+                    onClick={() => selectSuggestion(item)}
+                  >
+                    <span className="vv-mock-suggestion-ico"><Icon size={16} /></span>
+                    <span className="vv-nav-suggestion-copy">
+                      <strong>{item.title}</strong>
+                      <span className="vv-nav-suggestion-sub">{item.subtitle}</span>
+                    </span>
+                    <span className="vv-mock-suggestion-meta">{item.kind}</span>
+                    <ArrowRight size={14} className="vv-mock-suggestion-arrow" />
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <div className="vv-mock-suggestions-empty">
+              No matching pages or leads for “{query.trim()}”.
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme = false, blueBrand = false, adminHeader = false, agentHeader = false, workspaceToggle, workspaceMobile = false, workspaceMobileOpen = false, workspaceCollapsed = false, marketplaceCategories = true, marketplaceAnnouncement = true }) {
   const nav = useNav()
   const { lang, setLang, locale, setLocale, me, setMe, threads, t, toast } = useApp()
   const [locationOpen, setLocationOpen] = useState(false)
@@ -693,7 +855,8 @@ function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme =
   const role = me.role || 'customer'
   const tabs = TABS[role] || TABS.customer
   const activeTab = resolveActiveTab(nav, role) || nav.id
-  const mockMarketplaceHeader = !workspaceHeader && !workspaceTheme && !blueBrand && !adminHeader && !['ad_login', 'splash', 'welcome'].includes(nav.id)
+  const mockMarketplaceHeader = !workspaceHeader && !workspaceTheme && !blueBrand && !adminHeader && !agentHeader && !['ad_login', 'splash', 'welcome'].includes(nav.id)
+  const workspaceSearchHeader = adminHeader || agentHeader
   const countryLabel = { India: 'India', 'United Arab Emirates': 'UAE', 'United Kingdom': 'UK' }
   const localeCountry = ['India', 'United Arab Emirates', 'United Kingdom'].includes(locale.countryName) ? locale.countryName : 'India'
   const changeCountry = (countryName) => setLocale({ ...locale, ...COUNTRY_SETTINGS[countryName], ...LOCATION_PRESETS[countryName], countryName })
@@ -761,10 +924,10 @@ function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme =
             )}
           </div>
         </> : <>
-          {adminHeader ? (
+          {workspaceSearchHeader ? (
             <>
               <button onClick={onMenu} aria-label="More pages and tools" title="More pages and tools" className="grid size-10 shrink-0 place-items-center rounded-xl text-ink-600 hover:bg-ink-50 md:hidden"><Menu size={20} /></button>
-              <AdminHeaderSearch onNavigate={(id, params) => nav.go(id, params)} />
+              {adminHeader ? <AdminHeaderSearch onNavigate={(id, params) => nav.go(id, params)} /> : <AgentHeaderSearch onNavigate={(id, params) => nav.go(id, params)} />}
             </>
           ) : (
             <button onClick={() => nav.reset(HOME[me.role || 'customer'])} className="flex shrink-0 items-center gap-2.5 rounded-xl text-left" aria-label="VendorVerse home"><Logo size={42} blue={blueBrand} /><span className="hidden lg:block"><span className="block text-[18px] font-black leading-tight tracking-tight text-ink-900">VendorVerse</span><span className="block text-[11px] font-medium text-ink-500">Global Marketplace · products · services · quotes</span></span></button>
@@ -774,9 +937,9 @@ function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme =
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           {workspaceHeader && !workspaceMobile && <button type="button" onClick={workspaceToggle} aria-controls="business-workspace-navigation" aria-label={workspaceCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!workspaceCollapsed} className="grid size-10 place-items-center rounded-xl text-ink-600 hover:bg-ink-50">{workspaceCollapsed ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}</button>}
-          {!adminHeader && <button onClick={onMenu} aria-label="More pages and tools" title="More pages and tools" className="grid size-10 place-items-center rounded-xl text-ink-600 hover:bg-ink-50"><Menu size={20} /></button>}
+          {!workspaceSearchHeader && <button onClick={onMenu} aria-label="More pages and tools" title="More pages and tools" className="grid size-10 place-items-center rounded-xl text-ink-600 hover:bg-ink-50"><Menu size={20} /></button>}
           {me.loggedIn && me.role !== 'business' && me.hasVendorAccount && <button onClick={async () => { const nextRole = me.role === 'business' ? 'vendor' : me.role === 'vendor' ? 'customer' : 'vendor'; const switched = await authService.switchMode?.(nextRole === 'customer' ? 'CUSTOMER' : 'VENDOR'); if (switched && !switched.ok) { toast(switched.message, 'warn'); return }; setMe({ ...me, role: nextRole, name: nextRole === 'customer' ? (me.customerName || me.name) : nextRole === 'vendor' && me.vendorOwnerName ? me.vendorOwnerName : (me.vendorName || me.name), buyerMode: false }); nav.reset(nextRole === 'customer' ? 'c_home' : 'v_dash') }} className="flex h-10 items-center gap-1.5 rounded-xl bg-brand-50 px-2.5 text-xs font-bold text-brand-800 hover:bg-brand-100" title={me.role === 'business' ? 'Switch to vendor workspace' : me.role === 'vendor' ? 'Switch to customer' : 'Switch to vendor workspace'}><ArrowLeftRight size={16} /><span className="hidden sm:inline">{me.role === 'business' ? 'Vendor' : me.role === 'vendor' ? 'Customer' : 'Vendor'}</span></button>}
-          {adminHeader ? <>
+          {workspaceSearchHeader ? <>
             {renderMarketplaceLanguage()}
             <NotifBell role={me.role || 'customer'} dropdown className="vv-mock-header-notifications" />
           </> : <>
@@ -797,30 +960,36 @@ function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme =
   )
 }
 
-function AgentSidebar({ collapsed, onToggle, onNavigate, onLogout, me, t, activeId }) {
+function AgentSidebar({ onNavigate, onLogout, me, t, activeId }) {
+  const agentName = me.name || 'Sales Agent'
+  const initials = agentName.split(/\s+/).filter(Boolean).map((part) => part[0]).slice(0, 2).join('').toUpperCase() || 'SA'
   return (
-    <aside className={cx('vv-agent-sidebar', collapsed && 'is-collapsed')} aria-label="Sales Agent navigation">
+    <aside className="vv-agent-sidebar vv-admin-sidebar" aria-label="Sales Agent navigation">
       <div className="vv-agent-sidebar-brand">
-        <Logo size={40} blue />
-        {!collapsed && <div className="vv-agent-sidebar-brand-copy"><b>VendorVerse</b><span>Sales workspace</span></div>}
-        <button className="vv-agent-sidebar-toggle" type="button" onClick={onToggle} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-          {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
-        </button>
+        <Logo size={40} />
+        <div className="vv-agent-sidebar-brand-copy"><b>VendorVerse</b><span>Sales workspace</span></div>
       </div>
-      <nav className="vv-agent-sidebar-nav" aria-label="Sales Agent pages">
-        {TABS.agent.map((tab) => {
-          const Icon = tab.icon
-          const selected = activeId === tab.id
-            || (tab.id === 'a_leads' && ['a_lead', 'a_lead_new', 'a_log', 'a_onboard'].includes(activeId))
-            || (tab.id === 'a_profile' && ['a_tasks', 'a_perms', 'a_earnings'].includes(activeId))
-          return <button key={tab.id} type="button" className={cx('vv-agent-sidebar-link', selected && 'is-active')} onClick={() => onNavigate(tab.id)} aria-current={selected ? 'page' : undefined} title={collapsed ? t(tab.k) : undefined}>
-            <Icon size={19} />{!collapsed && <span>{t(tab.k)}</span>}
-          </button>
-        })}
+      <button type="button" className="vx-home-back" aria-label="Back to home" onClick={() => onNavigate('c_home')}>
+        <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
+        <span>Back to home</span>
+      </button>
+      <nav className="vv-agent-sidebar-nav vv-admin-sidebar-nav" aria-label="Sales Agent pages">
+        <div className="vv-admin-sidebar-group">
+          <p className="vv-admin-sidebar-label">Workspace</p>
+          {TABS.agent.map((tab) => {
+            const Icon = tab.icon
+            const selected = activeId === tab.id
+              || (tab.id === 'a_leads' && ['a_lead', 'a_lead_new', 'a_log', 'a_onboard'].includes(activeId))
+              || (tab.id === 'a_profile' && ['a_tasks', 'a_perms', 'a_earnings'].includes(activeId))
+            return <button key={tab.id} type="button" className={cx('vv-agent-sidebar-link', selected && 'is-active')} onClick={() => onNavigate(tab.id)} aria-current={selected ? 'page' : undefined}>
+              <Icon size={19} /><span>{t(tab.k)}</span>
+            </button>
+          })}
+        </div>
       </nav>
       <div className="vv-agent-sidebar-bottom">
-        {!collapsed && <div className="vv-agent-sidebar-user"><span className="vv-agent-sidebar-avatar">{(me.name || 'Neha Verma').split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</span><span><b>{me.name || 'Neha Verma'}</b><small>Sales Agent</small></span></div>}
-        <button type="button" className="vv-agent-sidebar-logout" onClick={onLogout} title={collapsed ? 'Log out' : undefined}><LogOut size={18} />{!collapsed && <span>Log out</span>}</button>
+        <div className="vv-agent-sidebar-user"><span className="vv-agent-sidebar-avatar">{initials}</span><span><b>{agentName}</b><small>Sales Agent</small></span></div>
+        <button type="button" className="vv-agent-sidebar-logout" onClick={onLogout}><LogOut size={18} /><span>Log out</span></button>
       </div>
     </aside>
   )
@@ -857,7 +1026,6 @@ function Shell() {
   const [drawer, setDrawer] = useState(false)
   const [routeInitialized, setRouteInitialized] = useState(false)
   const firstUrlSync = useRef(true)
-  const [agentSidebarCollapsed, setAgentSidebarCollapsed] = useState(false)
   const desktop = w >= 768
   const showAgentSidebar = me.role === 'agent' && (SCREENS[nav.id] || {}).role === 'agent'
   const adminSidebarIds = ADMIN_SIDEBAR.flatMap((group) => group.items.map((item) => item.id)).concat(['ad_approvals', 'ad_more', 'ad_vendors', 'ad_vendor', 'ad_vendor_new', 'ad_listings', 'ad_listing', 'ad_users', 'ad_user', 'ad_roles', 'ad_category', 'ad_agent', 'ad_case', 'ad_sub', 'ad_cat_new'])
@@ -928,11 +1096,11 @@ function Shell() {
   }, [nav.reset])
 
   return (
-    <div className={cx('flex h-full min-h-0 bg-white', showAgentSidebar ? 'vv-agent-shell' : showAdminSidebar ? 'vv-admin-shell' : 'flex-col', showAgentSidebar && agentSidebarCollapsed && 'is-agent-sidebar-collapsed', (showVendorWorkspace || showCustomerWorkspace) && 'vv-global-vendor-shell', showBusinessWorkspace && 'vv-business-shell')}>
-      {showAgentSidebar && <AgentSidebar collapsed={agentSidebarCollapsed} onToggle={() => setAgentSidebarCollapsed((value) => !value)} onNavigate={(id) => nav.reset(id)} onLogout={agentLogout} me={me} t={t} activeId={nav.id} />}
+    <div className={cx('flex h-full min-h-0 bg-white', showAgentSidebar ? 'vv-agent-shell' : showAdminSidebar ? 'vv-admin-shell' : 'flex-col', (showVendorWorkspace || showCustomerWorkspace) && 'vv-global-vendor-shell', showBusinessWorkspace && 'vv-business-shell')}>
+      {showAgentSidebar && <AgentSidebar onNavigate={jump} onLogout={agentLogout} me={me} t={t} activeId={nav.id} />}
       {showAdminSidebar && <AdminSidebar onNavigate={jump} onLogout={adminLogout} me={me} activeId={nav.id} />}
       <div className={cx('flex min-h-0 min-w-0 flex-1 flex-col', showAgentSidebar && 'vv-agent-main', showAdminSidebar && 'vv-admin-main')}>
-        {!showVendorWorkspace && !showCustomerWorkspace && (!customerPortalRoute || CUSTOMER_PORTAL_IDS.has(nav.id)) && <WebHeader onMenu={() => setDrawer(true)} hideTabs={showAgentSidebar || showAdminSidebar} blueBrand={showAgentSidebar} workspaceTheme={showAgentSidebar} adminHeader={showAdminSidebar} marketplaceCategories={!PORTAL_NO_BANNER_IDS.has(nav.id)} marketplaceAnnouncement={!PORTAL_NO_BANNER_IDS.has(nav.id)} />}
+        {!showVendorWorkspace && !showCustomerWorkspace && (!customerPortalRoute || CUSTOMER_PORTAL_IDS.has(nav.id)) && <WebHeader onMenu={() => setDrawer(true)} hideTabs={showAgentSidebar || showAdminSidebar} adminHeader={showAdminSidebar} agentHeader={showAgentSidebar} marketplaceCategories={!PORTAL_NO_BANNER_IDS.has(nav.id)} marketplaceAnnouncement={!PORTAL_NO_BANNER_IDS.has(nav.id)} />}
         <main className={cx('relative flex min-h-0 flex-1 flex-col bg-white', showAgentSidebar && 'vv-agent-main-content')}>
           <Phone frame={false} scale={1} web={desktop} onMenu={() => setDrawer(true)} />
         </main>

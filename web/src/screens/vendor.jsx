@@ -4,7 +4,7 @@ import {
   Package, CalendarCheck, FileText, IndianRupee, Plus, AlertTriangle, ChevronRight, Store, ShieldCheck, Clock, MessageCircle, Truck, Check, X, Briefcase, Building2,
   Upload, Wallet, BarChart3, Star, Settings, LogOut, MapPin, Boxes, CalendarClock, Crown, Download, Trash2, ImagePlus, Phone, TrendingUp, BadgeCheck, Minus, Info,
   LayoutDashboard, PanelLeftClose, PanelLeftOpen, Search, ChevronLeft, ChevronDown, Sun, Moon, UsersRound, MessageSquare, PackageCheck, UserRound,
-  Compass, Heart, Home, ClipboardList, ShieldAlert, ArrowLeft, Menu,
+  Compass, Heart, Home, ClipboardList, ShieldAlert, ArrowLeft, ArrowRight, Globe, Menu, Send,
 } from 'lucide-react'
 import { useApp } from '../store.jsx'
 import { useNav } from '../nav.jsx'
@@ -29,7 +29,7 @@ export const useMyVendor = () => {
 const VendorWorkspaceContext = createContext(false)
 
 const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap');
-.vx-shell { --bg:#f2fbf8; --ink:#0c2a26; --muted:#5f8279; --soft:#35625a; --line:rgba(16,150,120,.16); --glass:rgba(255,255,255,.7); --glass2:rgba(255,255,255,.9); --mint:#12b48f; --sky:#8a6420; --violet:#a67a2c; --gold:#d89a1d; --coral:#ff7a5c; --grad:linear-gradient(135deg,#27d9ae,#0fa98a); --r-lg:30px; --r-md:24px; --ease:cubic-bezier(.2,.8,.2,1); --sw:264px; --shellbg:linear-gradient(160deg,#fafffd 0%,#eafaf4 50%,#dff6ee 100%); --orb1:#9be8d0; --orb2:#b8f0e4; --side1:rgba(255,255,255,.88); --side2:rgba(255,255,255,.62); --hi:#fff; --g85:rgba(255,255,255,.85); --g70:rgba(255,255,255,.7); --rowh:#fff; --panel1:rgba(255,255,255,.72); --panel2:rgba(255,255,255,.4); --card1:rgba(255,255,255,.95); --card2:rgba(255,255,255,.7); --cardbd:rgba(255,255,255,.9); --btnl:#fff; --btnlh:#f4fffb; --h1a:#0c2a26; --h1b:#1b6b58; --tip:#0c2a26; --tipink:#fff; --track:rgba(18,150,120,.12); --dotfill:#fff; position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:var(--sw) minmax(0,1fr); gap:16px; height:100vh; padding:16px; font-family:'Plus Jakarta Sans',system-ui,sans-serif; color:var(--ink); background:var(--shellbg); transition:grid-template-columns .55s var(--ease); -webkit-font-smoothing:antialiased; }
+.vx-shell { --bg:#eff6ff; --ink:#0e1b2c; --muted:#526b8a; --soft:#415773; --line:rgba(37,99,235,.16); --glass:rgba(255,255,255,.7); --glass2:rgba(255,255,255,.9); --mint:#2563eb; --sky:#3b82f6; --violet:#60a5fa; --gold:#3b82f6; --coral:#ff7a5c; --grad:linear-gradient(135deg,#2563eb,#60a5fa); --r-lg:30px; --r-md:24px; --ease:cubic-bezier(.2,.8,.2,1); --sw:264px; --shellbg:linear-gradient(160deg,#ffffff 0%,#eff6ff 50%,#dbeafe 100%); --orb1:#bfdbfe; --orb2:#93c5fd; --side1:rgba(255,255,255,.88); --side2:rgba(255,255,255,.62); --hi:#fff; --g85:rgba(255,255,255,.85); --g70:rgba(255,255,255,.7); --rowh:#fff; --panel1:rgba(255,255,255,.72); --panel2:rgba(255,255,255,.4); --card1:rgba(255,255,255,.95); --card2:rgba(255,255,255,.7); --cardbd:rgba(255,255,255,.9); --btnl:#fff; --btnlh:#f5f9ff; --h1a:#0e1b2c; --h1b:#1d4ed8; --tip:#0e1b2c; --tipink:#fff; --track:rgba(37,99,235,.12); --dotfill:#fff; position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:var(--sw) minmax(0,1fr); gap:16px; height:100vh; padding:16px; font-family:'Plus Jakarta Sans',system-ui,sans-serif; color:var(--ink); background:var(--shellbg); transition:grid-template-columns .55s var(--ease); -webkit-font-smoothing:antialiased; }
 .vx-shell.is-collapsed { --sw:76px; }
 .vx-shell::before, .vx-shell::after { content:""; position:absolute; z-index:-1; border-radius:50%; filter:blur(90px); pointer-events:none; animation:vx-drift 22s ease-in-out infinite alternate; }
 .vx-shell::before { width:640px; height:640px; left:-120px; top:-160px; background:radial-gradient(circle,var(--orb1),transparent 65%); opacity:.8; }
@@ -131,7 +131,7 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 .vx-row:hover { transform:translateX(3px); background:var(--rowh); }
 .vx-row .ri { flex:none; width:36px; height:36px; border-radius:12px; display:grid; place-items:center; }
 .vx-row .ri.amber { background:rgba(255,190,70,.2); color:#8a5d05; }
-.vx-row .ri.violet { background:rgba(138, 100, 32, .14); color:#a67a2c; }
+.vx-row .ri.violet { background:rgba(37, 99, 235, .14); color:#2563eb; }
 .vx-row .ri.rose { background:rgba(255,122,92,.16); color:#d4492b; }
 .vx-row .rt { flex:1; min-width:0; }
 .vx-row .rt b { display:block; font-size:12.5px; }
@@ -168,9 +168,9 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 .vx-perf-stat { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; min-height:110px; padding:16px 18px; }
 .vx-perf-ic { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; }
 .vx-perf-ic.amber { background:rgba(245,171,41,.14); color:#ad6d09; }
-.vx-perf-ic.mint { background:rgba(18,180,143,.14); color:#0d8d74; }
-.vx-perf-ic.violet { background:rgba(138, 100, 32, .12); color:#a67a2c; }
-.vx-perf-ic.sky { background:rgba(138, 100, 32, .12); color:#6f5018; }
+.vx-perf-ic.mint { background:rgba(37,99,235,.14); color:#2563eb; }
+.vx-perf-ic.violet { background:rgba(37, 99, 235, .12); color:#3b82f6; }
+.vx-perf-ic.sky { background:rgba(37, 99, 235, .12); color:#1d4ed8; }
 .vx-perf-stat-text { display:grid; gap:2px; }
 .vx-perf-stat b { font-size:clamp(20px,2vw,28px); letter-spacing:-.04em; }
 .vx-perf-stat span { color:var(--muted); font-size:11px; font-weight:700; text-transform:none; }
@@ -192,9 +192,9 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 .vx-conversion-meta b { color:var(--ink); }
 .vx-conversion-bar { position:relative; height:10px; overflow:hidden; border-radius:999px; background:rgba(18,180,143,.12); }
 .vx-conversion-bar i { display:block; height:100%; border-radius:inherit; }
-.vx-conversion-bar i.mint { background:linear-gradient(90deg,#2ad9a4,#08a484); }
-.vx-conversion-bar i.sky { background:linear-gradient(90deg,#a67a2c,#8a6420); }
-.vx-conversion-bar i.violet { background:linear-gradient(90deg,#e4d6b8,#a67a2c); }
+.vx-conversion-bar i.mint { background:linear-gradient(90deg,#60a5fa,#2563eb); }
+.vx-conversion-bar i.sky { background:linear-gradient(90deg,#3b82f6,#2563eb); }
+.vx-conversion-bar i.violet { background:linear-gradient(90deg,#bfdbfe,#3b82f6); }
 .vx-ranked-list { display:flex; flex-direction:column; gap:12px; margin-top:18px; }
 .vx-ranked-row { display:grid; grid-template-columns:auto minmax(0,1fr) minmax(100px,1.2fr); align-items:center; gap:10px; }
 .vx-rank-index { display:grid; place-items:center; width:24px; height:24px; border-radius:8px; background:rgba(18,180,143,.12); color:#0c7d63; font-size:11px; font-weight:800; }
@@ -219,12 +219,12 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 @media (max-width: 980px) { .stats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .wide-grid, .lower-grid { grid-template-columns:1fr; } }
 @media (max-width: 640px) { .stats-grid { grid-template-columns:1fr; } .vx-perf-header { align-items:flex-start; flex-direction:column; } .vx-quality-wrap { flex-direction:column; } }
 .vx-shell {
-  --ink:#0c2a26; --muted:#5f8279; --soft:#35625a; --line:rgba(16,150,120,.16);
+  --ink:#0e1b2c; --muted:#526b8a; --soft:#415773; --line:rgba(37,99,235,.16);
   --glass:rgba(255,255,255,.7); --glass2:rgba(255,255,255,.9);
-  --mint:#12b48f; --sky:#8a6420; --violet:#a67a2c; --gold:#d89a1d; --coral:#ff7a5c;
-  --grad:linear-gradient(135deg,#27d9ae,#0fa98a); --r-lg:30px; --r-md:24px;
-  --sw:264px; --shellbg:linear-gradient(160deg,#fafffd 0%,#eafaf4 50%,#dff6ee 100%);
-  --orb1:#9be8d0; --orb2:#b8f0e4; --side1:rgba(255,255,255,.88); --side2:rgba(255,255,255,.62);
+  --mint:#2563eb; --sky:#3b82f6; --violet:#60a5fa; --gold:#3b82f6; --coral:#ff7a5c;
+  --grad:linear-gradient(135deg,#2563eb,#60a5fa); --r-lg:30px; --r-md:24px;
+  --sw:264px; --shellbg:linear-gradient(160deg,#ffffff 0%,#eff6ff 50%,#dbeafe 100%);
+  --orb1:#bfdbfe; --orb2:#93c5fd; --side1:rgba(255,255,255,.88); --side2:rgba(255,255,255,.62);
   position:relative; isolation:isolate; display:grid; grid-template-columns:var(--sw) minmax(0,1fr);
   gap:16px; width:100%; height:100%; min-height:0; max-height:100%; overflow:hidden;
   padding:16px; background:var(--shellbg); color:var(--ink);
@@ -453,20 +453,20 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) > .vv-vendor-workspace.vx-shell:not([data-theme='dark']) {
   --sw:192px;
   --ink:#0e1b2c;
-  --muted:#737b86;
-  --soft:#5b5f6b;
-  --line:#e4ddd0;
-  --mint:#8a6420;
-  --sky:#a67a2c;
-  --grad:linear-gradient(135deg,#8a6420,#a67a2c);
-  --shellbg:#f5f5f4;
+  --muted:#526b8a;
+  --soft:#415773;
+  --line:#cfe2ff;
+  --mint:#2563eb;
+  --sky:#3b82f6;
+  --grad:linear-gradient(135deg,#2563eb,#3b82f6);
+  --shellbg:#eff6ff;
   --side1:#fff;
   --side2:#fff;
   --r-lg:8px;
   --r-md:8px;
   gap:0;
   padding:0;
-  background:#f5f5f4;
+  background:#eff6ff;
   color:var(--ink);
   font-family:Inter,system-ui,sans-serif;
 }
@@ -476,7 +476,7 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-side {
   padding:14px 8px 10px;
   border:0;
-  border-right:1px solid #e4ddd0;
+  border-right:1px solid #cfe2ff;
   border-radius:0;
   background:#fff;
   box-shadow:none;
@@ -486,7 +486,7 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-brand {
   margin-bottom:8px;
   padding:2px 6px 12px;
-  border-bottom:1px solid #efeae0;
+  border-bottom:1px solid #e0edff;
 }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-logo,
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-av {
@@ -495,7 +495,7 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-group {
   padding:12px 8px 5px;
-  color:#737b86;
+  color:#526b8a;
   font-size:9px;
   font-weight:600;
   letter-spacing:.06em;
@@ -506,26 +506,26 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
   min-height:32px;
   padding:7px 8px;
   border-radius:4px;
-  color:#5b5f6b;
+  color:#415773;
   font-size:12px;
   font-weight:500;
 }
-.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item:hover { background:#efeae0; color:#0e1b2c; }
+.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item:hover { background:#e8f2ff; color:#0e1b2c; }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item.is-active,
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item.is-active:hover {
-  background:#f7f4ee;
-  color:#8a6420;
+  background:#dbeafe;
+  color:#1d4ed8;
 }
-.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item.is-active svg { color:#8a6420; }
+.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item.is-active svg { color:#2563eb; }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-plan {
   padding:10px;
-  border:1px solid #e4ddd0;
+  border:1px solid #cfe2ff;
   border-radius:6px;
-  background:#f8f6f2;
+  background:#f5f9ff;
   font-size:10px;
 }
-.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-plan > div { color:#5b5f6b; }
-.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-bar { background:#e4ddd0; }
+.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-plan > div { color:#415773; }
+.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-bar { background:#cfe2ff; }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-biz { border-radius:4px; }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-top {
   min-height:48px;
@@ -534,7 +534,7 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
   gap:10px;
   padding:6px 16px;
   border:0;
-  border-bottom:1px solid #e4ddd0;
+  border-bottom:1px solid #cfe2ff;
   border-radius:0;
   background:#fff;
   box-shadow:none;
@@ -553,17 +553,17 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
   flex:0 1 290px;
   height:32px;
   padding:0 10px;
-  border:1px solid #e4ddd0;
+  border:1px solid #cfe2ff;
   border-radius:4px;
-  background:#f5f5f4;
+  background:#eff6ff;
 }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-search input {
   color:#0e1b2c;
   font:500 12px Inter,system-ui,sans-serif;
 }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-search:focus-within {
-  border-color:#a67a2c;
-  box-shadow:0 0 0 2px rgba(138, 100, 32, .14);
+  border-color:#3b82f6;
+  box-shadow:0 0 0 2px rgba(37, 99, 235, .14);
 }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-theme-toggle,
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-ico {
@@ -572,9 +572,9 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
   border-color:transparent;
   border-radius:4px;
   background:transparent;
-  color:#737b86;
+  color:#526b8a;
 }
-.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-theme-toggle:hover { background:#efeae0; color:#8a6420; transform:none; }
+.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-theme-toggle:hover { background:#e0edff; color:#2563eb; transform:none; }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-me {
   padding:3px 6px;
   border:0;
@@ -586,7 +586,7 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
   padding:24px;
   border:0;
   border-radius:0;
-  background:#f5f5f4;
+  background:#eff6ff;
   box-shadow:none;
   backdrop-filter:none;
 }
@@ -594,10 +594,10 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-panel > .vx-dash > .vx-hero {
   min-height:0;
   padding:20px;
-  border:1px solid #e4ddd0;
+  border:1px solid #cfe2ff;
   border-radius:8px;
   background:#fff !important;
-  box-shadow:0 1px 2px rgba(138, 100, 32, .03);
+  box-shadow:0 1px 2px rgba(37, 99, 235, .04);
 }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-hero-art { display:none; }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-hero h1 {
@@ -606,22 +606,22 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
   letter-spacing:-.02em;
 }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-card {
-  border:1px solid #e4ddd0;
+  border:1px solid #cfe2ff;
   border-radius:8px;
   background:#fff;
-  box-shadow:0 1px 2px rgba(138, 100, 32, .03);
+  box-shadow:0 1px 2px rgba(37, 99, 235, .04);
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
 }
-.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-stat:hover { transform:translateY(-2px); box-shadow:0 4px 10px rgba(138, 100, 32, .06); }
+.vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-stat:hover { transform:translateY(-2px); box-shadow:0 4px 10px rgba(37, 99, 235, .08); }
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-top-row h3,
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-quick-card h3,
 .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-attention h3 { font-family:Inter,system-ui,sans-serif; }
 @media (max-width:680px) {
   .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-side {
-    border:1px solid #e4ddd0;
+    border:1px solid #cfe2ff;
     border-radius:8px;
-    box-shadow:0 10px 24px rgba(138, 100, 32, .12);
+    box-shadow:0 10px 24px rgba(37, 99, 235, .12);
   }
   .vv-vendor-workspace-route:not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-top {
     min-height:56px;
@@ -640,23 +640,23 @@ const VX_CSS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakar
   }
 }
 .vv-customer-route > .vv-vendor-workspace.vx-shell:not([data-theme='dark']) {
-  --mint:#8a6420;
-  --sky:#b98f3e;
-  --grad:linear-gradient(135deg,#8a6420,#b98f3e);
-  --shellbg:#fbfaf7;
-  background:#fbfaf7;
+  --mint:#2563eb;
+  --sky:#60a5fa;
+  --grad:linear-gradient(135deg,#2563eb,#60a5fa);
+  --shellbg:#eff6ff;
+  background:#eff6ff;
 }
 .vv-customer-route .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item.is-active,
 .vv-customer-route .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item.is-active:hover {
-  background:#f3ead6;
-  color:#6f5018;
+  background:#dbeafe;
+  color:#1d4ed8;
 }
-.vv-customer-route .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item.is-active svg { color:#8a6420; }
+.vv-customer-route .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-nav-item.is-active svg { color:#2563eb; }
 .vv-customer-route .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-search:focus-within {
-  border-color:#8a6420;
-  box-shadow:0 0 0 2px rgba(138,100,32,.14);
+  border-color:#2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,.14);
 }
-.vv-customer-route .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-panel { background:#fbfaf7; }
+.vv-customer-route .vv-vendor-workspace.vx-shell:not([data-theme='dark']) .vx-panel { background:#eff6ff; }
 `
 
 const VENDOR_NAV = [
@@ -686,13 +686,9 @@ function useRemoteListingCount() {
 
 function VendorSidebar({ active, vendor, collapsed, onNavigate }) {
   const nav = useNav()
-  const { setMe, me, threads, listings, settings } = useApp()
+  const { setMe, me, threads } = useApp()
   const businessSupplier = me.role === 'business'
   const unread = authService.isRemote ? 0 : (threads?.vendor || []).reduce((sum, thread) => sum + thread.unread, 0)
-  const plan = settings?.plans?.find((item) => item.name === vendor?.plan)
-  const remoteUsed = useRemoteListingCount()
-  const used = authService.isRemote ? remoteUsed ?? 0 : listings.filter((item) => item.vendorId === me.vendorId).length
-  const limit = authService.isRemote ? 0 : Number(plan?.listings) || 0
   const navRef = useRef(null)
   const [pill, setPill] = useState(null)
 
@@ -707,10 +703,13 @@ function VendorSidebar({ active, vendor, collapsed, onNavigate }) {
   }
 
   const label = (text) => (businessSupplier && text === 'Quote requests' ? 'Vendor RFQs' : businessSupplier && text.startsWith('Reviews') ? 'Buyer reviews' : text)
+  const displayName = me.name || vendor?.name || 'Vendor'
+  const initials = displayName.split(/\s+/).filter(Boolean).map((part) => part[0]).slice(0, 2).join('').toUpperCase() || 'V'
 
   return (
     <aside className="vx-side">
-      <div className="vx-brand"><span className="vx-logo" style={{ background: '#ffffff', border: '1px solid rgba(22, 41, 68, 0.12)', boxShadow: '0 4px 12px rgba(22, 41, 68, 0.08)' }}><BrandLogoMark size={26} /></span><div className="vx-bt"><b>VendorVerse</b><small>{businessSupplier ? 'Supplier workspace' : 'Vendor workspace'}</small></div></div>
+      <div className="vx-brand"><span className="vx-logo" style={{ background: '#ffffff', border: '1px solid rgba(22, 41, 68, 0.12)', boxShadow: '0 4px 12px rgba(22, 41, 68, 0.08)' }}><BrandLogoMark size={22} /></span><div className="vx-bt"><b>VendorVerse</b><small>{businessSupplier ? 'Supplier workspace' : 'Vendor workspace'}</small></div></div>
+      <button type="button" className="vx-home-back" aria-label="Back to home" title={collapsed ? 'Back to home' : undefined} onClick={() => { nav.go('c_home'); onNavigate?.() }}><ArrowLeft size={14} strokeWidth={2} aria-hidden="true" /><span className="vx-lbl">Back to home</span></button>
       <nav id="vendor-workspace-navigation" className="vx-nav" ref={navRef} aria-label={businessSupplier ? 'Business supplier workspace' : 'Vendor workspace'}>
         <span className="vx-pill" aria-hidden="true" style={pill ? { transform: `translateY(${pill.y}px)`, height: pill.h, opacity: 1 } : undefined} />
         {VENDOR_NAV.map(([group, items]) => (
@@ -718,18 +717,17 @@ function VendorSidebar({ active, vendor, collapsed, onNavigate }) {
             <div className="vx-group">{group}</div>
             {items.map(([I, text, id]) => (
               <button type="button" key={id} title={collapsed ? label(text) : undefined} aria-label={collapsed ? id === 'messages' && unread > 0 ? `${label(text)}, ${unread} unread` : label(text) : undefined} aria-current={active === id ? 'page' : undefined} className={cx('vx-nav-item', active === id && 'is-active')} onClick={() => { nav.go(id); onNavigate?.() }}>
-                <I size={17} /><span className="vx-lbl">{label(text)}</span>
+                <I size={16} strokeWidth={1.85} /><span className="vx-lbl">{label(text)}</span>
                 {id === 'messages' && unread > 0 && <span className="vx-badge">{unread}</span>}
               </button>
             ))}
           </Fragment>
         ))}
       </nav>
-      <div className="vx-plan">
-        <div><span>{authService.isRemote ? 'Your catalogue' : vendor?.plan ? `${vendor.plan} plan` : 'No active plan'}</span><span>{limit ? `${used} of ${limit} listings` : `${used} listings`}</span></div>
-        <div className="vx-bar"><i style={{ width: `${limit ? Math.min(100, (used / limit) * 100) : 0}%` }} /></div>
+      <div className="vx-side-bottom">
+        <div className="vx-side-user"><span className="vx-side-avatar">{initials}</span><div className="vx-lbl"><b>{displayName}</b><small>{businessSupplier ? 'Supplier' : 'Owner'}</small></div></div>
+        <button type="button" className="vx-nav-item vx-logout" title={collapsed ? 'Log out' : undefined} onClick={logout}><LogOut size={16} strokeWidth={1.85} /><span className="vx-lbl">Log out</span></button>
       </div>
-      <button type="button" className="vx-nav-item vx-logout" title={collapsed ? 'Log out' : undefined} onClick={logout}><LogOut size={17} /><span className="vx-lbl">Log out</span></button>
     </aside>
   )
 }
@@ -891,9 +889,6 @@ export function VendorWorkspace({ children, variant = 'vendor', header }) {
           {variant === 'business' && header
             ? header({ onWorkspaceToggle: toggleWorkspace, mobile, mobileOpen, collapsed })
             : <header className="vx-top">
-              {!mobile && !customer && <button type="button" className="vx-toggle" aria-controls="vendor-workspace-navigation" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed} onClick={toggleWorkspace}>
-                <ChevronLeft size={15} />
-              </button>}
               {variant === 'vendor' && <nav className="vx-top-nav" aria-label="Vendor workspace shortcuts">
                 {topNavItems.map(([Icon, text, id]) => (
                   <button type="button" key={id} title={topNavLabel(text)} aria-label={topNavLabel(text)} aria-current={nav.id === id ? 'page' : undefined} className={cx('vx-top-nav-item', nav.id === id && 'is-active')} onClick={() => nav.go(id)}>
@@ -903,13 +898,23 @@ export function VendorWorkspace({ children, variant = 'vendor', header }) {
               </nav>}
               <form className="vx-search" role="search" onSubmit={(e) => {
                 e.preventDefault()
-                if (!customer) return
                 const q = new FormData(e.currentTarget).get('q')?.toString().trim()
-                nav.go('c_explore', q ? { q } : {})
-              }}><Search size={16} /><input name="q" placeholder={customer ? 'Search services, vendors, products…' : 'Search listings, quotes, messages…'} aria-label="Search" /></form>
-              <div className="vx-ico"><NotifBell role={customer ? 'customer' : 'vendor'} dropdown /></div>
-              {!customer && <button type="button" className="vx-locale" onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} aria-label="Switch language">{lang === 'en' ? 'EN | हिन्दी' : 'हि | EN'} <ChevronDown size={12} /></button>}
-              <div className="vx-me"><div className="vx-av">{(me.name || 'V').split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</div><div><b>{me.name || (customer ? 'Customer' : 'Vendor')}</b><small>{customer ? 'Customer' : 'Owner'}</small></div></div>
+                if (customer) {
+                  nav.go('c_explore', q ? { q } : {})
+                  return
+                }
+                if (!q) { nav.go('v_listings'); return }
+                const lower = q.toLowerCase()
+                if (lower.includes('quote') || lower.includes('rfq') || lower.includes('book')) nav.go('v_work')
+                else if (lower.includes('mess') || lower.includes('chat')) nav.go('messages')
+                else if (lower.includes('order')) nav.go('v_orders')
+                else nav.go('v_listings')
+              }}><Search size={16} /><input name="q" placeholder={customer ? 'Search services, vendors, products…' : 'Search listings, quotes, messages…'} aria-label="Search" />{!customer && <button type="submit" className="vx-search-submit" aria-label="Search"><ArrowRight size={14} /></button>}</form>
+              <div className="vx-top-actions">
+                {!customer && <button type="button" className="vx-locale" onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} aria-label="Switch language"><Globe size={14} />{lang === 'en' ? 'English' : 'हिन्दी'} <ChevronDown size={12} /></button>}
+                <div className="vx-ico"><NotifBell role={customer ? 'customer' : 'vendor'} dropdown /></div>
+                {customer && <div className="vx-me"><div className="vx-av">{(me.name || 'V').split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</div><div><b>{me.name || 'Customer'}</b><small>Customer</small></div></div>}
+              </div>
             </header>}
           <main className="vx-panel">{children}</main>
         </section>
@@ -1631,7 +1636,7 @@ export function VendorProfile() {
     <Screen title="Business profile" footer={<Button full size="lg" onClick={save}>Save changes</Button>}>
       <DemoPhonePePayment open={!!selectedPlan} amount={selectedPlan?.price} title={`${selectedPlan?.name || ''} subscription`} onClose={() => setSelectedPlan(null)} onSuccess={() => { patchVendor(v.id, { plan: selectedPlan.name }); setPaymentDone(selectedPlan); setSelectedPlan(null) }} />
       <div className="vv-vendor-profile-body">
-      <h1 className="vx-prof-title">Business profile</h1>
+      <div className="vx-prof-head"><p className="vx-prof-kicker">Account &amp; workspace</p><h1 className="vx-prof-title">Business profile</h1></div>
       <Dialog open={businessOpen} onClose={() => setBusinessOpen(false)} title="Create business workspace" actions={<><Button variant="secondary" className="flex-1" onClick={() => setBusinessOpen(false)}>Cancel</Button><Button className="flex-1" onClick={createBusinessWorkspace}>Create & open</Button></>}><p className="text-sm leading-relaxed text-ink-600">This workspace uses your verified vendor account as the supplier identity. Vendors will be able to send bulk RFQs, compare terms and place purchase orders with you.</p><div className="mt-4"><Input label="Business / company name" required value={businessName} onChange={(e) => setBusinessName(e.target.value)} /></div></Dialog>
       <Dialog open={deleteOpen} onClose={() => setDeleteOpen(false)} title={me.role === 'business' ? 'Delete business workspace?' : 'Delete vendor account?'} actions={<><Button variant="secondary" className="flex-1" onClick={() => setDeleteOpen(false)}>Keep account</Button><Button variant="danger" className="flex-1" onClick={deleteAccount}>Confirm delete</Button></>}><p className="text-sm leading-relaxed text-ink-600">{me.role === 'business' ? 'Your vendor workspace and marketplace listings will remain available. Only the Business Supplier workspace will be removed.' : 'This demo will close the vendor session and record the account as deleted. Production deletion would require backend data-retention and verification rules.'}</p></Dialog>
       <div className="vx-prof-col">
@@ -1705,93 +1710,95 @@ export function VendorDashboard() {
     { label: 'Booking requests', value: bookingRequests, icon: CalendarCheck, tone: 'cyan', caption: 'Awaiting your response', route: 'v_booking' },
   ]
   const funnelRows = [
-    { label: 'Requests', value: matchingRfqs.length, tone: 'mint' },
-    { label: 'Quotes sent', value: quoteCount, tone: 'sky' },
-    { label: 'Accepted', value: acceptedCount, tone: 'violet' },
+    { label: 'Requests', value: matchingRfqs.length, color: 'bg-blue-600' },
+    { label: 'Quotes sent', value: quoteCount, color: 'bg-sky-400' },
+    { label: 'Accepted', value: acceptedCount, color: 'bg-emerald-500' },
   ]
-  return <VendorWorkspace><div className="vx-perf-shell vx-vendor-dash">
-      <header className="vx-perf-header">
-        <div>
-          <p className="vx-perf-kicker">Workspace overview · {today}</p>
-          <h2>{greeting}, {firstName}</h2>
-          <p className="vx-perf-subtitle">{v.name} · Your business activity at a glance</p>
-        </div>
-        <div className="vx-perf-actions">
-          {v.status === 'approved' && <span className="vx-perf-pill"><ShieldCheck size={14} /> Verified business</span>}
-          <Button size="sm" variant="secondary" icon={UserRound} onClick={() => nav.go('v_profile')}>Edit profile</Button>
-          <Button size="sm" variant="secondary" icon={BarChart3} onClick={() => nav.go('v_perf')}>Performance</Button>
-          <Button size="sm" icon={Plus} onClick={() => nav.go('v_listing_edit')}>Add listing</Button>
-        </div>
-      </header>
-      {banner}
+  const recentListings = mine.slice(0, 5)
+  const verified = v.status === 'approved'
 
-      <div className="vx-perf-grid stats-grid vx-kpi-strip">
-        {stats.map(({ label, value, icon: Icon, tone, caption, route }) => (
-          <button type="button" key={label} className="vx-card vx-perf-stat" onClick={() => nav.go(route)}>
-            <span className={`vx-perf-ic ${tone}`}><Icon size={18} /></span>
-            <span className="vx-perf-stat-text"><b>{value}</b><span>{label}</span></span>
-            <small>View</small>
-            <span className="vx-dash-stat-caption">{caption}</span>
+  return <VendorWorkspace><div className="vv-admin-reference-dashboard vv-vendor-reference-dashboard">
+    <div className="vv-admin-reference-heading">
+      <div>
+        <p>Workspace overview · {today} · {v.name}</p>
+        <h1>{greeting}, {firstName}</h1>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {verified && <Badge tone="green">Verified</Badge>}
+        <Button size="sm" variant="secondary" icon={UserRound} onClick={() => nav.go('v_profile')}>Edit profile</Button>
+        <Button size="sm" variant="secondary" icon={BarChart3} onClick={() => nav.go('v_perf')}>Analytics</Button>
+        <Button size="sm" icon={Plus} onClick={() => nav.go('v_listing_edit')}>Add listing</Button>
+      </div>
+    </div>
+
+    {banner}
+
+    <div className="vv-admin-reference-kpis">
+      <Stat label={me.role === 'business' ? 'Vendor RFQs' : 'Quote requests'} value={toQuote.length} icon={FileText} tone="violet" caption="↗ Ready for quotation" onClick={() => nav.go('v_work')} />
+      <Stat label="Quotes sent" value={quoteCount} icon={Send} tone="rose" caption={`↗ ${acceptedCount} accepted`} onClick={() => nav.go('v_work')} />
+      <Stat label="Live listings" value={live} icon={Package} tone="amber" caption={`↗ ${mine.length} total listings`} onClick={() => nav.go('v_listings')} />
+      <Stat label="Booking requests" value={bookingRequests} icon={CalendarCheck} tone="emerald" caption="↗ Awaiting your reply" onClick={() => nav.go('v_booking')} />
+    </div>
+
+    <div className="vv-admin-reference-grid">
+      <Card className="vv-admin-reference-panel !p-0">
+        <div className="vv-admin-reference-panel-head">
+          <div>
+            <h2>Recent listings</h2>
+            <p>Your catalogue and publication status</p>
+          </div>
+          <Button size="sm" variant="secondary" onClick={() => nav.go('v_listings')}>View all</Button>
+        </div>
+        {recentListings.length > 0 && <div className="vv-admin-reference-table-head"><span>Listing</span><span>Category</span><span>Type</span><span>Status</span></div>}
+        {recentListings.map((item) => (
+          <button type="button" key={item.id} onClick={() => nav.go('v_listing_edit', { id: item.id })} className="vv-admin-reference-row">
+            <span className="truncate font-bold">{item.title}</span>
+            <span className="truncate">{cat(item.cat).name}</span>
+            <span>{item.type === 'service' ? 'Service' : 'Product'}</span>
+            <StatusBadge s={item.status} />
           </button>
         ))}
-      </div>
+        {!recentListings.length && <EmptyState icon={Package} title="No listings yet" body="Create a listing. It stays a draft until you submit it and it is approved." action={<Button size="sm" onClick={() => nav.go('v_listing_edit')}>Add listing</Button>} />}
+      </Card>
 
-      <div className="vx-perf-grid wide-grid">
-        <section className="vx-card vx-perf-card">
-          <div className="vx-top-row">
-            <div><h3>Customer enquiries</h3><p className="s">Enquiry activity over time</p></div>
-            <div className="vx-seg vx-perf-period" aria-label="Chart time range">
-              {['6 weeks', '30 days', '90 days'].map((item) => <button type="button" key={item} className={range === item ? 'on' : ''} aria-pressed={range === item} onClick={() => setRange(item)}>{item}</button>)}
-            </div>
-          </div>
-          <VendorTrendChart data={trendData} />
-        </section>
-
-        <section className="vx-card vx-perf-card">
-          <div className="vx-top-row">
-            <div><h3>Quote conversion</h3><p className="s">Your RFQ pipeline</p></div>
-            <button type="button" className="vx-text-link" onClick={() => nav.go('v_work')}>View requests <ChevronRight size={14} /></button>
-          </div>
-          <div className="vx-conversion-list">
-            {funnelRows.map((row) => (
-              <div key={row.label} className="vx-conversion-row">
-                <div className="vx-conversion-meta"><span>{row.label}</span><b>{row.value}</b></div>
-                <div className="vx-conversion-bar"><i className={row.tone} style={{ width: `${(row.value / funnelMax) * 100}%` }} /></div>
+      <div className="space-y-4">
+        <Card className="vv-admin-reference-panel">
+          <h2>Quote conversion</h2>
+          {funnelRows.map((row) => (
+            <div key={row.label} className="mt-4">
+              <div className="flex justify-between text-xs font-semibold text-ink-600">
+                <span>{row.label}</span>
+                <span>{row.value}</span>
               </div>
-            ))}
-          </div>
-        </section>
-      </div>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink-100">
+                <div className={cx('h-full rounded-full', row.color)} style={{ width: `${Math.max((row.value / funnelMax) * 100, row.value ? 8 : 0)}%` }} />
+              </div>
+            </div>
+          ))}
+        </Card>
 
-      <div className="vx-perf-grid lower-grid">
-        <section className="vx-card vx-perf-card vx-attention vx-dash-attention">
-          <div className="vx-top-row">
-            <div><h3>Needs your attention {todo > 0 && <span className="vx-count">{todo}</span>}</h3><p className="s">Items that may need a response</p></div>
-            <button type="button" className="vx-text-link" onClick={() => nav.go('v_work')}>View work <ChevronRight size={14} /></button>
-          </div>
-          <div className="vx-rows">
-            {th.filter((thread) => thread.unread > 0).map((thread) => <button type="button" className="vx-row" key={thread.id} onClick={() => nav.go('chat', { id: thread.id })}><span className="ri violet"><MessageCircle size={17} /></span><span className="rt"><b>{thread.unread} new from {thread.name}</b><small>{thread.msgs[thread.msgs.length - 1]?.t}</small></span><ChevronRight size={16} /></button>)}
-            {toQuote.map((request) => <button type="button" className="vx-row" key={request.id} onClick={() => nav.go('v_rfq', { id: request.id })}><span className="ri amber"><FileText size={17} /></span><span className="rt"><b>Quote {request.id}</b><small>{request.title}</small></span><ChevronRight size={16} /></button>)}
-            {fix.map((item) => <button type="button" className="vx-row" key={item.id} onClick={() => nav.go('v_listing_edit', { id: item.id })}><span className="ri rose"><AlertTriangle size={17} /></span><span className="rt"><b>Listing {item.status}</b><small>{item.title}</small></span><ChevronRight size={16} /></button>)}
-            {todo === 0 && <div className="vx-empty"><Check size={19} /><span>You are all caught up.</span></div>}
-          </div>
-        </section>
-
-        <section className="vx-card vx-perf-card">
-          <div className="vx-top-row">
-            <div><h3>Top categories</h3><p className="s">Approved listings in your catalogue</p></div>
-            <button type="button" className="vx-text-link" onClick={() => nav.go('v_listings')}>View all <ChevronRight size={14} /></button>
-          </div>
-          <div className="vx-cat-list">
-            {topCategories.map((category) => {
-              const Icon = category.icon
-              return <button type="button" key={category.id} className="vx-cat-row" onClick={() => nav.go('v_listings')}><span className="ci"><Icon size={18} /></span><b>{category.name}</b><em>{category.count}</em></button>
-            })}
-            {!topCategories.length && <EmptyState icon={Store} title="No approved listings yet" body="Approved products and services will appear by category here." action={<Button size="sm" onClick={() => nav.go('v_listing_edit')}>Add listing</Button>} />}
-          </div>
-        </section>
+        <Card className="vv-admin-reference-panel">
+          <h2>Needs your attention</h2>
+          <button type="button" onClick={() => nav.go('v_work')} className="vv-admin-moderation-row text-amber-800">
+            <FileText size={16} />{toQuote.length} open quote requests <ChevronRight size={15} />
+          </button>
+          <button type="button" onClick={() => nav.go('v_listings')} className="vv-admin-moderation-row text-rose-800">
+            <AlertTriangle size={16} />{fix.length} listings need changes <ChevronRight size={15} />
+          </button>
+          <button type="button" onClick={() => nav.go('messages')} className="vv-admin-moderation-row text-violet-800">
+            <MessageCircle size={16} />{unread} unread messages <ChevronRight size={15} />
+          </button>
+          {todo === 0 && <div className="mt-3 flex items-center gap-2 rounded-xl bg-ink-50 px-3 py-2 text-xs font-semibold text-ink-600"><Check size={14} />You are all caught up.</div>}
+        </Card>
       </div>
-    </div></VendorWorkspace>
+    </div>
+
+    <div className="vv-admin-reference-footer-stats">
+      <button type="button" onClick={() => nav.go('messages')}><b>{th.length}</b><span>Conversations</span></button>
+      <button type="button" onClick={() => nav.go('v_listings')}><b>{topCategories.length}</b><span>Live categories</span></button>
+      <button type="button" onClick={() => nav.go('v_booking')}><b>{bookings.filter((b) => b.vendorId === vid).length}</b><span>Total bookings</span></button>
+    </div>
+  </div></VendorWorkspace>
 }
 
 /* ================= QUOTE REQUESTS ================= */
@@ -1879,16 +1886,24 @@ export function VendorMore() {
   ]
   return (
     <VendorWorkspace>
-    <Screen title="More" back={false} pad={false}>
+    <Screen title="Settings & more" headerless pad={false}>
       <div className="vx-more">
+        <div className="vv-admin-reference-heading">
+          <div>
+            <p>Account &amp; workspace settings</p>
+            <h1>Settings &amp; more</h1>
+          </div>
+          <Button size="sm" variant="secondary" icon={UserRound} onClick={() => nav.go('v_profile')}>Edit profile</Button>
+        </div>
+
         <button type="button" className="vx-more-profile" onClick={() => nav.go('v_profile')}>
-          <span className="vx-more-logo"><Store size={30} /></span>
+          <span className="vx-more-logo"><Store size={24} /></span>
           <span className="vx-more-profile-text">
             <b>{v?.name || 'Your business'}</b>
             <span>{me.name}</span>
-            <span className="vx-more-status">{v?.status === 'approved' ? <Badge tone="green"><ShieldCheck size={13} />Verified</Badge> : <StatusBadge s={v?.status || 'draft'} />}</span>
+            <span className="vx-more-status">{v?.status === 'approved' ? <Badge tone="green"><ShieldCheck size={12} />Verified</Badge> : <StatusBadge s={v?.status || 'draft'} />}</span>
           </span>
-          <ChevronRight size={22} />
+          <ChevronRight size={18} />
         </button>
 
         {moreSections.map((section) => (
@@ -1897,16 +1912,18 @@ export function VendorMore() {
             <div className="vx-more-grid">
               {section.items.map(({ icon: Icon, title, subtitle, onClick }) => (
                 <button type="button" key={title} className="vx-more-item" onClick={onClick}>
-                  <span className="vx-more-ic"><Icon size={22} /></span>
+                  <span className="vx-more-ic"><Icon size={18} /></span>
                   <span className="vx-more-text"><b>{title}</b>{subtitle && <small>{subtitle}</small>}</span>
-                  <ChevronRight size={18} className="vx-more-chev" />
+                  <ChevronRight size={16} className="vx-more-chev" />
                 </button>
               ))}
             </div>
           </section>
         ))}
 
-        <Button full variant="dangerSoft" icon={LogOut} onClick={() => { setMe({ role: null, loggedIn: false, guest: false, vendorId: 'v-me', name: '' }); nav.reset('c_home') }}>Log out</Button>
+        <div className="vx-more-footer">
+          <Button variant="dangerSoft" icon={LogOut} onClick={() => { setMe({ role: null, loggedIn: false, guest: false, vendorId: 'v-me', name: '' }); nav.reset('c_home') }}>Log out</Button>
+        </div>
       </div>
       <Dialog open={businessOpen} onClose={() => setBusinessOpen(false)} title="Become a supplier / business" actions={<><Button variant="secondary" className="flex-1" onClick={() => setBusinessOpen(false)}>Cancel</Button><Button className="flex-1" onClick={() => { createBusinessWorkspace(); setBusinessOpen(false) }}>Create & open</Button></>}><p className="text-sm leading-relaxed text-ink-600">Use your existing vendor identity as a Business / Company supplier. Vendors can send bulk RFQs, review quotations and place purchase orders with you.</p><div className="mt-4"><Input label="Business / company name" required value={businessName} onChange={(e) => setBusinessName(e.target.value)} /></div></Dialog>
     </Screen>
