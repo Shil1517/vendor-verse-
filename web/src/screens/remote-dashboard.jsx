@@ -112,8 +112,8 @@ export function RemoteVendorDashboard() {
     ...(conversations ? [{ label: 'Conversations', value: conversations.length, icon: MessageCircle, caption: 'Customer chats', route: 'messages' }] : []),
   ]
   const funnelRows = [
-    { label: 'Requests', value: rfqs.length, color: 'bg-amber-600' },
-    { label: 'Quotes sent', value: quotesReady ? quoted.length : 0, display: quotesReady ? quoted.length : '…', color: 'bg-amber-400' },
+    { label: 'Requests', value: rfqs.length, color: 'bg-blue-600' },
+    { label: 'Quotes sent', value: quotesReady ? quoted.length : 0, display: quotesReady ? quoted.length : '…', color: 'bg-sky-400' },
     { label: 'Accepted', value: quotesReady ? accepted.length : 0, display: quotesReady ? accepted.length : '…', color: 'bg-emerald-500' },
   ]
   const verified = vendor.roles?.some((role) => role.status === 'verified')

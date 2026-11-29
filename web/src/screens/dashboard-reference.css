@@ -1,5 +1,5 @@
 /* Shared visual layer for the role workspaces.
-   Note: Admin and Sales Agent use the warm ivory/gold dashboard-reference theme below. */
+   Note: Admin and Sales Agent use the blue & light blue dashboard-reference theme below. */
 .vv-vendor-dashboard-route {
   --vv-ref-ink: #0c2233;
   --vv-ref-muted: #5b7080;
@@ -64,60 +64,51 @@
   }
 }
 
-/* Admin & Sales Agent sidebars + pages: match the warm ivory, white & brown/gold palette used across customer and vendor workspaces. */
+/* Admin & Sales Agent sidebars + pages: clean white, light blue & blue palette across dashboards. */
 .vv-admin-shell,
 .vv-agent-shell {
-  background: #f5f5f4;
-  --color-brand-50: #f7f4ee;
-  --color-brand-100: #efeae0;
-  --color-brand-200: #e4d6b8;
-  --color-brand-300: #d3bb84;
-  --color-brand-400: #b98f3e;
-  --color-brand-500: #a67a2c;
-  --color-brand-600: #8a6420;
-  --color-brand-700: #6f5018;
-  --color-brand-800: #583f13;
-  --color-brand-900: #3f2d0d;
-  --color-emerald-50: #f7f4ee;
-  --color-emerald-100: #efeae0;
-  --color-emerald-200: #e4d6b8;
-  --color-emerald-300: #d3bb84;
-  --color-emerald-400: #b98f3e;
-  --color-emerald-500: #a67a2c;
-  --color-emerald-600: #8a6420;
-  --color-emerald-700: #6f5018;
-  --color-emerald-800: #583f13;
-  --color-emerald-900: #3f2d0d;
-  --color-teal-50: #f7f4ee;
-  --color-teal-100: #efeae0;
-  --color-teal-200: #e4d6b8;
-  --color-teal-300: #d3bb84;
-  --color-teal-400: #b98f3e;
-  --color-teal-500: #a67a2c;
-  --color-teal-600: #8a6420;
-  --color-teal-700: #6f5018;
-  --color-teal-800: #583f13;
-  --color-teal-900: #3f2d0d;
-  --color-green-50: #f7f4ee;
-  --color-green-100: #efeae0;
-  --color-green-200: #e4d6b8;
-  --color-green-300: #d3bb84;
-  --color-green-400: #b98f3e;
-  --color-green-500: #a67a2c;
-  --color-green-600: #8a6420;
-  --color-green-700: #6f5018;
-  --color-green-800: #583f13;
-  --color-green-900: #3f2d0d;
-  --color-ink-50: #f8f6f2;
-  --color-ink-100: #efeae0;
-  --color-ink-200: #e4ddd0;
-  --color-ink-300: #cbc4b6;
-  --color-ink-400: #9a9588;
-  --color-ink-500: #737b86;
-  --color-ink-600: #5b5f6b;
-  --color-ink-700: #3b4350;
-  --color-ink-800: #1f2a3a;
+  font-family: "Figtree", "DM Sans", Inter, system-ui, sans-serif;
+  background: #eff6ff;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-teal-50: #eff6ff;
+  --color-teal-100: #dbeafe;
+  --color-teal-200: #bfdbfe;
+  --color-teal-300: #93c5fd;
+  --color-teal-400: #60a5fa;
+  --color-teal-500: #3b82f6;
+  --color-teal-600: #2563eb;
+  --color-teal-700: #1d4ed8;
+  --color-teal-800: #1e40af;
+  --color-teal-900: #1e3a8a;
+  --color-ink-50: #f5f9ff;
+  --color-ink-100: #e5effd;
+  --color-ink-200: #cfe2ff;
+  --color-ink-300: #b2ccf0;
+  --color-ink-400: #7c94b2;
+  --color-ink-500: #526b8a;
+  --color-ink-600: #415773;
+  --color-ink-700: #2b3f57;
+  --color-ink-800: #172a42;
   --color-ink-900: #0e1b2c;
+}
+
+/* Keep the content typography aligned with the workspace sidebar. */
+.vv-admin-shell :is(h1, h2, h3, h4),
+.vv-agent-shell :is(h1, h2, h3, h4) {
+  font-family: "Bricolage Grotesque", "Figtree", Inter, system-ui, sans-serif;
+}
+.vv-admin-shell :is(button, input, select, textarea),
+.vv-agent-shell :is(button, input, select, textarea) {
+  font-family: inherit;
 }
 .vv-admin-shell .vv-agent-sidebar.vv-admin-sidebar,
 .vv-agent-shell .vv-agent-sidebar.vv-admin-sidebar {
@@ -133,7 +124,7 @@
   padding: 16px 12px 12px;
   overflow: hidden;
   border: 0;
-  border-right: 1px solid #e4ddd0;
+  border-right: 1px solid #cfe2ff;
   border-radius: 0;
   background: #fff;
   box-shadow: none;
@@ -156,7 +147,7 @@
   gap: 10px;
   margin-bottom: 4px;
   padding: 2px 6px 12px;
-  border-bottom: 1px solid #efeae0;
+  border-bottom: 1px solid #e0edff;
 }
 .vv-admin-shell .vv-admin-sidebar .vx-home-back,
 .vv-agent-shell .vv-admin-sidebar .vx-home-back {
@@ -188,7 +179,7 @@
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-brand-copy span,
 .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-brand-copy span {
   margin-top: 2px;
-  color: #737b86;
+  color: #526b8a;
   font-size: 11.5px;
   line-height: 1.25;
   white-space: nowrap;
@@ -204,14 +195,14 @@
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(138, 100, 32, .3) transparent;
+  scrollbar-color: rgba(37, 99, 235, .28) transparent;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-admin-sidebar-nav::-webkit-scrollbar,
 .vv-agent-shell .vv-admin-sidebar .vv-admin-sidebar-nav::-webkit-scrollbar { display: block; width: 5px; height: 0; }
 .vv-admin-shell .vv-admin-sidebar .vv-admin-sidebar-nav::-webkit-scrollbar-track,
 .vv-agent-shell .vv-admin-sidebar .vv-admin-sidebar-nav::-webkit-scrollbar-track { background: transparent; }
 .vv-admin-shell .vv-admin-sidebar .vv-admin-sidebar-nav::-webkit-scrollbar-thumb,
-.vv-agent-shell .vv-admin-sidebar .vv-admin-sidebar-nav::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(138, 100, 32, .3); }
+.vv-agent-shell .vv-admin-sidebar .vv-admin-sidebar-nav::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(37, 99, 235, .28); }
 .vv-admin-shell .vv-admin-sidebar .vv-admin-sidebar-group,
 .vv-agent-shell .vv-admin-sidebar .vv-admin-sidebar-group {
   display: flex;
@@ -225,7 +216,7 @@
 .vv-admin-shell .vv-admin-sidebar .vv-admin-sidebar-label,
 .vv-agent-shell .vv-admin-sidebar .vv-admin-sidebar-label {
   margin: 8px 10px 3px;
-  color: #737b86;
+  color: #526b8a;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .07em;
@@ -243,7 +234,7 @@
   padding: 5px 10px;
   border-radius: 10px;
   background: transparent;
-  color: #5b5f6b;
+  color: #415773;
   font-size: 13px;
   font-weight: 500;
   text-align: left;
@@ -266,28 +257,28 @@
   padding: 0;
   border-radius: 0;
   background: transparent;
-  color: #8a6420;
+  color: #2563eb;
   box-shadow: none;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-link:hover,
 .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-link:hover {
   transform: none;
-  background: #efeae0;
+  background: #eff6ff;
   color: #0e1b2c;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-link.is-active,
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-link.is-active:hover,
 .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-link.is-active,
 .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-link.is-active:hover {
-  background: #f3ead6;
-  color: #6f5018;
+  background: #dbeafe;
+  color: #1d4ed8;
   font-weight: 600;
   box-shadow: none;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-link.is-active svg,
 .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-link.is-active svg {
   background: transparent;
-  color: #8a6420;
+  color: #2563eb;
   box-shadow: none;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-bottom,
@@ -297,7 +288,7 @@
   gap: 6px;
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid #efeae0;
+  border-top: 1px solid #e0edff;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-user,
 .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-user {
@@ -306,9 +297,9 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid #e4ddd0;
+  border: 1px solid #cfe2ff;
   border-radius: 12px;
-  background: #fbf9f5;
+  background: #f5f9ff;
   box-shadow: none;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-user > span:last-child,
@@ -324,7 +315,7 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #8a6420, #b98f3e);
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
   color: #fff;
   font-size: 11px;
   font-weight: 800;
@@ -341,7 +332,7 @@
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-user small,
 .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-user small {
   margin-top: 1px;
-  color: #737b86;
+  color: #526b8a;
   font-size: 11px;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-logout,
@@ -354,7 +345,7 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #5b5f6b;
+  color: #415773;
   font-size: 13px;
   font-weight: 550;
   text-align: left;
@@ -365,7 +356,7 @@
   width: 16px;
   height: 16px;
   flex: none;
-  color: #8a6420;
+  color: #2563eb;
 }
 .vv-admin-shell .vv-admin-sidebar .vv-agent-sidebar-logout:hover,
 .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-logout:hover {
@@ -379,7 +370,7 @@
 }
 .vv-admin-main > header,
 .vv-agent-main > header {
-  border-color: #e4ddd0;
+  border-color: #cfe2ff;
   background: #fff;
   box-shadow: none;
   backdrop-filter: none;
@@ -467,7 +458,7 @@
 .vv-agent-main > header .vv-mock-suggestions-empty {
   padding: 12px 14px;
   font-size: 12.5px;
-  color: #6f6452;
+  color: #526b8a;
 }
 @media (max-width: 640px) {
   .vv-admin-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] > .vv-admin-header-search,
@@ -484,19 +475,19 @@
 .vv-agent-main .vv-screen-scroll,
 .vv-agent-shell .vv-agent-route,
 .vv-agent-shell .vv-agent-route .vv-screen-scroll {
-  background: #f5f5f4;
-  scrollbar-color: rgba(138, 100, 32, .35) #f5f5f4;
+  background: #eff6ff;
+  scrollbar-color: rgba(37, 99, 235, .3) #eff6ff;
 }
 .vv-admin-shell .vv-admin-route .vv-screen-scroll::-webkit-scrollbar-track,
-.vv-agent-shell .vv-agent-route .vv-screen-scroll::-webkit-scrollbar-track { background: #f5f5f4; }
+.vv-agent-shell .vv-agent-route .vv-screen-scroll::-webkit-scrollbar-track { background: #eff6ff; }
 .vv-admin-shell .vv-admin-route .vv-screen-scroll::-webkit-scrollbar-thumb,
-.vv-agent-shell .vv-agent-route .vv-screen-scroll::-webkit-scrollbar-thumb { border-color: #f5f5f4; background: rgba(138, 100, 32, .35); }
+.vv-agent-shell .vv-agent-route .vv-screen-scroll::-webkit-scrollbar-thumb { border-color: #eff6ff; background: rgba(37, 99, 235, .3); }
 .vv-admin-main .vv-screen-layout > header,
 .vv-admin-shell .vv-admin-route .vv-screen-layout > header,
 .vv-agent-main .vv-screen-layout > header,
 .vv-agent-shell .vv-agent-route .vv-screen-layout > header {
   border-color: transparent;
-  background: #f5f5f4;
+  background: #eff6ff;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -509,9 +500,9 @@
 .vv-agent-main .vv-screen-scroll .rounded-2xl.bg-white,
 .vv-agent-main .vv-screen-scroll .vv-admin-reference-panel,
 .vv-agent-shell .vv-agent-route .vv-screen-scroll [class*="shadow-[0_1px"] {
-  border-color: #e4ddd0;
+  border-color: #cfe2ff;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(60, 45, 20, .04), 0 8px 20px -12px rgba(60, 45, 20, .1);
+  box-shadow: 0 1px 2px rgba(30, 64, 175, .04), 0 8px 20px -12px rgba(30, 64, 175, .1);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -519,31 +510,31 @@
 .vv-admin-shell .vv-admin-route .vv-screen-scroll button[class*="shadow-[0_1px"]:hover,
 .vv-agent-main .vv-screen-scroll button.rounded-2xl.bg-white:hover,
 .vv-agent-shell .vv-agent-route .vv-screen-scroll button[class*="shadow-[0_1px"]:hover {
-  border-color: #d3bb84;
-  box-shadow: 0 8px 24px rgba(60, 45, 20, .08);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 24px rgba(30, 64, 175, .09);
 }
-.vv-admin-reference-dashboard { background: #f5f5f4; color: #0e1b2c; }
+.vv-admin-reference-dashboard { background: #eff6ff; color: #0e1b2c; }
 .vv-admin-reference-kpis > *,
 .vv-admin-reference-panel,
 .vv-admin-reference-footer-stats button {
-  border-color: #e4ddd0;
+  border-color: #cfe2ff;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(60, 45, 20, .04), 0 8px 20px -12px rgba(60, 45, 20, .1);
+  box-shadow: 0 1px 2px rgba(30, 64, 175, .04), 0 8px 20px -12px rgba(30, 64, 175, .1);
 }
-.vv-admin-reference-footer-stats button:hover { border-color: #d3bb84; }
+.vv-admin-reference-footer-stats button:hover { border-color: #93c5fd; }
 .vv-admin-reference-heading h1,
 .vv-admin-reference-panel h2,
 .vv-admin-reference-footer-stats b { color: #0e1b2c; }
-.vv-admin-reference-row:hover { background: #f7f4ee; }
+.vv-admin-reference-row:hover { background: #f5f9ff; }
 .vv-admin-shell .vv-admin-route svg path[stroke="#00857c"],
-.vv-agent-shell .vv-agent-route svg path[stroke="#00857c"] { stroke: #8a6420; }
+.vv-agent-shell .vv-agent-route svg path[stroke="#00857c"] { stroke: #2563eb; }
 .vv-admin-shell .vv-admin-route svg path[fill="#00857c"],
-.vv-agent-shell .vv-agent-route svg path[fill="#00857c"] { fill: #8a6420; }
+.vv-agent-shell .vv-agent-route svg path[fill="#00857c"] { fill: #2563eb; }
 
 .vv-vendor-workspace-route,
-.vv-vendor-message-route { background: #f1f5f3; color: #1c2b25; }
+.vv-vendor-message-route { background: #eff6ff; color: #0e1b2c; }
 .vv-vendor-workspace-route .vv-screen-scroll,
-.vv-vendor-message-route .vv-screen-scroll { background: #f1f5f3; }
+.vv-vendor-message-route .vv-screen-scroll { background: #eff6ff; }
 
 @media (prefers-reduced-motion: reduce) {
   .vv-agent-shell *, .vv-admin-shell *, .vv-vendor-workspace-route *, .vv-vendor-message-route * { transition-duration: .01ms !important; animation-duration: .01ms !important; }

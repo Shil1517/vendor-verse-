@@ -184,6 +184,189 @@
   .vv-c-home *, .vv-c-home *::before, .vv-c-home *::after { animation: none !important; transition: none !important; }
 }
 
+/* Canonical marketplace palette. Keep this last so legacy theme layers cannot
+   reintroduce brown, beige or warm-grey accents. */
+.vv-c-home,
+.vv-mock-home {
+  --vv-brown-900: #1d4ed8;
+  --vv-brown-800: #2563eb;
+  --vv-brown-700: #3b82f6;
+  --vv-brown-600: #60a5fa;
+  --vv-brown-500: #93c5fd;
+  --vv-warm-line: #cfe2ff;
+  --vv-warm-soft: #dbeafe;
+  --vv-warm-pale: #eff6ff;
+  --vv-warm-light: #f0f7ff;
+}
+
+.vv-c-home {
+  background: linear-gradient(180deg, #eff6ff 0%, #f0f7ff 48%, #dbeafe 100%) !important;
+}
+
+.vv-c-home .vv-market-hero,
+.vv-c-home .vv-market-content,
+.vv-c-home .vv-market-content > section:nth-of-type(3) {
+  background: #eff6ff !important;
+}
+
+.vv-c-home .vv-market-hero {
+  background: linear-gradient(120deg, #eff6ff 0%, #f0f7ff 48%, #dbeafe 100%) !important;
+}
+
+.vv-c-home .vv-market-hero h1,
+.vv-c-home .vv-market-hero h1 span,
+.vv-c-home .vv-market-content h2,
+.vv-c-home .vv-market-content section > div > p:first-child,
+.vv-c-home .vv-market-content .text-brand-700,
+.vv-c-home .vv-hero-tag,
+.vv-c-home .vv-market-search button,
+.vv-c-home .vv-hero-feature-panel > div:first-child p:first-child {
+  color: #2563eb !important;
+}
+
+.vv-c-home .vv-market-hero h1 span {
+  background: linear-gradient(90deg, #1d4ed8, #60a5fa, #2563eb) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+}
+
+.vv-c-home .vv-market-search button,
+.vv-c-home .vv-market-content .bg-brand-600,
+.vv-c-home .vv-market-content .bg-brand-700 {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+}
+
+.vv-c-home .vv-market-search,
+.vv-c-home .vv-market-content > section,
+.vv-c-home .vv-market-content article,
+.vv-c-home .vv-market-vendors .group,
+.vv-c-home .vv-hero-tag {
+  border-color: #cfe2ff !important;
+}
+
+.vv-c-home .vv-market-search,
+.vv-c-home .vv-hero-feature-panel,
+.vv-c-home .vv-market-content article,
+.vv-c-home .vv-market-vendors .group {
+  box-shadow: 0 8px 24px rgba(29, 78, 216, .1) !important;
+}
+
+.vv-c-home .vv-market-content .bg-brand-50\/60,
+.vv-c-home .vv-hero-feature-panel > div:first-child span,
+.vv-c-home .vv-hero-feature-panel > div:nth-child(2) > button,
+.vv-c-home :is([class*="bg-amber"], [class*="bg-yellow"], [class*="bg-orange"]) {
+  background: #dbeafe !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+}
+
+.vv-c-home :is([class*="text-amber"], [class*="text-yellow"], [class*="text-orange"]) {
+  color: #2563eb !important;
+}
+
+.vv-mock-home .vv-mock-hero,
+.vv-mock-home .vv-mock-hero-art {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb 45%, #60a5fa) !important;
+}
+
+.vv-mock-home .vv-mock-footer h3,
+.vv-mock-home .vv-mock-footer > div:first-child > b span,
+.vv-mock-home .vv-art-orbit,
+.vv-mock-home .vv-art-orbit-two {
+  color: #93c5fd !important;
+  border-color: #93c5fd !important;
+}
+
+/* Final hero direction: white canvas, neutral-blue art frame, restrained blue UI. */
+.vv-mock-home .vv-mock-hero {
+  --hero-gold: #2563eb;
+  --hero-gold-deep: #1d4ed8;
+  --hero-ink: #0e1b2c;
+  --hero-sand: #eff6ff;
+  background: #fff !important;
+  color: #0e1b2c !important;
+}
+.vv-mock-home .vv-mock-hero-copy > p { color: #526b8a !important; }
+.vv-mock-home .vv-hero-badges,
+.vv-mock-home .vv-hero-popular button {
+  background: #eff6ff !important;
+  border: 1px solid #cfe2ff !important;
+  color: #0e1b2c !important;
+}
+.vv-mock-home .vv-mock-search { border-color: #cfe2ff !important; box-shadow: 0 12px 34px rgba(30, 64, 175, .1) !important; }
+.vv-mock-home .vv-mock-search-submit { background: #2563eb !important; color: #fff !important; }
+.vv-mock-home .vv-mock-search-submit:hover { background: #1d4ed8 !important; }
+.vv-mock-home .vv-mock-hero-primary { background: #1d4ed8 !important; border-color: #1d4ed8 !important; color: #fff !important; }
+.vv-mock-home .vv-mock-hero-primary:hover { background: #2563eb !important; border-color: #2563eb !important; }
+.vv-mock-home .vv-mock-hero-link,
+.vv-mock-home .vv-hero-demo { color: #0e1b2c !important; }
+.vv-mock-home .vv-hero-demo span { border-color: #2563eb !important; color: #2563eb !important; animation: none !important; }
+.vv-mock-home .vv-hero-demo:hover span { background: #dbeafe !important; }
+.vv-mock-home .vv-hero-frame { background: #eff6ff !important; box-shadow: 0 30px 60px rgba(30, 64, 175, .12) !important; }
+.vv-mock-home .vv-hero-outline { stroke: #60a5fa !important; }
+.vv-mock-home .vv-hero-float span { background: #2563eb !important; color: #fff !important; }
+.vv-mock-home .vv-hero-float-b span,
+.vv-mock-home .vv-hero-trust-icon { background: #dbeafe !important; border-color: #bfdbfe !important; color: #2563eb !important; }
+
+/* Final hero direction: deep navy canvas with crisp blue actions. */
+.vv-mock-home .vv-mock-hero {
+  --hero-gold: #60a5fa;
+  --hero-gold-deep: #3b82f6;
+  --hero-ink: #f8fbff;
+  --hero-sand: rgba(219, 234, 254, .12);
+  background: linear-gradient(135deg, #0f2747 0%, #173d6b 58%, #245a9b 100%) !important;
+  color: #f8fbff !important;
+}
+.vv-mock-home .vv-mock-hero h1,
+.vv-mock-home .vv-mock-hero h1 em { color: #f8fbff !important; }
+.vv-mock-home .vv-mock-hero h1 em {
+  background: linear-gradient(90deg, #bfdbfe, #60a5fa, #93c5fd) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.vv-mock-home .vv-mock-hero h1 em:after { border-bottom-color: #60a5fa !important; }
+.vv-mock-home .vv-mock-hero-copy > p { color: #dbeafe !important; }
+.vv-mock-home .vv-hero-badges,
+.vv-mock-home .vv-hero-popular button {
+  background: rgba(239, 246, 255, .96) !important;
+  border-color: #bfdbfe !important;
+  color: #0e1b2c !important;
+}
+.vv-mock-home .vv-mock-search { border-color: #bfdbfe !important; box-shadow: 0 14px 34px rgba(5, 22, 45, .22) !important; }
+.vv-mock-home .vv-mock-search-submit { background: #2563eb !important; }
+.vv-mock-home .vv-mock-search-submit:hover { background: #1d4ed8 !important; }
+.vv-mock-home .vv-mock-hero-primary { background: #2563eb !important; border-color: #60a5fa !important; }
+.vv-mock-home .vv-mock-hero-primary:hover { background: #3b82f6 !important; border-color: #93c5fd !important; }
+.vv-mock-home .vv-mock-hero-link,
+.vv-mock-home .vv-hero-demo { color: #f8fbff !important; }
+.vv-mock-home .vv-hero-demo span { border-color: #93c5fd !important; color: #bfdbfe !important; }
+.vv-mock-home .vv-hero-demo:hover span { background: rgba(147, 197, 253, .18) !important; }
+.vv-mock-home .vv-hero-frame { background: #dbeafe !important; box-shadow: 0 30px 60px rgba(5, 22, 45, .24) !important; }
+.vv-mock-home .vv-hero-outline { stroke: #93c5fd !important; }
+
+/* Homepage hero final override. */
+.vv-mock-home .vv-mock-hero {
+  --hero-gold: #2563eb;
+  --hero-gold-deep: #1d4ed8;
+  --hero-sand: #eff6ff;
+  background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 58%, #e0edff 100%) !important;
+  color: #0e1b2c !important;
+}
+.vv-mock-home .vv-mock-hero-copy > p { color: #526b8a !important; }
+.vv-mock-home .vv-hero-badges,
+.vv-mock-home .vv-hero-popular button { background: #eff6ff !important; border-color: #cfe2ff !important; }
+.vv-mock-home .vv-mock-search-submit { background: #2563eb !important; }
+.vv-mock-home .vv-mock-hero-primary { background: #1d4ed8 !important; border-color: #1d4ed8 !important; }
+.vv-mock-home .vv-mock-search-submit:hover,
+.vv-mock-home .vv-mock-hero-primary:hover { background: #1d4ed8 !important; }
+.vv-mock-home .vv-hero-frame { background: #eff6ff !important; box-shadow: 0 30px 60px rgba(30, 64, 175, .12) !important; }
+.vv-mock-home .vv-hero-float span { background: #2563eb !important; }
+.vv-mock-home .vv-hero-float-b span,
+.vv-mock-home .vv-hero-trust-icon { background: #dbeafe !important; border-color: #bfdbfe !important; color: #2563eb !important; }
+
 /* Global network hero visual: use the supplied composite as one integrated
    3D-leaning visual instead of three separate dashboard previews. */
 .vv-c-home {
@@ -468,6 +651,107 @@
 .vv-c-home .vv-market-content .text-brand-700 { color: #087f5b !important; }
 .vv-c-home .vv-market-content .border-brand-100 { border-color: #c6ecdc; }
 .vv-c-home .vv-market-content .bg-brand-50\/60 { background: rgba(229,247,239,.72); }
+
+/* Final homepage palette: keep the marketplace surfaces blue-led and remove
+   the legacy ivory, green and gold reference accents. */
+.vv-c-home {
+  --vh-teal: #2563eb;
+  --vh-teal-dark: #1d4ed8;
+  --vh-ink: #0e1b2c;
+  --vh-muted: #526b8a;
+  --vh-line: #cfe2ff;
+  --vv-reference-ink: #0e1b2c;
+  --vv-reference-muted: #526b8a;
+  --vv-reference-green: #2563eb;
+  --vv-reference-deep: #1e40af;
+  --vv-reference-mint: #dbeafe;
+  --ref-ink: #0e1b2c;
+  --ref-muted: #526b8a;
+  --ref-teal: #2563eb;
+  --ref-line: #cfe2ff;
+  color: #0e1b2c;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 48%, #e5effd 100%) !important;
+}
+
+.vv-c-home .vv-market-hero {
+  color: #0e1b2c !important;
+  background:
+    radial-gradient(circle at 80% 38%, rgba(59, 130, 246, .16), transparent 34%),
+    linear-gradient(120deg, #eff6ff 0%, #f8fbff 47%, #dbeafe 100%) !important;
+}
+
+.vv-c-home .vv-market-hero::before {
+  background-image:
+    radial-gradient(rgba(37, 99, 235, .11) .8px, transparent .8px),
+    radial-gradient(circle at 8% 8%, rgba(255, 255, 255, .84), transparent 34%) !important;
+}
+
+.vv-c-home .vv-market-hero h1,
+.vv-c-home .vv-market-hero h1 span,
+.vv-c-home .vv-market-content h2,
+.vv-c-home .vv-market-content section > div > p:first-child,
+.vv-c-home .vv-market-content .text-brand-700,
+.vv-c-home .vv-hero-tag,
+.vv-c-home .vv-hero-feature-panel > div:first-child p:first-child {
+  color: #2563eb !important;
+}
+
+.vv-c-home .vv-market-hero h1 span {
+  background: linear-gradient(90deg, #1d4ed8, #60a5fa, #2563eb) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+}
+
+.vv-c-home .vv-market-hero p,
+.vv-c-home .vv-market-facts,
+.vv-c-home .vv-market-content .text-ink-500,
+.vv-c-home .vv-hero-feature-panel .text-white\/65 {
+  color: #526b8a !important;
+}
+
+.vv-c-home .vv-hero-tag,
+.vv-c-home .vv-market-search,
+.vv-c-home .vv-market-content > section,
+.vv-c-home .vv-market-content article,
+.vv-c-home .vv-market-vendors .group {
+  border-color: #cfe2ff !important;
+}
+
+.vv-c-home .vv-market-search,
+.vv-c-home .vv-hero-feature-panel,
+.vv-c-home .vv-market-content article,
+.vv-c-home .vv-market-vendors .group {
+  box-shadow: 0 8px 24px rgba(30, 64, 175, .09) !important;
+}
+
+.vv-c-home .vv-market-search button,
+.vv-c-home .vv-market-content .bg-brand-600,
+.vv-c-home .vv-market-content .bg-brand-700 {
+  background: #2563eb !important;
+}
+
+.vv-c-home .vv-market-content,
+.vv-c-home .vv-market-content > section:nth-of-type(3) {
+  background: #eff6ff !important;
+}
+
+.vv-c-home .vv-market-content .border-brand-100 {
+  border-color: #bfdbfe !important;
+}
+
+.vv-c-home .vv-market-content .bg-brand-50\/60,
+.vv-c-home .vv-hero-feature-panel > div:first-child span,
+.vv-c-home .vv-hero-feature-panel > div:nth-child(2) > button {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  border-color: #bfdbfe !important;
+}
+
+.vv-c-home :is([class*="bg-amber"], [class*="bg-yellow"], [class*="text-amber"], [class*="text-yellow"]) {
+  color: #2563eb !important;
+  background-color: #dbeafe !important;
+  border-color: #bfdbfe !important;
+}
 .vv-market-vendors .group > div:first-child { background-size: cover; background-position: center; }
 .vv-market-vendors .group > div:last-child > div:first-child { margin-top: 0; }
 .vv-market-vendors .group:nth-child(1) > div:first-child { background-image: linear-gradient(90deg, rgba(8,45,55,.48), rgba(8,45,55,.08)), url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80') !important; }
@@ -1142,15 +1426,15 @@
 .vv-c-home .vv-market-content .border-brand-100 { border-color: #c6ecdc; }
 .vv-c-home .vv-market-content .bg-brand-50\/60 { background: rgba(229,247,239,.72); }
 .vv-mock-home {
-  --mock-ink: #0e1b2c; --mock-bg: #f7f4ee; --mock-line: #e4ddd0; --mock-muted: #5b5f6b; --mock-accent: #8a6420;
+  --mock-ink: #0e1b2c; --mock-bg: #eff6ff; --mock-line: #cfe2ff; --mock-muted: #5b5f6b; --mock-accent: #2563eb;
   color: var(--mock-ink); background: var(--mock-bg); font: 15px/1.55 "DM Sans", system-ui, sans-serif;
 }
 .vv-mock-home h1,.vv-mock-home h2,.vv-mock-home h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; letter-spacing: -.025em; }
-.vv-mock-hero { display:grid; grid-template-columns:1fr 1.05fr; min-height:490px; overflow:hidden; color:#f7f4ee; background:#12233a; }
+.vv-mock-hero { display:grid; grid-template-columns:1fr 1.05fr; min-height:490px; overflow:hidden; color:#eff6ff; background:#12233a; }
 .vv-mock-hero-copy { align-self:center; padding:56px clamp(24px,6vw,88px); position:relative; z-index:1; }
 .vv-mock-hero h1 { max-width:600px; margin:0 0 18px; font-size:clamp(40px,5vw,64px); line-height:1.08; }
 .vv-mock-hero-copy>p { max-width:520px; margin:0 0 26px; color:#ddd6c8; font-size:18px; }
-.vv-mock-search { display:flex; width:min(760px,100%); min-height:66px; gap:0; padding:7px; border:1px solid #e4ddd0; border-radius:999px; background:white; color:#0e1b2c; box-shadow:0 14px 34px #07132244; }
+.vv-mock-search { display:flex; width:min(760px,100%); min-height:66px; gap:0; padding:7px; border:1px solid #cfe2ff; border-radius:999px; background:white; color:#0e1b2c; box-shadow:0 14px 34px #07132244; }
 .vv-mock-search label { display:flex; min-width:0; flex:1; flex-direction:column; justify-content:center; padding:0 18px; }
 .vv-mock-search label+label { border-left:1px solid var(--mock-line); }
 .vv-mock-search label b { font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
@@ -1180,7 +1464,7 @@
 .vv-mock-category-rail,.vv-mock-product-rail { display:flex; gap:18px; overflow:auto; scrollbar-width:none; scroll-snap-type:x mandatory; }
 .vv-mock-category-rail::-webkit-scrollbar,.vv-mock-product-rail::-webkit-scrollbar { display:none; }
 .vv-mock-category { flex:0 0 130px; display:grid; justify-items:center; gap:9px; padding:0; border:0; background:none; scroll-snap-align:start; }
-.vv-mock-category>span { display:grid; width:96px;height:96px;place-items:center;overflow:hidden;border-radius:50%;background:#efeae0; }
+.vv-mock-category>span { display:grid; width:96px;height:96px;place-items:center;overflow:hidden;border-radius:50%;background:#dbeafe; }
 .vv-mock-category b { font-size:14px; font-weight:600; text-align:center; }
 .vv-mock-vendors { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }.vv-mock-vendors>article { min-width:0; }
 .vv-mock-text-button { display:inline-flex; align-items:center; gap:6px; padding:8px 0; border:0; color:var(--mock-accent); background:none; font-weight:700; white-space:nowrap; }
@@ -1201,7 +1485,7 @@
 @media(max-width:560px) { .vv-mock-content { padding:0 18px 32px; }.vv-mock-hero-copy { padding:42px 20px; }.vv-mock-hero h1 { font-size:42px; }.vv-mock-search { border-radius:22px; flex-wrap:wrap; }.vv-mock-search label { flex-basis:calc(50% - 25px); padding:0 9px; }.vv-mock-search label+label { border-left:1px solid var(--mock-line); }.vv-mock-search input { font-size:12px; }.vv-mock-search>button { margin-left:auto; }.vv-mock-vendors { grid-template-columns:1fr; }.vv-mock-waitlist { align-items:flex-start; flex-direction:column; }.vv-mock-footer { margin-right:-18px; margin-left:-18px; padding:36px 18px 22px; gap:24px 14px; }.vv-mock-footer>div:first-child { grid-column:1/-1; }.vv-mock-footer button { font-size:12px; }.vv-mock-section-heading { align-items:center; flex-wrap:wrap; }.vv-mock-section-heading>div:first-child { flex-basis:100%; }.vv-mock-section-heading .vv-mock-text-button { margin-left:auto; } }
 
 /* Match the home page in vendorverse(1).html. */
-.vv-mock-home { width:100%; max-width:100%; overflow-x:clip; background:#F7F4EE; color:#0E1B2C; }
+.vv-mock-home { width:100%; max-width:100%; overflow-x:clip; background:#eff6ff; color:#0E1B2C; }
 .vv-mock-home button { font-family:"DM Sans",system-ui,sans-serif; }
 .vv-mock-hero { grid-template-columns:1fr 1.15fr; min-height:540px; }
 .vv-mock-hero-copy { padding:64px max(28px,5vw); }
@@ -1214,16 +1498,16 @@
 .vv-mock-search input { min-height:26px; padding:0; color:#0E1B2C; font-size:15px; }
 .vv-mock-search input::placeholder { color:#8A8F9A; }
 .vv-mock-search-submit { flex:none; width:50px; min-width:50px; height:50px; min-height:50px; padding:0; border:0; border-radius:50%; align-self:center; background:#0E1B2C; color:#fff; }
-.vv-mock-search-submit:hover,.vv-mock-primary:hover,.vv-mock-hero-primary:hover { border-color:#8A6420; background:#8A6420; }
-.vv-mock-suggestions { position:absolute; z-index:50; top:calc(100% + 10px); left:0; right:0; overflow:hidden; border:1px solid #E4DDD0; border-radius:20px; background:#fff; box-shadow:0 22px 50px rgba(14,27,44,.18); color:#0E1B2C; }
+.vv-mock-search-submit:hover,.vv-mock-primary:hover,.vv-mock-hero-primary:hover { border-color:#2563eb; background:#2563eb; }
+.vv-mock-suggestions { position:absolute; z-index:50; top:calc(100% + 10px); left:0; right:0; overflow:hidden; border:1px solid #cfe2ff; border-radius:20px; background:#fff; box-shadow:0 22px 50px rgba(14,27,44,.18); color:#0E1B2C; }
 .vv-mock-suggestions-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px 8px; border-bottom:1px solid #f2ece2; background:#fcfaf6; }
 .vv-mock-suggestions-title { color:#676b75; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
 .vv-mock-suggestions-close { display:grid; width:26px; height:26px; place-items:center; border:0; border-radius:999px; background:transparent; color:#676b75; cursor:pointer; transition:background .14s ease, color .14s ease; }
-.vv-mock-suggestions-close:hover { background:#efeae0; color:#0E1B2C; }
+.vv-mock-suggestions-close:hover { background:#dbeafe; color:#0E1B2C; }
 .vv-mock-suggestions-list { display:grid; gap:2px; max-height:min(300px, 46vh); overflow-y:auto; padding:8px; scrollbar-width:thin; scrollbar-color:#c6baa7 #f5f2ec; }
 .vv-mock-suggestion-item { display:flex; width:100%; min-height:42px; align-items:center; gap:10px; padding:7px 10px; border:0; border-radius:12px; background:none; color:#0E1B2C; font-size:14px; font-weight:500; text-align:left; cursor:pointer; transition:background .14s ease, color .14s ease; }
-.vv-mock-suggestion-item:hover, .vv-mock-suggestion-item:focus-visible { background:#f7f4ee; color:#8A6420; outline:none; }
-.vv-mock-suggestion-ico { display:grid; width:28px; height:28px; place-items:center; flex:none; border-radius:8px; background:#f7f4ee; color:#8A6420; transition:background .14s ease; }
+.vv-mock-suggestion-item:hover, .vv-mock-suggestion-item:focus-visible { background:#eff6ff; color:#2563eb; outline:none; }
+.vv-mock-suggestion-ico { display:grid; width:28px; height:28px; place-items:center; flex:none; border-radius:8px; background:#eff6ff; color:#2563eb; transition:background .14s ease; }
 .vv-mock-suggestion-item:hover .vv-mock-suggestion-ico { background:#efe5d1; }
 .vv-mock-suggestion-label { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .vv-mock-suggestion-meta { flex:none; padding:3px 8px; border-radius:999px; background:#f4efe6; color:#6b6f7b; font-size:11px; font-weight:600; }
@@ -1234,7 +1518,7 @@
 .vv-mock-hero-actions { gap:22px; margin-top:0; }
 .vv-mock-hero-primary,.vv-mock-primary { display:inline-flex; min-height:44px; align-items:center; justify-content:center; padding:0 20px; border:1px solid #0E1B2C; border-radius:999px; background:#0E1B2C; color:#fff; font-weight:500; }
 .vv-mock-hero-primary { border-color:#fff; background:#fff; color:#0E1B2C; }
-.vv-mock-hero-primary:hover { border-color:#EFEAE0; background:#EFEAE0; color:#0E1B2C; }
+.vv-mock-hero-primary:hover { border-color:#dbeafe; background:#dbeafe; color:#0E1B2C; }
 .vv-mock-hero-link { min-height:44px; padding:0; border:0; border-radius:0; background:none; color:#fff; font-weight:500; text-decoration:underline; }
 .vv-mock-hero-art { min-height:300px; background:#12233a; }
 .vv-mock-hero-art:after { background:linear-gradient(90deg,#12233a,rgba(18,35,58,0) 45%); }
@@ -1264,7 +1548,7 @@
 .vv-mock-category-heading>div:not(:first-child) { flex:none; gap:4px; margin-left:0 !important; }
 .vv-mock-category-section .vv-mock-category-rail { width:calc(100% + 1px); margin-left:26px; }
 .vv-mock-category { position:relative; flex:0 0 calc((100% - 40px)/3); aspect-ratio:1.4; min-height:0; overflow:hidden; border-radius:4px; }
-.vv-mock-category-art { position:absolute; inset:0; overflow:hidden; background:#EFEAE0; }
+.vv-mock-category-art { position:absolute; inset:0; overflow:hidden; background:#dbeafe; }
 .vv-mock-category>.vv-mock-category-art { display:block; width:auto; height:auto; border-radius:0; }
 .vv-mock-category-art svg,.vv-mock-category-art img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .5s; }
 .vv-mock-category:hover .vv-mock-category-art svg,.vv-mock-category:hover .vv-mock-category-art img { transform:scale(1.04); }
@@ -1273,19 +1557,19 @@
 .vv-mock-vendor-heading { margin-left:26px; width:calc(100% + 10px); }
 .vv-mock-vendors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:25px; margin-left:26px; width:calc(100% + 10px); }
 .vv-mock-vendor-card { position:relative; display:flex; flex-direction:column; min-width:0; padding:0; }
-.vv-mock-vendor-image { position:relative; display:block; width:100%; aspect-ratio:4/3; min-height:0; padding:0; overflow:hidden; border:0; border-radius:14px; background:#EFEAE0; }
+.vv-mock-vendor-image { position:relative; display:block; width:100%; aspect-ratio:4/3; min-height:0; padding:0; overflow:hidden; border:0; border-radius:14px; background:#dbeafe; }
 .vv-mock-vendor-image svg,
 .vv-mock-vendor-image img,
 .vv-mock-vendor-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:14px; transition:transform .4s; }
 .vv-mock-vendor-image:hover svg,
 .vv-mock-vendor-image:hover img,
 .vv-mock-vendor-image:hover .vv-mock-vendor-photo { transform:scale(1.03); }
-.vv-mock-tag { display:inline-flex; min-height:24px; align-items:center; padding:3px 9px; border-radius:999px; background:#EFEAE0; color:#0E1B2C; font-size:12px; font-weight:600; line-height:1.4; }
+.vv-mock-tag { display:inline-flex; min-height:24px; align-items:center; padding:3px 9px; border-radius:999px; background:#dbeafe; color:#0E1B2C; font-size:12px; font-weight:600; line-height:1.4; }
 .vv-mock-vendor-image .vv-mock-tag { position:absolute; top:10px; left:10px; background:#fff; }
 .vv-mock-tag.is-sponsored { background:#F3E3BE; color:#6B4A0B; }
 .vv-mock-tag.is-ok { background:#E1EFE9; color:#1F5E4D; }
-.vv-mock-heart { position:absolute; top:10px; right:10px; z-index:2; display:grid; width:40px; min-width:40px; height:40px; min-height:40px; place-items:center; padding:0; border:1px solid #E4DDD0; border-radius:50%; background:#fff; color:#0E1B2C; }
-.vv-mock-heart[aria-pressed=true] { color:#8A6420; }
+.vv-mock-heart { position:absolute; top:10px; right:10px; z-index:2; display:grid; width:40px; min-width:40px; height:40px; min-height:40px; place-items:center; padding:0; border:1px solid #cfe2ff; border-radius:50%; background:#fff; color:#0E1B2C; }
+.vv-mock-heart[aria-pressed=true] { color:#2563eb; }
 .vv-mock-vendor-name { display:block; max-width:100%; min-height:auto; margin-top:12px; padding:0; overflow:hidden; border:0; border-radius:0; background:none; font:500 18px/1.3 "Playfair Display",Georgia,serif; text-align:left; text-overflow:ellipsis; white-space:nowrap; }
 .vv-mock-vendor-meta,.vv-mock-vendor-coverage { color:#5B5F6B; font-size:13px; }
 .vv-mock-vendor-badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
@@ -1299,23 +1583,23 @@
 .vv-mock-trust>div { gap:10px; }
 .vv-mock-trust span { padding:3px 9px; color:#1F5E4D; background:#E1EFE9; font-size:12px; }
 .vv-mock-waitlist { min-height:130px; padding:22px !important; }
-.vv-mock-waitlist>div>span,.vv-mock-eyebrow { color:#8A6420; letter-spacing:.14em; }
+.vv-mock-waitlist>div>span,.vv-mock-eyebrow { color:#2563eb; letter-spacing:.14em; }
 .vv-mock-waitlist h2 { margin:10px 0 0; font-size:clamp(24px,3vw,36px); }
 .vv-mock-waitlist p { margin:0; color:#5B5F6B; }
 .vv-mock-product-heading { display:flex; align-items:flex-end; gap:12px; margin-left:26px; width:calc(100% + 10px); }
 .vv-mock-product-heading .vv-mock-eyebrow { display:block; margin-bottom:4px; }
-.vv-mock-text-button { min-height:44px; color:#8A6420; }
+.vv-mock-text-button { min-height:44px; color:#2563eb; }
 .vv-mock-text-button:hover { color:#0E1B2C; }
 .vv-mock-rail-arrow { flex:none; }
 .vv-mock-product-heading .vv-mock-rail-arrow { width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:none; cursor:pointer; color:#0E1B2C; transition:background .2s; }
 .vv-mock-product-heading .vv-mock-rail-arrow:disabled { opacity:.3; cursor:default; }
-.vv-mock-product-heading .vv-mock-rail-arrow:not(:disabled):hover { background:#EFEAE0; }
+.vv-mock-product-heading .vv-mock-rail-arrow:not(:disabled):hover { background:#dbeafe; }
 .vv-mock-product-section .vv-mock-product-rail { margin-left:26px; width:calc(100% + 10px); }
 .vv-mock-product-rail { gap:20px; padding:2px 0 6px; align-items:stretch; }
-.vv-mock-product-card { position:relative; display:flex; flex-direction:column; flex:0 0 calc((100% - 60px)/4); overflow:hidden; border:1px solid #E4DDD0; border-radius:16px; background:#fff; box-shadow:0 8px 24px #0e1b2c0a; transition:box-shadow .2s,transform .2s; scroll-snap-align:start; }
+.vv-mock-product-card { position:relative; display:flex; flex-direction:column; flex:0 0 calc((100% - 60px)/4); overflow:hidden; border:1px solid #cfe2ff; border-radius:16px; background:#fff; box-shadow:0 8px 24px #0e1b2c0a; transition:box-shadow .2s,transform .2s; scroll-snap-align:start; }
 .vv-mock-product-card:hover { transform:translateY(-2px); box-shadow:0 14px 32px #0e1b2c1a; }
 .vv-mock-product-main { display:flex; width:100%; min-height:0; flex-direction:column; flex:1; padding:0; border:0; border-radius:0; background:none; text-align:left; font-weight:400; }
-.vv-mock-product-media { position:relative; display:grid; height:150px; min-height:150px; max-height:150px; flex:none; place-items:center; background:#EFEAE0; overflow:hidden; }
+.vv-mock-product-media { position:relative; display:grid; height:150px; min-height:150px; max-height:150px; flex:none; place-items:center; background:#dbeafe; overflow:hidden; }
 .vv-mock-product-media>.vv-mock-tag { position:absolute; top:12px; left:12px; z-index:2; max-width:calc(100% - 24px); overflow:hidden; background:#fff; text-overflow:ellipsis; white-space:nowrap; }
 .vv-mock-product-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .4s; }
 .vv-mock-product-card:hover .vv-mock-product-photo { transform:scale(1.03); }
@@ -1331,19 +1615,19 @@
 .vv-mock-footer-bottom button { display:inline-block; }
 .vv-mock-dialog-backdrop { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:16px; background:#0e1b2c8c; }
 .vv-mock-dialog { display:grid; width:min(760px,100%); max-height:min(90vh,760px); grid-template-columns:minmax(200px,.8fr) minmax(300px,1.2fr); overflow:auto; border-radius:20px; background:#fff; box-shadow:0 25px 80px #0e1b2c55; }
-.vv-mock-dialog-visual { min-height:300px; background:#EFEAE0; }.vv-mock-dialog-visual>svg { width:100%; height:100%; }.vv-mock-dialog-visual>.vv-mock-product-icon { width:100%; height:100%; min-height:300px; margin:0; border-radius:0; }
+.vv-mock-dialog-visual { min-height:300px; background:#dbeafe; }.vv-mock-dialog-visual>svg { width:100%; height:100%; }.vv-mock-dialog-visual>.vv-mock-product-icon { width:100%; height:100%; min-height:300px; margin:0; border-radius:0; }
 .vv-mock-dialog-content { padding:24px; }
 .vv-mock-dialog-top { display:flex; align-items:center; gap:10px; }.vv-mock-dialog-top .vv-mock-tag { margin-right:auto; }.vv-mock-dialog-top button { display:grid; width:40px; min-height:40px; place-items:center; padding:0; border:0; background:none; }
 .vv-mock-dialog-content h2 { margin:14px 0 2px; font-size:28px; }.vv-mock-dialog-subtitle { margin:0 0 12px; color:#5B5F6B; }
 .vv-mock-dialog-content table { margin:12px 0 18px; }.vv-mock-dialog-content td { padding:9px 8px; white-space:normal; }.vv-mock-dialog-content td:first-child { color:#5B5F6B; }
-.vv-mock-dialog-actions { display:flex; flex-wrap:wrap; gap:8px; }.vv-mock-dialog-actions>button:not(.vv-mock-primary) { min-height:44px; padding:0 16px; border:1px solid #E4DDD0; border-radius:999px; background:#fff; }
-.vv-mock-how { padding:58px 0 54px !important; border-top:1px solid #E4DDD0; border-bottom:1px solid #E4DDD0; }
+.vv-mock-dialog-actions { display:flex; flex-wrap:wrap; gap:8px; }.vv-mock-dialog-actions>button:not(.vv-mock-primary) { min-height:44px; padding:0 16px; border:1px solid #cfe2ff; border-radius:999px; background:#fff; }
+.vv-mock-how { padding:58px 0 54px !important; border-top:1px solid #cfe2ff; border-bottom:1px solid #cfe2ff; }
 .vv-mock-how-heading { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr); align-items:end; gap:34px; margin-bottom:24px; }
 .vv-mock-how-heading .vv-mock-eyebrow { display:block; margin-bottom:8px; }
 .vv-mock-how-heading h2 { max-width:620px; font-size:clamp(28px,3.4vw,44px); }
 .vv-mock-how-heading>p { max-width:430px; margin:0 0 3px; color:#5B5F6B; font-size:16px; }
 .vv-mock-how-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-.vv-mock-how-grid article { position:relative; min-height:210px; padding:24px; overflow:hidden; border:1px solid #E4DDD0; border-radius:20px; background:#fff; box-shadow:0 10px 28px #0e1b2c0a; }
+.vv-mock-how-grid article { position:relative; min-height:210px; padding:24px; overflow:hidden; border:1px solid #cfe2ff; border-radius:20px; background:#fff; box-shadow:0 10px 28px #0e1b2c0a; }
 .vv-mock-step-icon { display:grid; width:42px; height:42px; place-items:center; border-radius:13px; color:#087F5B; background:#E1EFE9; }
 .vv-mock-step-number { position:absolute; top:20px; right:22px; color:#D8D1C4; font:500 40px/1 "Playfair Display",Georgia,serif; }
 .vv-mock-how-grid h3 { margin:28px 0 6px; font-size:21px; }
@@ -1355,7 +1639,7 @@
   padding:26px 24px 24px;
   border:1px solid #ddd0b4 !important;
   border-radius:20px !important;
-  background:linear-gradient(145deg,#fff 0%,#fffdf8 72%,#faf6ed 100%) !important;
+  background:linear-gradient(145deg,#fff 0%,#f8fbff 72%,#faf6ed 100%) !important;
   box-shadow:0 16px 34px -24px rgba(96,78,45,.48),0 2px 8px rgba(96,78,45,.04) !important;
   transition:border-color 300ms ease,background 300ms ease;
 }
@@ -1366,21 +1650,21 @@
   bottom:-58px;
   width:140px;
   height:140px;
-  border:26px solid #c6a86a;
+  border:26px solid #60a5fa;
   border-radius:50%;
   opacity:.09;
   pointer-events:none;
 }
 .vv-mock-how-grid .vv-mock-way-card:hover {
   border-color:#c1aa7a !important;
-  background:linear-gradient(145deg,#fff 0%,#fffdf8 68%,#f7f0df 100%) !important;
+  background:linear-gradient(145deg,#fff 0%,#f8fbff 68%,#dbeafe 100%) !important;
 }
 .vv-mock-how-grid .vv-mock-step-icon {
   width:46px;
   height:46px;
   border:1px solid #e1d2b1;
   border-radius:14px;
-  background:#f7f0df;
+  background:#dbeafe;
   color:#80612a;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
 }
@@ -1408,7 +1692,7 @@
 /* Blend the storefront illustration into the navy copy panel and warm page canvas. */
 .vv-mock-home .vv-mock-hero-art {
   isolation: isolate;
-  background: linear-gradient(90deg, #12233a 0%, #20364b 13%, #dfe9e5 39%, #f7f4ee 62%, #f7f4ee 100%);
+  background: linear-gradient(90deg, #12233a 0%, #20364b 13%, #dfe9e5 39%, #eff6ff 62%, #eff6ff 100%);
 }
 .vv-mock-home .vv-mock-hero-art:after {
   display: block;
@@ -1426,7 +1710,7 @@
   box-shadow: 0 20px 55px rgba(14,27,44,.12);
 }
 @media(max-width:820px) {
-  .vv-mock-home .vv-mock-hero-art { background: linear-gradient(180deg, #12233a 0%, #dfe9e5 42%, #f7f4ee 100%); }
+  .vv-mock-home .vv-mock-hero-art { background: linear-gradient(180deg, #12233a 0%, #dfe9e5 42%, #eff6ff 100%); }
   .vv-mock-home .vv-mock-hero-art:after { background: linear-gradient(180deg, #12233a 0%, rgba(18,35,58,.35) 22%, transparent 48%); }
   .vv-mock-home .vv-storefront-illustration {
     transform: scale(1.02);
@@ -1437,7 +1721,7 @@
 
 /* Marketplace hero (light, gold accent): badges, headline, pill search, popular chips, framed image with floating cards, trust strip. */
 .vv-mock-home .vv-mock-hero {
-  --hero-gold: #b7882f; --hero-gold-deep: #8a6420; --hero-ink: #12161f; --hero-sand: #f6ece0;
+  --hero-gold: #b7882f; --hero-gold-deep: #2563eb; --hero-ink: #12161f; --hero-sand: #f6ece0;
   position: relative; z-index: 2; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: auto auto; min-height: 0;
   overflow-x: clip; overflow-y: visible;
   background: radial-gradient(circle at 85% 8%, #fbf3e6 0, transparent 46%), #fffdfa; color: var(--hero-ink); box-shadow: none;
@@ -1455,7 +1739,7 @@
 .vv-mock-home .vv-mock-search label { display: flex; flex-direction: row; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 0 14px; color: #5b5f6b; }
 .vv-mock-home .vv-mock-search label svg { flex: none; }
 .vv-mock-home .vv-mock-search .vv-mock-search-what { flex: 1.35 1 0; }
-.vv-mock-home .vv-mock-search .vv-mock-search-where { flex: 1 1 0; min-width: 195px; padding: 0 12px 0 14px; gap: 8px; border-left: 1px solid #e4ddd0; }
+.vv-mock-home .vv-mock-search .vv-mock-search-where { flex: 1 1 0; min-width: 195px; padding: 0 12px 0 14px; gap: 8px; border-left: 1px solid #cfe2ff; }
 .vv-mock-home .vv-mock-search input { width: 100%; min-width: 0; font-size: 14.5px; font-weight: 500; line-height: 1.3; }
 .vv-mock-home .vv-mock-search-submit { display: inline-flex; width: auto; min-width: 0; height: 52px; min-height: 52px; gap: 8px; align-items: center; justify-content: center; padding: 0 28px; border: 0; border-radius: 999px; background: var(--hero-gold); color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .vv-mock-home .vv-mock-search-submit:hover { background: var(--hero-gold-deep); }
@@ -1510,7 +1794,7 @@
   .vv-hero-badges i { display: none; }
   .vv-mock-home .vv-mock-search { flex-wrap: wrap; border-radius: 26px; padding: 8px; }
   .vv-mock-home .vv-mock-search .vv-mock-search-what { flex-basis: 100%; min-height: 46px; }
-  .vv-mock-home .vv-mock-search .vv-mock-search-where { flex: 1; min-width: 0; min-height: 46px; border-left: 0; border-top: 1px solid #e4ddd0; }
+  .vv-mock-home .vv-mock-search .vv-mock-search-where { flex: 1; min-width: 0; min-height: 46px; border-left: 0; border-top: 1px solid #cfe2ff; }
   .vv-mock-home .vv-mock-search-submit { margin: 0 0 0 auto; padding: 0 20px; }
   .vv-hero-float { padding: 12px 16px 12px 12px; gap: 10px; }
   .vv-hero-float span { width: 40px; height: 40px; }
@@ -1786,7 +2070,7 @@
 }
 .vv-mock-home .vv-mock-search:focus-within {
   border-color: #d7b980;
-  box-shadow: 0 16px 38px rgba(138, 100, 32, .16);
+  box-shadow: 0 16px 38px rgba(37, 99, 235, .16);
   transform: translateY(-1px);
 }
 .vv-mock-home .vv-mock-search-submit {
@@ -1797,7 +2081,7 @@
 }
 .vv-mock-home .vv-mock-search-submit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(138, 100, 32, .26);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .26);
 }
 .vv-mock-home .vv-mock-search-submit:hover svg {
   transform: translateX(3px);
@@ -1817,7 +2101,7 @@
 }
 .vv-mock-home .vv-hero-popular button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(138, 100, 32, .12);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, .12);
 }
 .vv-mock-home .vv-hero-popular button:active {
   transform: translateY(0) scale(.97);
@@ -1833,7 +2117,7 @@
 }
 .vv-mock-home .vv-mock-hero-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(138, 100, 32, .22);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, .22);
 }
 .vv-mock-home .vv-mock-hero-primary:hover svg {
   transform: translateX(4px);
@@ -1938,6 +2222,70 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 8px 18px rgba(183, 136, 47, .16);
 }
 
+/* Homepage hero refinement: neutral blue canvas with a clear blue action
+   hierarchy. Keep this after the legacy reference layers above. */
+.vv-mock-home .vv-mock-hero {
+  --hero-gold: #2563eb;
+  --hero-gold-deep: #1d4ed8;
+  --hero-ink: #0e1b2c;
+  --hero-sand: #eff6ff;
+  background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 58%, #e0edff 100%) !important;
+  color: #0e1b2c !important;
+}
+.vv-mock-home .vv-mock-hero-copy > p { color: #526b8a !important; }
+.vv-mock-home .vv-hero-badges,
+.vv-mock-home .vv-hero-popular button {
+  background: #eff6ff !important;
+  border: 1px solid #cfe2ff !important;
+  color: #0e1b2c !important;
+}
+.vv-mock-home .vv-hero-badges svg,
+.vv-mock-home .vv-hero-trust span,
+.vv-mock-home .vv-hero-trust b {
+  color: #2563eb !important;
+}
+.vv-mock-home .vv-hero-badges i { background: #cfe2ff !important; }
+.vv-mock-home .vv-mock-search {
+  border-color: #cfe2ff !important;
+  box-shadow: 0 12px 34px rgba(30, 64, 175, .1) !important;
+}
+.vv-mock-home .vv-mock-search-submit {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+.vv-mock-home .vv-mock-search-submit:hover,
+.vv-mock-home .vv-mock-hero-primary:hover {
+  background: #1d4ed8 !important;
+}
+.vv-mock-home .vv-mock-hero-primary {
+  border-color: #1d4ed8 !important;
+  background: #1d4ed8 !important;
+  color: #fff !important;
+}
+.vv-mock-home .vv-mock-hero-link,
+.vv-mock-home .vv-hero-demo { color: #0e1b2c !important; }
+.vv-mock-home .vv-hero-demo span {
+  border-color: #2563eb !important;
+  color: #2563eb !important;
+  animation-name: none;
+}
+.vv-mock-home .vv-hero-demo:hover span { background: #dbeafe !important; }
+.vv-mock-home .vv-hero-frame {
+  background: #eff6ff !important;
+  box-shadow: 0 30px 60px rgba(30, 64, 175, .12) !important;
+}
+.vv-mock-home .vv-hero-float span {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+.vv-mock-home .vv-hero-float-b span,
+.vv-mock-home .vv-hero-trust-icon {
+  border-color: #bfdbfe !important;
+  background: #dbeafe !important;
+  color: #2563eb !important;
+}
+.vv-mock-home .vv-hero-outline { stroke: #60a5fa !important; }
+
 /* Below-the-fold scroll reveals & micro-interactions (use `translate` so section centering & hover `transform` stay intact) */
 .vv-mock-home.vv-has-reveal [data-vv-reveal] {
   opacity: 0;
@@ -2036,3 +2384,149 @@
     translate: none !important;
   }
 }
+
+/* Final palette enforcement: this block intentionally remains last. */
+.vv-c-home {
+  color: #0e1b2c !important;
+  background: linear-gradient(180deg, #eff6ff 0%, #f0f7ff 48%, #dbeafe 100%) !important;
+}
+.vv-c-home .vv-market-hero {
+  background: linear-gradient(120deg, #eff6ff 0%, #f0f7ff 48%, #dbeafe 100%) !important;
+}
+.vv-c-home .vv-market-content,
+.vv-c-home .vv-market-content > section:nth-of-type(3) {
+  background: #eff6ff !important;
+}
+.vv-c-home .vv-market-hero h1,
+.vv-c-home .vv-market-hero h1 span,
+.vv-c-home .vv-market-content h2,
+.vv-c-home .vv-market-content section > div > p:first-child,
+.vv-c-home .vv-market-content .text-brand-700,
+.vv-c-home .vv-hero-tag,
+.vv-c-home .vv-hero-feature-panel > div:first-child p:first-child {
+  color: #2563eb !important;
+}
+.vv-c-home .vv-market-hero h1 span {
+  background: linear-gradient(90deg, #1d4ed8, #60a5fa, #2563eb) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+}
+.vv-c-home .vv-market-search,
+.vv-c-home .vv-market-content > section,
+.vv-c-home .vv-market-content article,
+.vv-c-home .vv-market-vendors .group,
+.vv-c-home .vv-hero-tag {
+  border-color: #cfe2ff !important;
+}
+.vv-c-home .vv-market-search button,
+.vv-c-home .vv-market-content .bg-brand-600,
+.vv-c-home .vv-market-content .bg-brand-700 {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+}
+.vv-c-home .vv-market-content .bg-brand-50\/60,
+.vv-c-home .vv-hero-feature-panel > div:first-child span,
+.vv-c-home .vv-hero-feature-panel > div:nth-child(2) > button,
+.vv-c-home :is([class*="bg-amber"], [class*="bg-yellow"], [class*="bg-orange"]) {
+  background: #dbeafe !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+}
+.vv-c-home :is([class*="text-amber"], [class*="text-yellow"], [class*="text-orange"]) {
+  color: #2563eb !important;
+}
+.vv-mock-home .vv-mock-hero,
+.vv-mock-home .vv-mock-hero-art {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb 45%, #60a5fa) !important;
+}
+.vv-mock-home .vv-mock-footer h3,
+.vv-mock-home .vv-mock-footer > div:first-child > b span,
+.vv-mock-home .vv-art-orbit,
+.vv-mock-home .vv-art-orbit-two {
+  color: #93c5fd !important;
+  border-color: #93c5fd !important;
+}
+
+/* Home palette: warm neutrals with deep teal accents for legible contrast. */
+.vv-mock-home { --vv-brown-900:#173d3b; --vv-brown-800:#20534f; --vv-brown-700:#28665f; --vv-brown-600:#388078; --vv-brown-500:#79aaa0; --vv-warm-line:#dedfd5; --vv-warm-soft:#e8efe9; --vv-warm-pale:#f7f7f1; --vv-warm-light:#fafaf6; background:#fafaf6 !important; color:#192f2d !important; }
+.vv-mock-home .vv-mock-hero { background:linear-gradient(120deg,#f8f7ef 0%,#f1f5ee 60%,#dcebe3 100%) !important; }
+.vv-mock-home .vv-mock-hero-art { background:transparent !important; }
+.vv-mock-home .vv-mock-hero h1 { color:#173d3b !important; }
+.vv-mock-home .vv-mock-hero h1 em { color:#337c6c !important; }
+.vv-mock-home .vv-mock-hero-copy > p { color:#526560 !important; }
+.vv-mock-home .vv-hero-badges { color:#285a50 !important; background:#fff !important; border-color:#dce8df !important; }
+.vv-mock-home .vv-hero-popular { color:#405850 !important; }
+.vv-mock-home .vv-hero-popular button { color:#29483f !important; background:#fff !important; border-color:#dbe5dc !important; }
+.vv-mock-home .vv-hero-popular button:hover { background:#e4f0e8 !important; }
+.vv-mock-home .vv-mock-search { border-color:#dce5dc !important; box-shadow:0 12px 32px rgba(32,70,57,.10) !important; }
+.vv-mock-home .vv-mock-search-submit,.vv-mock-home .vv-mock-hero-primary { background:#205b50 !important; border-color:#205b50 !important; color:#fff !important; }
+.vv-mock-home .vv-mock-search-submit:hover,.vv-mock-home .vv-mock-hero-primary:hover { background:#153f38 !important; }
+.vv-mock-home .vv-hero-demo { color:#24463e !important; }
+.vv-mock-home .vv-hero-demo span { color:#205b50 !important; border-color:#a5c8b9 !important; }
+.vv-mock-home .vv-hero-frame { background:#e7eee4 !important; box-shadow:0 24px 55px rgba(35,74,59,.14) !important; }
+.vv-mock-home .vv-hero-float span,.vv-mock-home .vv-hero-trust-icon { color:#226657 !important; background:#e5f1e9 !important; border-color:#cfe4d7 !important; }
+.vv-mock-home .vv-hero-trust b { color:#205b50 !important; }
+.vv-mock-home .vv-hero-trust small { color:#596b65 !important; }
+.vv-mock-home .vv-hero-outline path { stroke:#8bbbab !important; }
+.vv-mock-home button:focus-visible,.vv-mock-home input:focus-visible { outline:3px solid #b47737; outline-offset:3px; }
+.vv-mock-home .vv-mock-hero h1 em { background:none !important; -webkit-text-fill-color:#337c6c !important; animation:none; }
+.vv-mock-home .vv-mock-hero h1 em:after { background:#80b6a6 !important; }
+.vv-mock-home .vv-hero-badges svg,.vv-mock-home .vv-hero-trust span,.vv-mock-home .vv-hero-trust b { color:#226657 !important; }
+.vv-mock-home .vv-hero-badges i { background:#d6e5dc !important; }
+/* Soft blue home palette. */
+.vv-mock-home { --vv-brown-900:#203c59; --vv-brown-800:#294f72; --vv-brown-700:#35688f; --vv-brown-600:#4e83aa; --vv-brown-500:#9cbdd4; --vv-warm-line:#d9e4ec; --vv-warm-soft:#e7f0f6; --vv-warm-pale:#f4f8fb; --vv-warm-light:#f9fbfc; background:#f9fbfc !important; color:#20384e !important; }
+.vv-mock-home .vv-mock-hero { background:linear-gradient(120deg,#f7f9fc 0%,#edf4f9 60%,#dcecf5 100%) !important; }
+.vv-mock-home .vv-mock-hero h1 { color:#203c59 !important; }
+.vv-mock-home .vv-mock-hero h1 em { color:#386f99 !important; -webkit-text-fill-color:#386f99 !important; font-style:normal; }
+.vv-mock-home .vv-mock-hero h1 em:after { display:none !important; }
+.vv-mock-home .vv-mock-hero-copy > p { color:#536b7c !important; }
+.vv-mock-home .vv-hero-badges { color:#345c78 !important; border-color:#dbe8f0 !important; }
+.vv-mock-home .vv-hero-badges svg,.vv-mock-home .vv-hero-trust span,.vv-mock-home .vv-hero-trust b { color:#356e97 !important; }
+.vv-mock-home .vv-hero-badges i { background:#d8e6ef !important; }
+.vv-mock-home .vv-hero-popular { color:#4b6374 !important; }
+.vv-mock-home .vv-hero-popular button { color:#34566e !important; border-color:#d8e5ee !important; }
+.vv-mock-home .vv-hero-popular button:hover { background:#e8f2f8 !important; }
+.vv-mock-home .vv-mock-search { border-color:#d9e6ee !important; box-shadow:0 12px 32px rgba(40,76,104,.10) !important; }
+.vv-mock-home .vv-mock-search-submit,.vv-mock-home .vv-mock-hero-primary { background:#315f82 !important; border-color:#315f82 !important; }
+.vv-mock-home .vv-mock-search-submit:hover,.vv-mock-home .vv-mock-hero-primary:hover { background:#234b6a !important; }
+.vv-mock-home .vv-hero-demo { color:#34566e !important; }
+.vv-mock-home .vv-hero-demo span { color:#315f82 !important; border-color:#a9c8da !important; }
+.vv-mock-home .vv-hero-frame { background:#e7f0f6 !important; box-shadow:0 24px 55px rgba(40,76,104,.14) !important; }
+.vv-mock-home .vv-hero-float span,.vv-mock-home .vv-hero-trust-icon { color:#356e97 !important; background:#e5f0f7 !important; border-color:#d0e3ef !important; }
+.vv-mock-home .vv-hero-trust small { color:#5c6f7c !important; }
+.vv-mock-home .vv-hero-outline path { stroke:#9abed3 !important; }
+/* Compact, consistent proof cards over the hero image. */
+.vv-mock-home .vv-hero-float-content { gap:12px; padding:14px 18px !important; border:1px solid rgba(207,224,235,.9); border-radius:18px; background:rgba(255,255,255,.96); box-shadow:0 12px 30px rgba(32,60,89,.13); }
+.vv-mock-home .vv-hero-float-content > span { display:grid; width:46px; height:46px; flex:0 0 46px; place-items:center; border-radius:14px; }
+.vv-mock-home .vv-hero-float-content > span svg { width:24px; height:24px; stroke-width:2; }
+.vv-mock-home .vv-hero-float-content b { color:#203c59; font-size:15px; line-height:1.25; }
+.vv-mock-home .vv-hero-float-content small { color:#647787; font-size:12px; line-height:1.35; }
+.vv-mock-home .vv-hero-float-a .vv-hero-float-content,.vv-mock-home .vv-hero-float-b .vv-hero-float-content { animation:none; }
+@media (max-width:560px) { .vv-mock-home .vv-hero-float-content { gap:8px; padding:9px 11px !important; } .vv-mock-home .vv-hero-float-content > span { width:34px; height:34px; flex-basis:34px; border-radius:10px; } .vv-mock-home .vv-hero-float-content > span svg { width:19px; height:19px; } .vv-mock-home .vv-hero-float-content b { font-size:12px; } .vv-mock-home .vv-hero-float-content small { font-size:10px; } }
+/* Cool-toned decorative accents around the hero illustration. */
+.vv-mock-home .vv-hero-blob { background:linear-gradient(135deg,#dcebf4,#f0f6fa) !important; }
+.vv-mock-home .vv-hero-dots { background:radial-gradient(circle,#b5cfdf 2.5px,transparent 3px) 0 0 / 17px 17px !important; }
+.vv-mock-home .vv-hero-trust li + li { border-color:#dce7ee; }
+.vv-mock-home button:focus-visible,.vv-mock-home input:focus-visible { outline-color:#356e97; }
+/* VendorVerse way: quiet neutral cards with clear hierarchy. */
+.vv-mock-home .vv-mock-how { border-color:#e4e7e5; }
+.vv-mock-home .vv-mock-how-heading .vv-mock-eyebrow { color:#596a64 !important; }
+.vv-mock-home .vv-mock-how-heading h2 { color:#263b35; }
+.vv-mock-home .vv-mock-how-heading > p { color:#5d6965; }
+.vv-mock-home .vv-mock-how-grid .vv-mock-way-card { border-color:#e0e5e1 !important; background:#fff !important; box-shadow:0 12px 32px rgba(38,59,53,.06) !important; }
+.vv-mock-home .vv-mock-how-grid .vv-mock-way-card:hover { border-color:#aabdb3 !important; background:#fff !important; }
+.vv-mock-home .vv-mock-how-grid .vv-mock-way-card::after { display:none; }
+.vv-mock-home .vv-mock-how-grid .vv-mock-step-icon { background:#edf2ee !important; border-color:#dce6df !important; color:#486b59 !important; }
+.vv-mock-home .vv-mock-how-grid .vv-mock-step-number { color:#b8c5bd; }
+.vv-mock-home .vv-mock-how-grid .vv-mock-way-card h3 { color:#263b35; }
+.vv-mock-home .vv-mock-how-grid .vv-mock-way-card p { color:#596962; }
+/* Footer aligned with the light marketplace palette. */
+.vv-mock-home .vv-mock-footer { background:#eaf2f7; color:#536b7c; border-top:1px solid #d9e6ee; column-gap:40px; row-gap:32px; }
+.vv-mock-home .vv-mock-footer-logo-wrap { padding:0; background:transparent; border-radius:0; }
+.vv-mock-home .vv-mock-footer-logo { height:58px; filter:none; }
+.vv-mock-home .vv-mock-footer p { margin:4px 0 0; line-height:1.65; color:#536b7c; }
+.vv-mock-home .vv-mock-footer h3 { color:#315f82 !important; margin-bottom:16px; }
+.vv-mock-home .vv-mock-footer button { color:#405c70; padding:7px 0; font-size:14px; }
+.vv-mock-home .vv-mock-footer button:hover { color:#234b6a; }
+.vv-mock-home .vv-mock-footer-bottom { border-color:#cadce8; color:#627989; }

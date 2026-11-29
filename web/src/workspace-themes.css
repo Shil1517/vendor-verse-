@@ -616,164 +616,164 @@ html[data-theme] .vv-vendor-workspace-route:not(.vv-business-workspace-route) .v
   color: var(--vv-theme-ink);
 }
 
-/* Vendor and customer dashboards share the marketplace's warm grey / beige palette (light theme). */
+/* Vendor and customer dashboards use a clean blue & light blue palette (light theme). */
 html[data-theme='light'] .vv-vendor-workspace.vx-shell {
-  --vv-theme-canvas: #f5f5f4;
-  --vv-theme-surface: rgba(255, 255, 255, .82);
+  --vv-theme-canvas: #eff6ff;
+  --vv-theme-surface: rgba(255, 255, 255, .86);
   --vv-theme-surface-strong: #fff;
-  --vv-theme-line: #e4ddd0;
+  --vv-theme-line: #cfe2ff;
   --vv-theme-ink: #0e1b2c;
-  --vv-theme-muted: #737b86;
-  --vv-theme-accent: #8a6420;
-  --vv-theme-accent-2: #a67a2c;
-  --vv-theme-glow: rgba(138, 100, 32, .1);
-  --vv-theme-shadow: rgba(60, 45, 20, .08);
-  --bg: #f5f5f4;
-  /* Page content uses the global brand (green) and ink (green-grey) scales: re-tone them to gold and warm grey. */
-  --color-brand-50: #f7f4ee;
-  --color-brand-100: #efeae0;
-  --color-brand-200: #e4d6b8;
-  --color-brand-300: #d3bb84;
-  --color-brand-400: #b98f3e;
-  --color-brand-500: #a67a2c;
-  --color-brand-600: #8a6420;
-  --color-brand-700: #6f5018;
-  --color-brand-800: #583f13;
-  --color-brand-900: #3f2d0d;
-  --color-ink-50: #f8f6f2;
-  --color-ink-100: #efeae0;
-  --color-ink-200: #e4ddd0;
-  --color-ink-300: #cbc4b6;
-  --color-ink-400: #9a9588;
-  --color-ink-500: #737b86;
-  --color-ink-600: #5b5f6b;
-  --color-ink-700: #3b4350;
-  --color-ink-800: #1f2a3a;
+  --vv-theme-muted: #526b8a;
+  --vv-theme-accent: #2563eb;
+  --vv-theme-accent-2: #3b82f6;
+  --vv-theme-glow: rgba(37, 99, 235, .11);
+  --vv-theme-shadow: rgba(30, 64, 175, .09);
+  --bg: #eff6ff;
+  /* Page content uses the global brand and ink scales: tune them to blue and cool slate. */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-ink-50: #f5f9ff;
+  --color-ink-100: #e5effd;
+  --color-ink-200: #cfe2ff;
+  --color-ink-300: #b2ccf0;
+  --color-ink-400: #7c94b2;
+  --color-ink-500: #526b8a;
+  --color-ink-600: #415773;
+  --color-ink-700: #2b3f57;
+  --color-ink-800: #172a42;
   --color-ink-900: #0e1b2c;
-  /* Informational banners and badges use Tailwind sky/blue: use the same warm gold scale. */
-  --color-sky-50: #f7f4ee;
-  --color-blue-50: #f7f4ee;
-  --color-sky-100: #efeae0;
-  --color-blue-100: #efeae0;
-  --color-sky-200: #e4d6b8;
-  --color-blue-200: #e4d6b8;
-  --color-sky-300: #d3bb84;
-  --color-blue-300: #d3bb84;
-  --color-sky-400: #b98f3e;
-  --color-blue-400: #b98f3e;
-  --color-sky-500: #a67a2c;
-  --color-blue-500: #a67a2c;
-  --color-sky-600: #8a6420;
-  --color-blue-600: #8a6420;
-  --color-sky-700: #6f5018;
-  --color-blue-700: #6f5018;
-  --color-sky-800: #583f13;
-  --color-blue-800: #583f13;
-  --color-sky-900: #3f2d0d;
-  --color-blue-900: #3f2d0d;
+  /* Informational banners and badges use Tailwind sky/blue: keep them crisp blue / light blue. */
+  --color-sky-50: #eff6ff;
+  --color-blue-50: #eff6ff;
+  --color-sky-100: #dbeafe;
+  --color-blue-100: #dbeafe;
+  --color-sky-200: #bfdbfe;
+  --color-blue-200: #bfdbfe;
+  --color-sky-300: #93c5fd;
+  --color-blue-300: #93c5fd;
+  --color-sky-400: #60a5fa;
+  --color-blue-400: #60a5fa;
+  --color-sky-500: #3b82f6;
+  --color-blue-500: #3b82f6;
+  --color-sky-600: #2563eb;
+  --color-blue-600: #2563eb;
+  --color-sky-700: #1d4ed8;
+  --color-blue-700: #1d4ed8;
+  --color-sky-800: #1e40af;
+  --color-blue-800: #1e40af;
+  --color-sky-900: #1e3a8a;
+  --color-blue-900: #1e3a8a;
 }
 
-html[data-theme='light'] .vv-global-vendor-shell { background: #f5f5f4; }
+html[data-theme='light'] .vv-global-vendor-shell { background: #eff6ff; }
 
-/* Match the customer workspace palette across the vendor workspace. */
+/* Match the blue & light blue palette across the vendor workspace. */
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) > .vv-vendor-workspace.vx-shell[data-theme='light'] {
-  --vv-theme-canvas: #f5f5f4;
-  --vv-theme-glow: #f3ead6;
+  --vv-theme-canvas: #eff6ff;
+  --vv-theme-glow: #dbeafe;
   --vv-theme-surface: #fff;
   --vv-theme-surface-strong: #fff;
-  --vv-theme-line: #e4ddd0;
+  --vv-theme-line: #cfe2ff;
   --vv-theme-ink: #0e1b2c;
-  --vv-theme-muted: #737b86;
-  --vv-theme-accent: #8a6420;
-  --vv-theme-accent-2: #b98f3e;
-  --vv-theme-shadow: rgba(60, 45, 20, .08);
-  --v-bg: #f5f5f4;
+  --vv-theme-muted: #526b8a;
+  --vv-theme-accent: #2563eb;
+  --vv-theme-accent-2: #60a5fa;
+  --vv-theme-shadow: rgba(30, 64, 175, .09);
+  --v-bg: #eff6ff;
   --v-panel: #fff;
   --v-card: #fff;
   --v-ink: #0e1b2c;
-  --v-muted: #737b86;
-  --v-line: #e4ddd0;
-  --v-accent: #8a6420;
-  --vv-canvas: #f5f5f4;
-  --vv-screen-canvas: #f5f5f4;
+  --v-muted: #526b8a;
+  --v-line: #cfe2ff;
+  --v-accent: #2563eb;
+  --vv-canvas: #eff6ff;
+  --vv-screen-canvas: #eff6ff;
   --ink: #0e1b2c;
-  --muted: #737b86;
-  --soft: #5b5f6b;
-  --line: #e4ddd0;
-  --mint: #8a6420;
-  --sky: #a67a2c;
-  --grad: linear-gradient(135deg, #8a6420, #b98f3e);
-  --vv-ws-side-edge: #e4ddd0;
+  --muted: #526b8a;
+  --soft: #415773;
+  --line: #cfe2ff;
+  --mint: #2563eb;
+  --sky: #3b82f6;
+  --grad: linear-gradient(135deg, #2563eb, #60a5fa);
+  --vv-ws-side-edge: #cfe2ff;
   --vv-ws-side-bg: #fff;
-  --vv-ws-top-edge: #e4ddd0;
+  --vv-ws-top-edge: #cfe2ff;
   --vv-ws-top-bg: #fff;
-  --vv-ws-card-edge: #e4ddd0;
+  --vv-ws-card-edge: #cfe2ff;
   --vv-ws-card-bg: #fff;
-  --vv-ws-plan-bg: #f8f6f2;
-  --vv-analytics-blue: #8a6420;
-  background: #f5f5f4;
+  --vv-ws-plan-bg: #f5f9ff;
+  --vv-analytics-blue: #2563eb;
+  background: #eff6ff;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-panel {
-  background: #f5f5f4 !important;
+  background: #eff6ff !important;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-nav-item:not(.is-active) {
-  color: #3b4350;
+  color: #2b3f57;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-nav-item > svg,
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-toggle,
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-search > svg {
-  color: #8a6420;
+  color: #2563eb;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-nav-item:hover,
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-nav-item.is-active {
-  background: #f3ead6;
-  color: #6f5018;
+  background: #dbeafe;
+  color: #1d4ed8;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-logo,
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-av {
-  background: linear-gradient(135deg, #8a6420, #b98f3e);
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vx-search:focus-within {
-  border-color: #8a6420;
-  box-shadow: 0 0 0 2px rgba(138, 100, 32, .14);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, .14);
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-perf-kicker, .vx-text-link, .vx-perf-chart-chip, .vx-rank-index) {
-  color: #8a6420;
+  color: #2563eb;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-perf-pill, .vx-perf-ic, .vx-quick span, .vx-cat-row .ci) {
-  background: #f3ead6;
-  color: #8a6420;
-  border-color: #e4d6b8;
+  background: #dbeafe;
+  color: #2563eb;
+  border-color: #bfdbfe;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-seg, .vx-perf-period, .vx-perf-chart-chip, .vx-conversion-bar, .vx-rank-bar, .vx-mini-bar, .vx-ring-track) {
-  background: #efeae0;
-  border-color: #e4ddd0;
+  background: #e0edff;
+  border-color: #cfe2ff;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-seg button.on, .vx-perf-period button.on) {
-  background: #8a6420;
+  background: #2563eb;
   color: #fff;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-analytics-curve, .vx-chart-line, .vx-ring-value) {
-  stroke: #a67a2c;
+  stroke: #3b82f6;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-point-dot, .vx-chart-point .dot) {
-  stroke: #a67a2c;
+  stroke: #3b82f6;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-conversion-bar i, .vx-rank-bar i, .vx-mini-bar i) {
-  background: linear-gradient(90deg, #b98f3e, #8a6420);
+  background: linear-gradient(90deg, #60a5fa, #2563eb);
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-perf-shell .vx-perf-header h2, .vx-perf-shell .vx-perf-stat-text b, .vx-perf-shell .vx-perf-card h3) {
@@ -781,32 +781,32 @@ html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-perf-shell .vx-perf-subtitle, .vx-perf-shell .vx-perf-stat-text > span, .vx-perf-shell .vx-dash-stat-caption) {
-  color: #737b86;
+  color: #526b8a;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-vendor-dash .vx-kpi-strip .vx-perf-stat, .vx-vendor-dash .vx-row) {
-  border-color: #e4ddd0;
+  border-color: #cfe2ff;
   background: #fff;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-vendor-dash .vx-kpi-strip .vx-perf-ic, .vx-perf-category > span, .vx-perf-quick button > span, .vx-cat-row .ci, .vx-cat-row em) {
-  background: #f3ead6;
-  color: #8a6420;
+  background: #dbeafe;
+  color: #2563eb;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-vendor-dash .vx-kpi-strip .vx-perf-stat > small, .vx-vendor-dash .vx-text-link) {
-  color: #8a6420;
+  color: #2563eb;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vx-vendor-dash .vx-row:hover, .vx-perf-shell .vx-cat-row:hover) {
-  border-color: #d3bb84;
-  background: #f8f6f2;
+  border-color: #93c5fd;
+  background: #f5f9ff;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] :is(.vv-vendor-chart-line, .vv-vendor-chart-point .dot) {
-  stroke: #8a6420;
+  stroke: #2563eb;
 }
 
 html[data-theme='light'] .vv-vendor-workspace-route:not(.vv-customer-route):not(.vv-business-workspace-route) .vv-vendor-workspace.vx-shell[data-theme='light'] .vv-vendor-chart-column {
-  fill: rgba(185, 143, 62, .2);
+  fill: rgba(59, 130, 246, .2);
 }

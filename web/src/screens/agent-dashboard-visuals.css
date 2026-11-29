@@ -1,4 +1,4 @@
-/* Sales Agent screens use the warm ivory & gold/brown dashboard theme matching Admin & Vendor workspaces. */
+/* Sales Agent screens use the blue & light blue dashboard theme matching Admin & Vendor workspaces. */
 .vv-agent-shell { display: flex; flex-direction: row; overflow: hidden; }
 .vv-agent-main { display: flex; min-height: 0; flex-direction: column; }
 
@@ -6,21 +6,21 @@
   .vv-agent-shell .vv-agent-main > header nav[aria-label="Main navigation"] { display: none; }
 }
 
-.vv-agent-reference-dashboard .vv-admin-reference-heading button.bg-brand-600 { background-color: #8a6420; }
-.vv-agent-reference-dashboard .vv-admin-reference-heading button.bg-brand-600:hover { background-color: #6f5018; }
+.vv-agent-reference-dashboard .vv-admin-reference-heading button.bg-brand-600 { background-color: #2563eb; }
+.vv-agent-reference-dashboard .vv-admin-reference-heading button.bg-brand-600:hover { background-color: #1d4ed8; }
 
 .vv-agent-route {
-  --vv-agent-brand: #8a6420;
-  --vv-agent-brand-2: #a67a2c;
+  --vv-agent-brand: #2563eb;
+  --vv-agent-brand-2: #3b82f6;
   --vv-agent-ink: #0e1b2c;
-  --vv-agent-muted: #737b86;
-  --vv-agent-line: #e4ddd0;
+  --vv-agent-muted: #526b8a;
+  --vv-agent-line: #cfe2ff;
   width: 100%;
   min-width: 0;
   height: 100%;
   min-height: 0;
   color: var(--vv-agent-ink);
-  background: #f5f5f4;
+  background: #eff6ff;
   font-family: var(--font-sans);
 }
 .vv-agent-route :is(h1, h2, h3, h4) {
@@ -34,7 +34,7 @@
   min-height: 0;
   flex-direction: column;
   overflow: hidden;
-  background: #f5f5f4;
+  background: #eff6ff;
 }
 
 .vv-agent-route .vv-screen-layout > header {
@@ -43,7 +43,7 @@
   padding: 24px clamp(16px, 3vw, 34px) 10px;
   gap: 12px;
   border-bottom: 0;
-  background: #f5f5f4;
+  background: #eff6ff;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -61,20 +61,20 @@
 }
 .vv-agent-route .vv-screen-layout > header p {
   margin-top: 3px;
-  color: #737b86;
+  color: #526b8a;
   font-size: 13px;
 }
 .vv-agent-route .vv-screen-layout > header button.rounded-full {
   width: 38px;
   height: 38px;
-  border: 1px solid #e4ddd0;
+  border: 1px solid #cfe2ff;
   border-radius: 12px;
   background: #fff;
   color: #0e1b2c;
 }
 .vv-agent-route .vv-screen-layout > header button.rounded-full:hover {
-  border-color: #d3bb84;
-  background: #f7f4ee;
+  border-color: #93c5fd;
+  background: #f5f9ff;
 }
 
 .vv-agent-route .vv-screen-scroll {
@@ -90,8 +90,8 @@
   touch-action: pan-y;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: rgba(138, 100, 32, .35) #f5f5f4;
-  background: #f5f5f4;
+  scrollbar-color: rgba(37, 99, 235, .3) #eff6ff;
+  background: #eff6ff;
   font-family: var(--font-sans);
 }
 .vv-agent-route .vv-screen-scroll > div:not(:has(> .vv-admin-reference-dashboard)) {
@@ -189,24 +189,24 @@
   border-radius: 12px;
 }
 .vv-agent-route .vv-screen-scroll::-webkit-scrollbar { display: block; width: 8px; }
-.vv-agent-route .vv-screen-scroll::-webkit-scrollbar-track { border-radius: 10px; background: #f5f5f4; }
-.vv-agent-route .vv-screen-scroll::-webkit-scrollbar-thumb { border: 2px solid #f5f5f4; border-radius: 10px; background: rgba(138, 100, 32, .35); background-clip: padding-box; }
+.vv-agent-route .vv-screen-scroll::-webkit-scrollbar-track { border-radius: 10px; background: #eff6ff; }
+.vv-agent-route .vv-screen-scroll::-webkit-scrollbar-thumb { border: 2px solid #eff6ff; border-radius: 10px; background: rgba(37, 99, 235, .3); background-clip: padding-box; }
 
 .vv-agent-route .vv-screen-scroll [class*="shadow-[0_1px"] {
   min-width: 0;
-  border: 1px solid #e4ddd0;
+  border: 1px solid #cfe2ff;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(60, 45, 20, .04), 0 8px 20px -12px rgba(60, 45, 20, .1);
+  box-shadow: 0 1px 2px rgba(30, 64, 175, .04), 0 8px 20px -12px rgba(30, 64, 175, .1);
   transition: border-color .18s ease, box-shadow .2s ease, transform .2s ease;
 }
 @media (hover:hover) and (pointer:fine) {
-  .vv-agent-route .vv-screen-scroll [class*="shadow-[0_1px"]:hover { border-color: #d3bb84; box-shadow: 0 10px 24px rgba(60, 45, 20, .1); }
+  .vv-agent-route .vv-screen-scroll [class*="shadow-[0_1px"]:hover { border-color: #93c5fd; box-shadow: 0 10px 24px rgba(30, 64, 175, .1); }
 }
 .vv-agent-route .vv-screen-scroll :is(button, a) { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .2s ease, transform .2s ease; }
 .vv-agent-route .vv-screen-scroll input,
 .vv-agent-route .vv-screen-scroll textarea,
-.vv-agent-route .vv-screen-scroll select { max-width: 100%; border-color: #e4ddd0; border-radius: 13px; }
-.vv-agent-route .vv-screen-scroll :is(input, textarea, select):focus { border-color: #8a6420; box-shadow: 0 0 0 3px rgba(138, 100, 32, .14); }
+.vv-agent-route .vv-screen-scroll select { max-width: 100%; border-color: #cfe2ff; border-radius: 13px; }
+.vv-agent-route .vv-screen-scroll :is(input, textarea, select):focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); }
 .vv-agent-route .vv-screen-scroll svg { max-width: 100%; }
 
 /* Agent analytics & pipeline panels */
@@ -231,10 +231,10 @@
 .vv-agent-analytics-total {
   flex: none;
   padding: 4px 10px;
-  border: 1px solid #e4d6b8;
+  border: 1px solid #bfdbfe;
   border-radius: 999px;
-  background: #f7f4ee;
-  color: #8a6420;
+  background: #eff6ff;
+  color: #2563eb;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
@@ -255,7 +255,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #737b86;
+  color: #526b8a;
   font-size: 12px;
 }
 .vv-agent-source-label span {
@@ -271,14 +271,14 @@
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: #efeae0;
+  background: #dbeafe;
 }
 .vv-agent-source-track > span {
   display: block;
   height: 100%;
   min-width: 3px;
   border-radius: inherit;
-  background: linear-gradient(90deg, #8a6420, #b98f3e);
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
 }
 .vv-agent-portfolio-content {
   display: flex;
@@ -303,7 +303,7 @@
   height: 66%;
   align-content: center;
   justify-items: center;
-  border: 1px solid #e4ddd0;
+  border: 1px solid #cfe2ff;
   border-radius: 50%;
   background: #fff;
 }
@@ -314,7 +314,7 @@
 }
 .vv-agent-portfolio-donut small {
   margin-top: 4px;
-  color: #737b86;
+  color: #526b8a;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .12em;
@@ -329,14 +329,14 @@
   grid-template-columns: 10px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  color: #737b86;
+  color: #526b8a;
   font-size: 12px;
 }
 .vv-agent-portfolio-legend b { color: #0e1b2c; }
 .vv-agent-legend-dot { width: 9px; height: 9px; border-radius: 50%; }
-.vv-agent-legend-dot.is-vendor { background: #8a6420; }
-.vv-agent-legend-dot.is-customer { background: #b98f3e; }
-.vv-agent-analytics-empty { margin-top: 18px; color: #737b86; font-size: 12px; }
+.vv-agent-legend-dot.is-vendor { background: #2563eb; }
+.vv-agent-legend-dot.is-customer { background: #60a5fa; }
+.vv-agent-analytics-empty { margin-top: 18px; color: #526b8a; font-size: 12px; }
 
 @media (max-width: 767px) {
   .vv-agent-sidebar { display: none; }
