@@ -544,7 +544,7 @@ export function RemoteExplore({ params = {}, supplierOnly = false }) {
 
   return (
     <Screen title="Explore" back={false} pad={false} headerless scrollClass="vv-remote-explore-scroll">
-      <div className="vv-remote-explore mx-auto space-y-5 pb-6 pt-3 md:pb-8 md:pt-4">
+      <div className={cx('vv-remote-explore mx-auto space-y-5 pb-6 pt-3 md:pb-8 md:pt-4', supplierOnly && 'vv-supplier-shop-content')}>
       <div className="vv-remote-explore-grid grid items-start gap-5">
       <div className="vv-explore-listings space-y-3.5">
         {(hierarchy.length > 0 || popularSubcategories.length > 0) && (
@@ -600,7 +600,7 @@ export function RemoteExplore({ params = {}, supplierOnly = false }) {
               {q.trim() ? ` · Matching “${q.trim()}”` : ''}
             </p>
             <div className="vv-explore-results-title-row">
-              <h1>{modeTitle}</h1>
+              <h1>{supplierOnly ? 'Supplier shop' : modeTitle}</h1>
               {resultCount > 0 && <span className="vv-explore-results-count">{resultCount}</span>}
               {hasActiveFilter && (
                 <button type="button" className="vv-explore-clear-btn" onClick={clearAllFilters}>

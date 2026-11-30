@@ -802,3 +802,18 @@
 .vv-admin-main > header .vv-admin-header-search .vv-nav-suggestion-sub { color: #8297a4; font-size: 11px; }
 .vv-admin-main > header .vv-admin-header-search .vv-mock-suggestion-meta { padding: 4px 8px; background: #f0f5f7; color: #718b9b; font-size: 10px; }
 .vv-admin-main > header .vv-admin-header-search .vv-mock-suggestion-arrow { color: #7898a9; }
+
+/* Align the sales workspace brand separator with the top navigation. */
+.vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-brand { box-sizing: border-box; height: 58px; min-height: 58px; padding: 0 6px; }
+.vv-agent-route .vv-agent-profile-settings > div:last-child { border: 0; border-radius: 0; box-shadow: none; --tw-ring-shadow: 0 0 #0000; }
+@media (min-width: 768px) {
+  .vv-agent-shell .vv-agent-sidebar.vv-admin-sidebar { padding-top: 0; }
+  .vv-agent-shell .vv-admin-sidebar .vv-agent-sidebar-brand { height: 72px; min-height: 72px; }
+  .vv-agent-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] { height: 71px; }
+}
+@media (min-width: 768px) {
+  .vv-agent-main > header.sticky[class*="top-0"] { position: relative; border-bottom-color: transparent; }
+  .vv-agent-main > header.sticky[class*="top-0"]::after { content: ""; position: absolute; right: 8px; bottom: 0; left: 8px; height: 1px; background: #e0edff; }
+}
+.vv-agent-main > header .vv-admin-header-search .vv-nav-search-submit { background: #2563eb; color: #fff; }
+.vv-agent-main > header .vv-admin-header-search .vv-nav-search-submit:hover { background: #1d4ed8; }

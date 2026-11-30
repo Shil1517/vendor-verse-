@@ -188,7 +188,6 @@ export function AgentHome() {
       <div className="vv-admin-reference-dashboard vv-agent-reference-dashboard">
         <div className="vv-admin-reference-heading">
           <div>
-            <p>Your assigned prospective vendors</p>
             <h1>Sales Dashboard</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -232,8 +231,8 @@ export function AgentHome() {
             )}
           </Card>
 
-          <div className="space-y-4">
-            <Card className="vv-admin-reference-panel">
+          <div className="vv-agent-health-column">
+            <Card className="vv-admin-reference-panel vv-agent-health-panel">
               <h2>Pipeline health</h2>
               {health.map(([label, value, pct, color]) => (
                 <div key={label} className="mt-4">
@@ -248,18 +247,7 @@ export function AgentHome() {
               ))}
             </Card>
 
-            <Card className="vv-admin-reference-panel">
-              <h2>Quick actions</h2>
-              <button type="button" onClick={() => nav.go('a_lead_new')} className="vv-admin-moderation-row text-amber-800">
-                <Plus size={16} />Add new lead <ChevronRight size={15} />
-              </button>
-              <button type="button" onClick={() => nav.go('a_followups')} className="vv-admin-moderation-row text-rose-800">
-                <CalendarClock size={16} />{today.length} follow-ups due <ChevronRight size={15} />
-              </button>
-              <button type="button" onClick={() => nav.go('a_leads')} className="vv-admin-moderation-row text-violet-800">
-                <Users size={16} />Open pipeline board <ChevronRight size={15} />
-              </button>
-            </Card>
+
           </div>
         </div>
 
@@ -270,11 +258,7 @@ export function AgentHome() {
           <AgentLeadAnalytics leads={leads} />
         </div>
 
-        <div className="vv-admin-reference-footer-stats">
-          <button type="button" onClick={() => nav.go('a_leads')}><b>{leads.length}</b><span>Assigned leads</span></button>
-          <button type="button" onClick={() => nav.go('a_perf')}><b>{conv}</b><span>Converted vendors</span></button>
-          <button type="button" onClick={() => nav.go('a_followups')}><b>{today.length}</b><span>Follow-ups due</span></button>
-        </div>
+
       </div>
     </Screen>
   )
@@ -548,25 +532,62 @@ export function AgentEarnings() {
 
 export function AgentProfile() {
   const nav = useNav()
-  const { me, setMe, lang, setLang, toast, leads } = useApp()
-  const conv = leads.filter((l) => l.stage === 'Approved/Converted').length
+  const { me, setMe, toast } = useApp()
+  const agentName = !me.name || me.name.trim().toLowerCase() === 'demo sales agent' ? 'Sales Agent' : me.name
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [editOpen, setEditOpen] = useState(false)
+  const [editName, setEditName] = useState(agentName)
+  const [editEmail, setEditEmail] = useState(me.email || '')
+  const [profileLoading, setProfileLoading] = useState(false)
+  const [editError, setEditError] = useState('')
+  const [savingProfile, setSavingProfile] = useState(false)
+  const openAgentProfile = async () => {
+    setEditName(agentName); setEditEmail(me.email || ''); setEditError(''); setEditOpen(true)
+    if (authService.isRemote) {
+      setProfileLoading(true)
+      const result = await authService.getProfile()
+      if (result.ok) { setEditEmail(result.profile.email || '') }
+      else setEditError(result.message || 'Could not load profile details. Try again.')
+      setProfileLoading(false)
+    }
+  }
+  const saveAgentProfile = async () => {
+    const name = editName.trim()
+    if (!name) return setEditError('Enter your name.')
+    const email = editEmail.trim()
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setEditError('Enter a valid email address.')
+    setSavingProfile(true)
+    if (authService.isRemote) {
+      const result = await authService.saveProfile({ displayName: name, email: email || null })
+      if (!result.ok) { setSavingProfile(false); setEditError(result.message || 'Could not save your profile. Try again.'); return }
+    }
+    setMe((current) => ({ ...current, name, email }))
+    setSavingProfile(false); setEditOpen(false); setEditError(''); toast('Profile updated')
+  }
   const deleteAccount = () => { setMe({ role: null, loggedIn: false, guest: false, vendorId: 'v-me', name: '', accountState: 'deleted' }); setDeleteOpen(false); toast('Sales-agent account deletion recorded'); nav.reset('welcome') }
+  if (editOpen) return <Screen title="Edit profile" subtitle="Update your account details" onBack={() => setEditOpen(false)}>
+    <div className="vv-agent-profile-edit-page">
+      <Card className="vv-agent-profile-edit-card">
+        <h2>Personal details</h2>
+        <p>Update your contact details for your sales workspace.</p>
+        <Input label="Name" value={editName} onChange={(e) => { setEditName(e.target.value); setEditError('') }} />
+        <Input label="Email address" type="email" value={editEmail} onChange={(e) => { setEditEmail(e.target.value); setEditError('') }} placeholder="you@example.com" disabled={profileLoading} error={editError} />
+        <p className="vv-agent-profile-edit-note">Your email address is optional.</p>
+        <div className="vv-agent-profile-edit-actions"><Button variant="secondary" onClick={() => setEditOpen(false)}>Cancel</Button><Button disabled={savingProfile || profileLoading} onClick={saveAgentProfile}>{savingProfile ? 'Saving...' : 'Save changes'}</Button></div>
+      </Card>
+    </div>
+  </Screen>
   return (
-    <Screen title="Profile" back={false} pad={false} overlay={<Dialog open={deleteOpen} onClose={() => setDeleteOpen(false)} title="Delete sales-agent account?" actions={<><Button variant="secondary" className="flex-1" onClick={() => setDeleteOpen(false)}>Cancel</Button><Button variant="danger" className="flex-1" onClick={deleteAccount}>Delete account</Button></>}><p>This signs you out and records the deletion request in this browser demo. Assigned leads remain with the marketplace.</p></Dialog>}>
-      <div className="space-y-4 p-4">
-        <Card className="!p-4"><div className="flex items-center gap-3.5"><Avatar name={me.name || 'Neha Verma'} size={60} /><div><p className="text-lg font-extrabold">{me.name || 'Neha Verma'}</p><p className="text-sm text-ink-500">Sales Agent · Jaipur North</p><Badge tone="teal" className="mt-1.5">ID SA-0142</Badge></div></div></Card>
-        <div className="grid grid-cols-3 gap-2">{[['Leads', leads.length], ['Converted', conv], ['Rate', `${Math.round((conv / leads.length) * 100)}%`]].map(([a, b]) => <Card key={a} className="!p-3 text-center"><p className="text-lg font-extrabold">{b}</p><p className="text-[11px] text-ink-500">{a}</p></Card>)}</div>
-        <Card><p className="mb-2 text-sm font-bold">Monthly target</p><HBar label="Vendors onboarded" value={2} max={5} right="2 / 5" /><div className="mt-3"><HBar label="Customers registered" value={1} max={4} right="1 / 4" color="bg-sky-500" /></div></Card>
-        <Group>
-          <ListRow icon={Globe} tone="sky" title="Language" subtitle={lang === 'en' ? 'English' : 'हिन्दी'} onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} />
+    <Screen title="Account settings" back={false} pad={false} overlay={<Dialog open={deleteOpen} onClose={() => setDeleteOpen(false)} title="Delete sales-agent account?" actions={<><Button variant="secondary" className="flex-1" onClick={() => setDeleteOpen(false)}>Cancel</Button><Button variant="danger" className="flex-1" onClick={deleteAccount}>Delete account</Button></>}><p>This signs you out and records the deletion request in this browser demo. Assigned leads remain with the marketplace.</p></Dialog>}>
+      <div className="vv-agent-profile space-y-4">
+        <Card className="vv-agent-profile-identity !p-4"><div className="flex items-center gap-3.5"><Avatar name={agentName} size={48} /><div><p className="text-lg font-extrabold">{agentName}</p><p className="text-sm text-ink-500">Sales Agent · Jaipur North</p><Badge tone="teal" className="mt-1.5">ID SA-0142</Badge></div><Button size="sm" variant="secondary" className="vv-agent-profile-edit" onClick={openAgentProfile}>Edit profile</Button></div></Card>
+        <div className="vv-agent-profile-settings"><div className="vv-agent-profile-section-heading"><h2>Account settings</h2><p>Manage your preferences and workspace access</p></div><Group>
           <ListRow icon={ShieldCheck} tone="emerald" title="Permissions" subtitle="View assigned leads · no approval rights" onClick={() => nav.go('a_perms')} />
           <ListRow icon={ShieldCheck} tone="teal" title="Onboarding tasks" subtitle="Assigned by Super Admin" onClick={() => nav.go('a_tasks')} />
           <ListRow icon={ShieldCheck} tone="amber" title="Commissions" subtitle="Model not decided yet (O-03)" onClick={() => nav.go('a_earnings')} />
-          <ListRow icon={ShieldCheck} tone="violet" title="Conversion performance" subtitle="Leads to registrations" onClick={() => nav.go('a_perf')} last />
-        </Group>
-        <Button full variant="dangerSoft" icon={LogOut} onClick={() => { setMe({ role: null, loggedIn: false, guest: false, vendorId: 'v-me', name: '' }); nav.reset('c_home') }}>Log out</Button>
-        <Card className="border border-red-100 bg-red-50/50"><div className="flex items-center gap-3"><Trash2 size={18} className="text-red-600" /><div className="min-w-0 flex-1"><p className="text-sm font-bold text-red-800">Delete account</p><p className="text-xs text-red-700/80">Remove your sales-agent access from this demo.</p></div><Button size="sm" variant="dangerSoft" onClick={() => setDeleteOpen(true)}>Delete</Button></div></Card>
+          <ListRow icon={ShieldCheck} tone="violet" title="Conversion performance" subtitle="Leads to registrations" onClick={() => nav.go('a_perf')} />
+          <ListRow icon={Trash2} danger title="Delete account" subtitle="Remove your sales-agent access" onClick={() => setDeleteOpen(true)} last />
+        </Group></div>
       </div>
     </Screen>
   )

@@ -220,16 +220,23 @@ export function CustomerDashboard() {
 /* ============ agent screens (F-AGT-03/04/05) ============ */
 export function AgentTasks() {
   const [tasks, setTasks] = useState([['Collect GST certificate — Gupta Sanitary Mart', false], ['Upload PAN — Rajputana Caterers', false], ['Check approval status — TechNova Systems', true]])
-  return <Page title="Onboarding tasks" subtitle="Assigned by Super Admin" back={false}>
+  return <Page title="Onboarding tasks" subtitle="Assigned by Super Admin">
     <Group>{tasks.map(([t, d], i) => <div key={t} className={cx('px-4 py-3', i < tasks.length - 1 && 'border-b border-ink-100')}><Checkbox checked={d} onChange={(v) => setTasks(tasks.map((x, k) => (k === i ? [x[0], v] : x)))}>{t}</Checkbox></div>)}</Group>
   </Page>
 }
 export function AgentPerms() {
-  return <Page title="What you can and cannot do">
-    <Section title="You can"><Checklist items={[['Add and track prospective vendors', true], ['Help a vendor register with their consent', true], ['See conversion of your own leads', true]]} /></Section>
-    <Section title="You cannot"><Group>{['See customer transactions', 'Read private chats', 'Approve or reject verification', 'Approve your own commission'].map((t, i) => <ListRow key={t} title={t} right={<Badge tone="red">Not allowed</Badge>} last={i === 3} />)}</Group></Section>
+  const allowed = ['Add and track prospective vendors', 'Help a vendor register with their consent', 'See conversion of your own leads']
+  const restricted = ['See customer transactions', 'Read private chats', 'Approve or reject verification', 'Approve your own commission']
+  return <Page title="Permissions" subtitle="Your sales workspace access">
+    <div className="vv-agent-permissions">
+      {[["You can", allowed, true], ["You cannot", restricted, false]].map(([heading, items, permitted]) => <section key={heading} className="vv-agent-permission-card">
+        <div className="vv-agent-permission-heading"><h2>{heading}</h2><p>{permitted ? 'Actions available in your workspace' : 'Actions outside your access'}</p></div>
+        <div className="vv-agent-permission-list">{items.map((item) => <div className="vv-agent-permission-row" key={item}><span>{item}</span><Badge tone={permitted ? 'green' : 'red'}>{permitted ? 'Allowed' : 'Not allowed'}</Badge></div>)}</div>
+      </section>)}
+    </div>
   </Page>
 }
+
 /* ============ admin: config register, maintenance ============ */
 const CFG = [['CFG-01', 'Plan names and entitlements', 'Product'], ['CFG-02', 'Plan prices', 'Business'], ['CFG-03', 'Response deadlines', 'Operations'], ['CFG-04', 'Cancellation policy defaults', 'Operations'], ['CFG-05', 'Review window', 'Trust'], ['CFG-06', 'Case SLA targets', 'Support'], ['CFG-07', 'Sponsored pricing', 'Business'], ['CFG-08', 'Data retention and export', 'Legal'], ['CFG-09', 'Tax rules per country', 'Finance'], ['CFG-10', 'Notification providers and templates', 'Product'], ['CFG-11', 'Search ranking weights', 'Product'], ['CFG-12', 'Verification evidence per category', 'Trust']]
 export function ConfigRegister() {

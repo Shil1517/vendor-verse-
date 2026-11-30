@@ -165,7 +165,7 @@ export function RemoteVendorPerformance() {
       </section>
     </div>
 
-    <div className="vx-perf-grid wide-grid">
+    <div className="vx-perf-grid wide-grid vx-perf-detail-grid">
       <section className="vx-card vx-perf-card">
         <div className="vx-top-row"><div><h3>Bookings by status</h3><p className="s">Requested in the last {days} days</p></div></div>
         {bookingRows.length ? <Bars rows={bookingRows} /> : <EmptyState icon={CalendarCheck} title="No bookings in this period" />}
@@ -177,14 +177,13 @@ export function RemoteVendorPerformance() {
         </div>
         {d.orders === null ? <p className="s">Orders could not be loaded.</p> : orderRows.length ? <Bars rows={orderRows} /> : <EmptyState icon={Package} title="No purchase orders in this period" />}
       </section>
-    </div>
-
-    <section className="vx-card vx-perf-card">
+      <section className="vx-card vx-perf-card">
       <div className="vx-top-row">
         <div><h3>Top categories</h3><p className="s">Live listings in your catalogue</p></div>
         <button type="button" className="vx-text-link" onClick={() => nav.go('v_listings')}>View all <ChevronRight size={14} /></button>
       </div>
       {topCategories.length ? <Bars rows={topCategories} /> : <EmptyState icon={BarChart3} title="No live listings yet" body="Approved products and services will appear by category here." />}
-    </section>
+      </section>
+    </div>
   </>)
 }

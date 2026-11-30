@@ -147,10 +147,10 @@ export function RemoteVendorWork() {
     <BookingList title="Work" back={false} load={load} detail="v_booking" empty={vendorId ? 'Booking requests for your listings appear here.' : 'Register your business to receive bookings.'}>
       <div className="vv-work-hub space-y-3 px-4 pt-4">
         <h1 className="vv-work-title">Work</h1>
-        <Section title="RFQs sent to you">
+        <Section title="RFQs sent to you" className="vv-work-rfqs">
           {rfqs.loading && !rfqs.data && <Loading variant="rows" />}
           {rfqs.error && <ErrorBox message={rfqs.error} onRetry={rfqs.reload} />}
-          {rfqs.data && <RfqRows rfqs={rfqs.data.rfqs} detail="v_rfq" empty={vendorId ? 'RFQs from customers that match your categories appear here.' : 'Register your business to receive RFQs.'} />}
+          {rfqs.data && <div className="vv-work-rfq-list" tabIndex={rfqs.data.rfqs.length > 3 ? 0 : undefined} aria-label="Quote requests"><RfqRows rfqs={rfqs.data.rfqs} detail="v_rfq" empty={vendorId ? 'RFQs from customers that match your categories appear here.' : 'Register your business to receive RFQs.'} /></div>}
         </Section>
         <Section title="Work orders">
           {work.loading && !work.data && <Loading variant="rows" />}
