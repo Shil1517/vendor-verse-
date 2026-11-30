@@ -5397,9 +5397,9 @@ html[data-theme] .vv-vendor-workspace-route.vv-vendor-workspace-route:is(.vv-cus
 
 /* Remote messages follow the workspace dashboard's open header and card styling. */
 .vv-vendor-workspace-route.vv-vendor-workspace-route.vv-vendor-message-route .vv-screen-scroll.vv-conversation-scroll > .vv-conversation-page {
-  max-width: none; margin: 0; padding: 26px 34px 30px !important; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  gap: 12px; max-width: none; margin: 0; padding: 30px clamp(20px, 3vw, 40px) 48px !important; border: 0; border-radius: 0; background: transparent; box-shadow: none;
 }
-.vv-vendor-message-route .vv-conversation-page-title { padding: 0 0 22px; border: 0; background: transparent; color: #0e1b2c; font-size: 30px; line-height: 1.2; }
+.vv-vendor-message-route .vv-conversation-page-title { padding: 0; border: 0; background: transparent; color: #1c3445; font: 750 19px/1.2 var(--font-sans); letter-spacing: -.02em; }
 .vv-vendor-message-route .vv-conversation-page-title p { margin-top: 7px; font-size: 14px; }
 .vv-vendor-message-route .vv-conversation-workspace { border: 1px solid #cfe2ff; border-radius: 16px; box-shadow: 0 2px 5px rgba(37, 99, 235, .05); }
 .vv-vendor-message-route .vv-conversation-list { flex-basis: 300px; background: #fff; }
@@ -5414,8 +5414,8 @@ html[data-theme] .vv-vendor-workspace-route.vv-vendor-workspace-route:is(.vv-cus
 .vv-vendor-message-route .vv-conversation-compose input { border-radius: 12px; }
 .vv-vendor-message-route .vv-conversation-send { border-radius: 12px; background: #2563eb; }
 @media (max-width: 767px) {
-  .vv-vendor-workspace-route.vv-vendor-workspace-route.vv-vendor-message-route .vv-screen-scroll.vv-conversation-scroll > .vv-conversation-page { padding: 16px 12px !important; }
-  .vv-vendor-message-route .vv-conversation-page-title { padding-bottom: 16px; font-size: 24px; }
+  .vv-vendor-workspace-route.vv-vendor-workspace-route.vv-vendor-message-route .vv-screen-scroll.vv-conversation-scroll > .vv-conversation-page { padding: 0 !important; }
+  .vv-vendor-message-route .vv-conversation-page-title { padding: 14px 16px; font-size: 20px; }
   .vv-vendor-message-route .vv-conversation-page-title p { font-size: 13px; }
   .vv-vendor-message-route .vv-conversation-list { flex-basis: auto; }
 }
