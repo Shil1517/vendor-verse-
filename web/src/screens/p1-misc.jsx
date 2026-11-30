@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Store, Factory, Wrench, Star, Trophy, ShieldCheck, FileText, Wallet, ClipboardList, Target, Clock, Receipt, RefreshCw, Landmark, CreditCard, Globe, WifiOff, SearchX, ChevronRight, UserRound } from 'lucide-react'
+import { Store, Factory, Wrench, Star, Trophy, ShieldCheck, FileText, Wallet, ClipboardList, Target, Clock, Receipt, RefreshCw, Landmark, CreditCard, Globe, WifiOff, SearchX, ChevronRight, UserRound, ArrowRight, CheckCircle2, HardHat, Package, Truck } from 'lucide-react'
 import { Badge, Banner, Button, Card, Checkbox, Chips, EmptyState, Group, HBar, Input, ListRow, Section, Select, Stars, StatusBadge, Toggle, fmt, cx } from '../ui.jsx'
 import { useApp } from '../store.jsx'
 import { useNav } from '../nav.jsx'
@@ -17,13 +17,41 @@ const COUNTRY_CODE = { India: 'IN' }
 export function RegisterType({ params = {} }) {
   const nav = useNav()
   const [country, setCountry] = useState('India')
-  return <Page title="Become a vendor" subtitle="Tell us who you are">
-    <Select label="Which country is your business in?" value={country} onChange={(e) => setCountry(e.target.value)} options={['India']} hint="Asked first, because verification evidence depends on it. Other countries open in Phase 2." />
-    <Group>
-      <ListRow icon={Wrench} title="Service provider" subtitle="Electricians, cleaners, caterers and other services" onClick={() => nav.go('v_register_svc', { name: params.biz, country: COUNTRY_CODE[country] })} />
-      <ListRow icon={Factory} title="Manufacturer / supplier" subtitle="Goods, bulk supply and wholesale" onClick={() => nav.go('v_register_mfr', { name: params.biz, country: COUNTRY_CODE[country] })} last />
-    </Group>
-    <p className="text-xs text-ink-500">Own a registered company for 3+ years? Open a <button className="font-bold text-brand-700" onClick={() => nav.go('b_eligibility')}>Business account</button> instead.</p>
+  const [roles, setRoles] = useState([])
+  const roleIcons = { SERVICE_PROVIDER: Wrench, CONTRACTOR: HardHat, MANUFACTURER: Factory, SUPPLIER: Package, WHOLESALER: Store, DISTRIBUTOR: Truck }
+  const paths = Object.entries(VENDOR_ROLES).map(([id, role]) => ({ id, icon: roleIcons[id] || Store, title: role.label, description: role.hint, offer: role.offer }))
+  const continueRegistration = () => {
+    if (!roles.length) return
+    const hasProducts = roles.some((role) => VENDOR_ROLES[role]?.offer === 'products')
+    nav.go(hasProducts ? 'v_register_mfr' : 'v_register_svc', { name: params.biz, country: COUNTRY_CODE[country], roles })
+  }
+  const toggleRole = (id) => setRoles((current) => current.includes(id) ? current.filter((role) => role !== id) : [...current, id])
+  return <Page title="Become a vendor" subtitle="Tell us who you are" headerless footer={<div className="vv-vendor-type-footer"><p aria-live="polite">{roles.length ? `${roles.length} vendor role${roles.length === 1 ? '' : 's'} selected` : 'Select one or more vendor roles'}</p><Button disabled={!roles.length} onClick={continueRegistration}>Continue <ArrowRight size={17} /></Button></div>}>
+    <div className="vv-vendor-type">
+      <div className="vv-vendor-type-intro">
+        <h1>Become a vendor</h1>
+        <p>Set up your vendor profile to offer services or sell goods on VendorVerse.</p>
+      </div>
+      <section className="vv-vendor-type-panel">
+        <div className="vv-vendor-type-panel-head"><h2>Vendor profile setup</h2><p>Select every role that applies to your business.</p></div>
+        <Select label="Which country is your business in?" value={country} onChange={(e) => setCountry(e.target.value)} options={['India']} hint="Verification requirements vary by country. India is available now; other countries are coming in Phase 2." />
+        <fieldset className="vv-vendor-type-options">
+          <legend>What does your business offer?</legend>
+          <p className="vv-vendor-type-option-hint">You can select more than one role. Each role is reviewed during verification.</p>
+          <div className="vv-vendor-type-grid">
+            {paths.map((path) => {
+              const Icon = path.icon
+              const selected = roles.includes(path.id)
+              return <button key={path.id} type="button" className={cx('vv-vendor-type-card', selected && 'is-selected')} aria-pressed={selected} onClick={() => toggleRole(path.id)}>
+                <span className="vv-vendor-type-icon"><Icon size={25} /></span>
+                <span className="vv-vendor-type-copy"><b>{path.title}</b><span>{path.description}</span></span>
+                <span className="vv-vendor-type-choice" aria-hidden="true">{selected ? <CheckCircle2 size={21} /> : <ChevronRight size={21} />}</span>
+              </button>
+            })}
+          </div>
+        </fieldset>
+      </section>
+    </div>
   </Page>
 }
 
@@ -34,14 +62,14 @@ function TypedRegister({ kind, params = {} }) {
   const nav = useNav()
   const { toast } = useApp()
   const svc = kind === 'svc'
-  const [f, setF] = useState({ name: params.name || '', roles: [DEFAULT_ROLE[kind]], cat: svc ? 'Home & facilities' : 'Wholesale and distribution', area: 'Jaipur', moq: '' })
+  const [f, setF] = useState({ name: params.name || '', roles: params.roles?.length ? params.roles : [DEFAULT_ROLE[kind]], cat: svc ? 'Home & facilities' : 'Wholesale and distribution', area: 'Jaipur', moq: '' })
   const next = () => {
     if (!f.name.trim()) return toast('Enter your business name', 'warn')
     if (!f.roles.length) return toast('Choose at least one vendor role', 'warn')
     const goods = f.roles.some((r) => VENDOR_ROLES[r]?.offer === 'products')
     nav.go('v_register', { name: f.name, cat: IND_CAT[f.cat], vendorType: goods ? 'manufacturer_supplier' : 'service_provider', country: params.country || 'IN', businessType: f.roles[0], roleCodes: f.roles.slice(1) })
   }
-  return <Page title={svc ? 'Service provider' : 'Manufacturer / supplier'} subtitle="Business details" footer={<Button full onClick={next}>Continue to verification</Button>}>
+  return <Page title="Vendor details" subtitle="Business details" footer={<Button full onClick={next}>Continue to verification</Button>}>
     <Input label="Business name" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
     <div><p className="mb-2 text-[13px] font-semibold text-ink-700">Your vendor roles</p><Chips multi value={f.roles} onChange={(roles) => setF({ ...f, roles })} options={Object.entries(VENDOR_ROLES).map(([id, r]) => ({ id, label: r.label }))} /><p className="mt-1.5 text-xs text-ink-500">Pick every role that applies. A role is shown publicly only after it is verified.</p></div>
     <Select label="Industry" value={f.cat} onChange={(e) => setF({ ...f, cat: e.target.value })} options={['Home & facilities', 'Construction', 'Events', 'Professional services', 'Wholesale and distribution']} />
@@ -252,8 +280,15 @@ export function Maintenance() {
   const { toast, addAudit } = useApp()
   const [m, setM] = useState({ on: false, force: false, min: '1.4.0' })
   return <Page title="Maintenance and updates" subtitle="Manage service availability and minimum version" back={false} scrollClass="vv-verification-scroll vv-maintenance-scroll">
-    <Card className="vv-maintenance-panel space-y-2"><div className="vv-admin-roles-heading"><div><h2>Availability controls</h2><p>Configure maintenance and update requirements.</p></div></div><Toggle label="Show maintenance screen" desc="Users see a calm page and a retry button" on={m.on} onChange={(v) => setM({ ...m, on: v })} /><Toggle label="Force update" desc="Block versions below the minimum" on={m.force} onChange={(v) => setM({ ...m, force: v })} /><Input label="Minimum version" value={m.min} onChange={(e) => setM({ ...m, min: e.target.value })} /><div className="vv-maintenance-actions"><Button onClick={() => { addAudit(`Maintenance ${m.on ? 'on' : 'off'}, force update ${m.force ? 'on' : 'off'}`, 'App availability', 'setting'); toast('Saved') }}>Save changes</Button></div></Card>
-    {m.on && <Banner tone="amber" title="Preview — maintenance">We are making VendorVerse better. Back shortly.</Banner>}
+    <div className="vv-maintenance-layout">
+      <Card className="vv-maintenance-panel"><div className="vv-admin-roles-heading"><span className="vv-verification-avatar"><Wrench size={19} /></span><div><h2>Availability controls</h2><p>Configure maintenance and update requirements.</p></div></div>
+        <div className="vv-maintenance-control"><Toggle label="Maintenance screen" desc="Show a maintenance message and retry button to users." on={m.on} onChange={(v) => setM({ ...m, on: v })} /></div>
+        <div className="vv-maintenance-control"><Toggle label="Force update" desc="Require users below the minimum version to update." on={m.force} onChange={(v) => setM({ ...m, force: v })} /><div className="vv-maintenance-version"><Input label="Minimum version" value={m.min} onChange={(e) => setM({ ...m, min: e.target.value })} /><p>Versions below this value are affected when force update is enabled.</p></div></div>
+        <p className="vv-maintenance-demo-note">Preview only: these controls are not connected to service availability.</p>
+        {m.on && <div className="vv-maintenance-preview"><strong>Maintenance message preview</strong><p>We are making VendorVerse better. Back shortly.</p></div>}
+        <div className="vv-maintenance-actions"><Button onClick={() => { addAudit(`Maintenance ${m.on ? 'on' : 'off'}, force update ${m.force ? 'on' : 'off'}`, 'App availability', 'setting'); toast('Saved') }}>Save changes</Button></div>
+      </Card>
+    </div>
   </Page>
 }
 

@@ -98,7 +98,6 @@ export function RemoteCustomerSettings() {
           <div className="h-px bg-ink-100" />
           {CATEGORIES.map(([k, label]) => <Toggle key={k} label={label} on={!!prefs[k]} onChange={(v) => toggle(k, v)} />)}
         </Card>
-        <Banner tone="blue" title="More channels coming">Email, SMS, push and WhatsApp alerts will be enabled once providers are ready.</Banner>
       </Section>
 
       <Section title="Active sessions">

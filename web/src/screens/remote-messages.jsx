@@ -140,7 +140,7 @@ export function RemoteMessages() {
   if (!me.loggedIn) {
     return (
       <Screen title="Messages" back={false} headerless pad={false}>
-        <div className="vv-guest-wall-wrap">
+        <div className="vv-guest-wall-wrap vv-messages-guest-wall-wrap">
           <section className="vv-guest-wall" aria-labelledby="vv-messages-guest-heading">
             <span className="vv-guest-wall-icon" aria-hidden="true"><MessageCircle size={26} strokeWidth={1.9} /></span>
             <p className="vv-profile-eyebrow">Messages</p>

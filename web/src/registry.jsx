@@ -25,6 +25,7 @@ import * as RPF from './screens/remote-performance.jsx'
 import * as RSET from './screens/remote-settings.jsx'
 import * as RAD from './screens/remote-admin.jsx'
 import * as RAG from './screens/remote-agent.jsx'
+import * as RVA from './screens/remote-vendor-account.jsx'
 import { authService } from './services/authService.js'
 
 /* With the real API (VITE_API_BASE_URL) these screens read and write through it; otherwise the seed-data screen is used. */
@@ -44,8 +45,8 @@ export const SCREENS = Object.fromEntries([
 
   // ---- customer ----
   R('c_home', WebsiteHome, 'customer', 'Marketplace', ['FR-05', 'FR-10'], { tab: true, bar: 'brand' }),
-  R('c_categories', C1.Categories, 'shared', 'All categories', ['FR-04', 'FR-05']),
-  R('c_category', C1.Category, 'shared', 'Category detail', ['FR-04', 'FR-05'], { defaultParams: { id: 'elec' } }),
+  R('c_categories', live(RD.RemoteCategories, C1.Categories), 'shared', 'All categories', ['FR-04', 'FR-05']),
+  R('c_category', live(RD.RemoteCategory, C1.Category), 'shared', 'Category detail', ['FR-04', 'FR-05'], { defaultParams: { id: 'elec' } }),
   R('c_explore', live(RD.RemoteExplore, C1.Explore), 'shared', 'Search, filters & results', ['FR-05'], { tab: true }),
   R('c_listing', live(RD.RemoteListingDetail, C1.ListingDetail), 'shared', 'Product / service detail', ['FR-04', 'FR-05', 'FR-10'], { defaultParams: { id: 'l1' } }),
   R('c_vendor', live(RM.RemoteVendorProfile, C1.VendorProfile), 'shared', 'Vendor profile', ['FR-03', 'FR-05'], { defaultParams: { id: 'v-me' } }),
@@ -84,7 +85,7 @@ export const SCREENS = Object.fromEntries([
   R('v_perf', live(RPF.RemoteVendorPerformance, V.Performance), 'vendor', 'Performance reports', ['FR-13']),
   R('v_reviews', V.VendorReviews, 'vendor', 'Customer reviews', ['FR-11']),
   R('v_more', V.VendorMore, 'vendor', 'More', ['FR-02'], { tab: true }),
-  R('v_profile', V.VendorProfile, 'vendor', 'Business profile & plan', ['FR-03', 'FR-14']),
+  R('v_profile', live(RVA.RemoteVendorProfile, V.VendorProfile), 'vendor', 'Business profile & plan', ['FR-03', 'FR-14']),
 
   // ---- sales agent ----
   R('a_home', live(RAG.RemoteAgentHome, A.AgentHome), 'agent', 'Home & pipeline', ['FR-12'], { tab: true, bar: 'brand-dark' }),
@@ -105,13 +106,13 @@ export const SCREENS = Object.fromEntries([
   R('ad_role_defs', VR.AdminRoleDefinitions, 'admin', 'Vendor roles catalogue', ['FR-03']),
   R('ad_vendor_new', AD.AdminVendorNew, 'admin', 'Add vendor or business supplier', ['FR-03']),
   R('ad_vendor', AD.AdminVendor, 'admin', 'Review vendor', ['FR-03', 'FR-15'], { defaultParams: { id: 'v8' } }),
-  R('ad_listings', AD.AdminListings, 'admin', 'Listing moderation', ['FR-04']),
-  R('ad_listing', AD.AdminListing, 'admin', 'Review listing', ['FR-04', 'FR-15'], { defaultParams: { id: 'l5' } }),
+  R('ad_listings', live(RAD.RemoteAdminModeration, AD.AdminListings), 'admin', 'Listing moderation', ['FR-04']),
+  R('ad_listing', live(RAD.RemoteAdminModeration, AD.AdminListing), 'admin', 'Review listing', ['FR-04', 'FR-15'], { defaultParams: { id: 'l5' } }),
   R('ad_users', AD.UsersScreen, 'admin', 'Users', ['FR-02'], { tab: true }),
   R('ad_user', AD.UserDetail, 'admin', 'User & role', ['FR-02'], { defaultParams: { id: 'u1' } }),
   R('ad_roles', AD.Roles, 'admin', 'Roles & permissions', ['FR-02']),
-  R('ad_categories', AD.AdminCategories, 'admin', 'Categories', ['FR-04']),
-  R('ad_category', AD.AdminCategory, 'admin', 'Category & required fields', ['FR-04'], { defaultParams: { id: 'elec' } }),
+  R('ad_categories', live(RAD.RemoteAdminTaxonomy, AD.AdminCategories), 'admin', 'Categories', ['FR-04']),
+  R('ad_category', live(RAD.RemoteAdminTaxonomy, AD.AdminCategory), 'admin', 'Category & required fields', ['FR-04'], { defaultParams: { id: 'elec' } }),
   R('ad_agents', live(RAD.RemoteAdminAgents, AD.AdminAgents), 'admin', 'Sales agents', ['FR-12']),
   R('ad_agent', AD.AdminAgent, 'admin', 'Agent & commissions', ['FR-12', 'FR-09'], { defaultParams: { id: 'ag1' } }),
   R('ad_cases', live(RAD.RemoteAdminCases, AD.AdminDisputes), 'admin', 'Cases', ['FR-11']),
@@ -140,7 +141,7 @@ export const SCREENS = Object.fromEntries([
   R('c_listing_trade', MS.ListingTrade, 'shared', 'Trade details', [], { defaultParams: { id: 'l7' } }),
   R('c_product', MS.ProductPage, 'shared', 'Product page: MOQ & tiers', [], { defaultParams: { id: 'l7' } }),
   R('c_book_instant', live(RD.RemoteBookNew, C2.BookingNew), 'customer', 'Instant booking', [], { defaultParams: { listingId: 'l11', mode: 'instant' } }),
-  R('c_book_series', C2.BookingNew, 'customer', 'Recurring booking series', [], { defaultParams: { listingId: 'l13', mode: 'recurring' } }),
+  R('c_book_series', live(RD.RemoteBookNew, C2.BookingNew), 'customer', 'Recurring booking series', [], { defaultParams: { listingId: 'l13', mode: 'recurring' } }),
   R('c_book_modify', BK.BookModify, 'customer', 'Request a booking change', [], { defaultParams: { id: 'BKG-1039' } }),
   R('c_booking_done', BK.BookingDone, 'customer', 'Confirm completion (7 days)', [], { defaultParams: { id: 'BKG-1031' } }),
   R('c_conflict', BK.Conflict, 'customer', 'Conflicting confirmations'),
@@ -180,9 +181,9 @@ export const SCREENS = Object.fromEntries([
   R('v_register_mfr', MS.RegisterMfr, 'shared', 'Manufacturer / supplier registration'),
   R('v_register_svc', MS.RegisterSvc, 'shared', 'Service provider registration'),
   R('v_listing_gate', live(RL.RemoteListingGate, MS.ListingGate), 'vendor', 'Publication checklist'),
-  R('v_areas', MS.ServiceAreas, 'vendor', 'Service areas'),
+  R('v_areas', live(RVA.RemoteVendorServiceAreas, MS.ServiceAreas), 'vendor', 'Service areas'),
   R('v_avail', live(RL.RemoteAvailability, MS.Availability), 'vendor', 'Availability'),
-  R('v_public', MS.PublicProfile, 'vendor', 'Public profile & trust', [], { defaultParams: { id: 'v-me' } }),
+  R('v_public', live(RVA.RemoteVendorPublicProfile, MS.PublicProfile), 'vendor', 'Public profile & trust', [], { defaultParams: { id: 'v-me' } }),
   R('v_booking', live(RD.RemoteBookingDetail, BK.VendorBooking), 'vendor', 'Booking requests'),
   R('v_booking_mod', BK.VendorBookingMod, 'vendor', 'Customer change request', [], { defaultParams: { id: 'BKG-1045' } }),
   R('v_leads', BK.VendorLeads, 'vendor', 'Leads'),
@@ -227,13 +228,14 @@ export const SCREENS = Object.fromEntries([
 
   // ---- admin ----
   R('ad_geo', ACC.GeoManager, 'admin', 'Geo rollout manager'),
-  R('ad_taxonomy', ACC.AdminTaxonomy, 'admin', 'Taxonomy builder'),
-  R('ad_cat_new', ACC.AdminCatNew, 'admin', 'Create category'),
+  R('ad_taxonomy', live(RAD.RemoteAdminTaxonomy, ACC.AdminTaxonomy), 'admin', 'Taxonomy builder'),
+  R('ad_cat_new', live(RAD.RemoteAdminTaxonomy, ACC.AdminCatNew), 'admin', 'Create category'),
   R('ad_company', BZ.AdminCompany, 'admin', 'Company verification queue'),
   R('ad_plans', live(RAD.RemoteAdminPlans, BZ.AdminPlans), 'admin', 'Plans & entitlements'),
   R('ad_sponsored', live(RAD.RemoteAdminSponsored, BZ.AdminSponsored), 'admin', 'Sponsored campaigns'),
   R('ad_subs', live(RAD.RemoteAdminSubscriptions, BZ.AdminSubs), 'admin', 'Subscriptions'),
   R('ad_sub', live(RAD.RemoteAdminSubscriptions, BZ.AdminSub), 'admin', 'Subscription & billing events', [], { defaultParams: { id: 'v-me' } }),
+  R('ad_invoices', live(RAD.RemoteAdminInvoices, BZ.Invoice), 'admin', 'Invoices'),
   R('ad_reviews', MS.AdminReviews, 'admin', 'Review moderation'),
   R('ad_cfg', MS.ConfigRegister, 'admin', 'Open configuration register'),
   R('ad_maintenance', MS.Maintenance, 'admin', 'Maintenance & force update'),

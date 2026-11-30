@@ -542,6 +542,14 @@
 .vv-customer-portal .vv-screen-scroll:has(> .vv-guest-wall-wrap) {
   background: linear-gradient(180deg, #f8fbff 0, #faf7ef 220px, #f7f4ed 100%) !important;
 }
+.vv-customer-portal .vv-screen-scroll:has(> .vv-messages-guest-wall-wrap) {
+  background: #fff !important;
+}
+.vv-messages-guest-wall-wrap .vv-guest-wall {
+  border-color: #e5e7eb;
+  background: #fff;
+  box-shadow: 0 14px 36px -28px rgba(15, 23, 42, .2), 0 2px 8px rgba(15, 23, 42, .03);
+}
 
 .vv-customer-route :is(input, select, textarea) { min-width: 0; max-width: 100%; }
 .vv-customer-route :is(button, a, [role="button"]) { min-width: 0; }

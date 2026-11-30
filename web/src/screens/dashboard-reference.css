@@ -817,3 +817,8 @@
 }
 .vv-agent-main > header .vv-admin-header-search .vv-nav-search-submit { background: #2563eb; color: #fff; }
 .vv-agent-main > header .vv-admin-header-search .vv-nav-search-submit:hover { background: #1d4ed8; }
+
+@media (min-width: 768px) {
+  .vv-admin-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] { position: relative; }
+  .vv-admin-main > header.sticky[class*="top-0"] > div[class*="h-[72px]"] > .vv-admin-header-search { position: absolute; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 400px)); margin: 0; }
+}

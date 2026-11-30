@@ -448,6 +448,31 @@
 .vv-remote-vendor-facts span { color: #758b99; }
 .vv-remote-vendor-facts strong { color: #294456; }
 .vv-remote-vendor-empty { padding: 18px; color: #6b8291; }
+
+/* Vendor profile refinement: use the available desktop width for a clear
+   identity-and-action header instead of leaving the primary CTA stranded. */
+@media (min-width: 701px) {
+  .vv-remote-vendor-hero {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: center;
+    gap: 28px;
+    padding: 28px 30px;
+    background: linear-gradient(115deg, #ffffff 0%, #ffffff 62%, #f3f8fc 100%);
+  }
+  .vv-remote-vendor-identity { flex: none; }
+  .vv-remote-vendor-action { min-width: 0; width: 240px; }
+  .vv-remote-vendor-action p { max-width: none; }
+}
+.vv-remote-vendor-hero { border-color: #d7e5ee; }
+.vv-remote-vendor-role { font-weight: 700; }
+.vv-remote-vendor-offerings, .vv-remote-vendor-about { border-color: #d7e5ee; }
+.vv-remote-vendor-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.vv-remote-vendor-section-heading h2 { flex: 1; }
+.vv-remote-vendor-listing { min-height: 92px; }
+.vv-remote-vendor-facts > div:first-child { padding-top: 4px; }
 @media (max-width: 700px) {
   .vv-remote-vendor-page { padding: 20px 14px 40px; }
   .vv-remote-vendor-hero { flex-direction: column; align-items: stretch; gap: 20px; padding: 21px; }
