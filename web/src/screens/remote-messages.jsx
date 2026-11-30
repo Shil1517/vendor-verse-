@@ -160,11 +160,36 @@ export function RemoteMessages() {
     )
   }
   const remoteList = state.data?.conversations || []
-  if (state.loading && !state.data && directoryThreads.length === 0) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><Loading variant="rows" /></Screen>
+  if (state.loading && !state.data && directoryThreads.length === 0) return <MessagesLoadingShell />
   if (state.error && directoryThreads.length === 0) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><ErrorBox message={state.error} onRetry={state.reload} /></Screen>
   const firstId = remoteList[0]?.id || directoryThreads[0]?.id
   if (!firstId) return <Screen title="Messages" back={false} scrollClass="vv-customer-messages-scroll"><EmptyState icon={MessageCircle} title="No conversations yet" body="Open a vendor profile to start one." /></Screen>
   return <RemoteChat params={{ id: firstId }} initialConversations={remoteList} />
+}
+
+function MessagesLoadingShell() {
+  return (
+    <Screen headerless pad={false} scrollClass="vv-conversation-scroll">
+      <div className="vv-conversation-page" aria-busy="true" aria-live="polite">
+        <div className="vv-conversation-page-title"><h1>Messages</h1><p>Manage your conversations in one place</p></div>
+        <div className="vv-conversation-workspace vv-conversation-loading-workspace">
+          <aside className="vv-conversation-list" aria-label="Loading conversations">
+            <div className="vv-conversation-list-heading"><span className="vv-conversation-skeleton vv-conversation-skeleton-title" /></div>
+            <div className="vv-conversation-search"><span className="vv-conversation-skeleton vv-conversation-skeleton-search" /></div>
+            <div className="vv-conversation-loading-threads">
+              {[1, 2, 3].map((item) => <div className="vv-conversation-loading-thread" key={item}><span className="vv-conversation-skeleton vv-conversation-skeleton-avatar" /><span><i className="vv-conversation-skeleton vv-conversation-skeleton-line" /><i className="vv-conversation-skeleton vv-conversation-skeleton-line is-short" /></span></div>)}
+            </div>
+          </aside>
+          <section className="vv-conversation-chat" aria-label="Loading conversation">
+            <div className="vv-conversation-chat-heading vv-conversation-loading-chat-heading"><span className="vv-conversation-skeleton vv-conversation-skeleton-avatar is-lg" /><span><i className="vv-conversation-skeleton vv-conversation-skeleton-line is-name" /><i className="vv-conversation-skeleton vv-conversation-skeleton-line is-subtitle" /></span></div>
+            <div className="vv-conversation-loading-consent"><span className="vv-conversation-skeleton vv-conversation-skeleton-line is-consent" /></div>
+            <div className="vv-conversation-messages vv-conversation-loading-messages"><div className="vv-conversation-loading-state"><span className="vv-conversation-skeleton vv-conversation-skeleton-status-icon" /><strong>Loading conversations</strong><small>Getting your latest messages ready.</small></div></div>
+            <div className="vv-conversation-compose vv-conversation-loading-compose"><span className="vv-conversation-skeleton vv-conversation-skeleton-compose" /><span className="vv-conversation-skeleton vv-conversation-skeleton-send" /></div>
+          </section>
+        </div>
+      </div>
+    </Screen>
+  )
 }
 
 export function RemoteChat({ params = {}, initialConversations }) {
