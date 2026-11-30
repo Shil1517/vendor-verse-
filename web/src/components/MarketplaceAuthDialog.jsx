@@ -59,11 +59,11 @@ export function MarketplaceAuthDialog({ mode, initialRole = 'customer', next, ne
   return <dialog ref={dialogRef} className={`vv-market-auth-dialog${otpParams ? ' vv-market-auth-dialog-otp' : ''}${!otpParams ? ' vv-market-auth-compact' : ''}`} aria-labelledby="vv-market-auth-title" onCancel={(event) => { event.preventDefault(); onClose() }} onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
     {otpParams ? <div className="vv-market-auth-otp-shell">
       <button className="vv-market-auth-close" type="button" aria-label="Close" onClick={onClose}><X size={19}/></button>
-      <div className="vv-market-auth-wordmark">VENDOR<span>VERSE</span></div>
+      <img className="vv-market-auth-logo" src="/vendorverse-logo.png" alt="VendorVerse" />
       <Otp params={otpParams} embedded onComplete={(screenId, params) => { onClose(); nav.reset(screenId, params) }} />
     </div> : <div className="vv-market-auth-card">
       <button className="vv-market-auth-close" type="button" aria-label="Close" onClick={onClose}><X size={19}/></button>
-      <div className="vv-market-auth-wordmark">VENDOR<span>VERSE</span></div>
+      <img className="vv-market-auth-logo" src="/vendorverse-logo.png" alt="VendorVerse" />
       <h2 id="vv-market-auth-title">{mode === 'signin' ? 'Welcome back' : 'Get started with VendorVerse'}</h2>
 
       {mode === 'signin' ? <form onSubmit={submitLogin}>

@@ -182,7 +182,7 @@ export function AdminRoleReviews() {
         <div className="vv-verification-notice"><ShieldCheck size={18} /><div><strong>Role review</strong><p>Each role is reviewed separately. Decisions require a reason and are audited; only verified roles appear publicly.</p></div></div>
         <div className="vv-verification-filters"><Chips scroll={false} value={status} onChange={setStatus} options={[{ id: 'pending', label: 'Pending' }, { id: 'verified', label: 'Verified' }, { id: 'rejected', label: 'Rejected' }, { id: 'revoked', label: 'Revoked' }]} /></div>
         {error && <Banner tone="red" title="Review request failed">{error}</Banner>}
-        {loading && <p className="text-sm text-ink-500">Loading review queue…</p>}
+        {loading && <div role="status" aria-label="Loading review queue"><div className="vv-verification-grid vv-verification-skeleton-grid" aria-hidden="true">{Array.from({ length: 2 }, (_, index) => <div className="vv-verification-card vv-role-review-card vv-verification-skeleton" key={index}><div className="vv-verification-card-head"><span className="vv-verification-avatar"><ShieldCheck size={19} /></span><div className="vv-verification-skeleton-head vv-role-review-skeleton-heading"><div><i /><i /></div><i /></div></div><div><i /><i className="vv-verification-skeleton-evidence" /></div><div><i /><i className="vv-verification-skeleton-field" /></div><div className="vv-verification-skeleton-actions"><i /><i /></div></div>)}</div></div>}
         <div className="vv-verification-grid">
           {items.map((i) => (
             <Card key={key(i)} className="vv-verification-card vv-role-review-card">
@@ -249,10 +249,8 @@ export function AdminRoleDefinitions() {
   return (
     <Screen title="Vendor roles catalogue" subtitle="Manage the roles available to vendors" back={false} scrollClass="vv-verification-scroll vv-role-catalogue-scroll">
       <div className="vv-role-review-content">
-        <div className="vv-verification-notice"><Tag size={18} /><div><strong>Managing vendor roles</strong><p>Retired roles cannot be selected by new vendors. Vendors who already hold a role keep it.</p></div></div>
         {!remote && <Banner tone="amber" title="Backend not connected">This list is the mockup registry. Connect the backend to create or retire roles.</Banner>}
         {error && <Banner tone="red" title="Role request failed">{error}</Banner>}
-        {loading && <p className="text-sm text-ink-500">Loading roles…</p>}
         <div className="vv-role-catalogue-layout">
         {remote && (
           <Card className="vv-role-catalogue-create space-y-3">
@@ -264,8 +262,9 @@ export function AdminRoleDefinitions() {
             <Button full disabled={busy} onClick={create}>Create role</Button>
           </Card>
         )}
-        <section className="vv-role-catalogue-list"><div className="vv-role-catalogue-list-heading"><strong>Existing roles</strong><span>{roles.length} roles</span></div>
+        <section className="vv-role-catalogue-list"><div className="vv-role-catalogue-list-heading"><strong>Existing roles</strong>{!loading && <span>{roles.length} roles</span>}</div>
         <div className="vv-role-catalogue-rows">
+          {loading && <div role="status" aria-label="Loading roles">{Array.from({ length: 5 }, (_, index) => <div className="vv-role-catalogue-row vv-role-catalogue-skeleton" aria-hidden="true" key={index}><div><i /><i /></div><div><i /><i /></div><i /><i /></div>)}</div>}
           {roles.map((r) => (
             <div key={r.code} className="vv-role-catalogue-row">
               <div className="vv-role-catalogue-row-title"><div><strong>{r.label}</strong>{r.offerType && <small>{OFFER[r.offerType]}</small>}</div></div>

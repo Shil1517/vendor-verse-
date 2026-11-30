@@ -429,7 +429,7 @@ export function RemoteChat({ params = {}, initialConversations }) {
   }
   return <Screen headerless pad={false} scrollClass="vv-conversation-scroll">
     <div className={`vv-conversation-page ${mobilePane === 'chat' ? 'is-mobile-chat' : 'is-mobile-list'}`}>
-    <div className="vv-conversation-page-title">Messages</div>
+    <div className="vv-conversation-page-title"><h1>Messages</h1><p>Manage your conversations in one place</p></div>
     <div className="vv-conversation-workspace">
       <aside className="vv-conversation-list" aria-label={isVendor ? 'Customer conversations' : 'Vendor conversations'}>
         <div className="vv-conversation-list-heading"><h2>{isVendor ? 'Customers' : 'Vendors'}</h2><span>{conversations.length}</span></div>

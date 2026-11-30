@@ -80,7 +80,7 @@ export function RemoteVendorDashboard() {
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
   const today = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
 
-  if (dash.loading && !dash.data) return <VendorWorkspace><div className="vv-admin-reference-dashboard vv-vendor-reference-dashboard vx-dash-skeleton" aria-busy="true" aria-label="Loading dashboard"><div className="vx-sk vx-sk-head" /><div className="vv-admin-reference-kpis">{[0, 1, 2, 3].map((i) => <div key={i} className="vx-sk vx-sk-kpi" />)}</div><div className="vv-admin-reference-grid"><div className="vx-sk vx-sk-card" /><div className="vx-sk vx-sk-card" /></div></div></VendorWorkspace>
+  if (dash.loading && !dash.data) return <VendorWorkspace><div className="vx-dashboard-loading" role="status" aria-live="polite" aria-busy="true"><span className="sr-only">Loading your dashboard</span><div className="vx-loading-heading" aria-hidden="true"><span className="vx-loading-line short" /><span className="vx-loading-line title" /><span className="vx-loading-line subtitle" /></div><div className="vx-loading-kpis" aria-hidden="true">{[0, 1, 2, 3].map((i) => <div className="vx-loading-tile" key={i}><span className="vx-loading-icon" /><div><span className="vx-loading-line label" /><span className="vx-loading-line value" /></div></div>)}</div><div className="vx-loading-panels" aria-hidden="true">{[0, 1].map((i) => <div className="vx-loading-panel" key={i}><span className="vx-loading-line panel-title" />{[0, 1, 2].map((row) => <div className="vx-loading-row" key={row}><span className="vx-loading-icon" /><div><span className="vx-loading-line row-title" /><span className="vx-loading-line row-subtitle" /></div></div>)}</div>)}</div></div></VendorWorkspace>
   if (dash.error) return <VendorWorkspace><div className="vv-admin-reference-dashboard vv-vendor-reference-dashboard"><ErrorBox message={dash.error} onRetry={dash.reload} /></div></VendorWorkspace>
   const d = dash.data
   if (!d?.vendor) return <VendorWorkspace><Screen title="Vendor" back={false}><EmptyState icon={Store} title="Complete your registration" action={<Button onClick={() => nav.go('v_register')}>Start</Button>} /></Screen></VendorWorkspace>
@@ -142,6 +142,7 @@ export function RemoteVendorDashboard() {
     </div>
 
     <div className="vv-admin-reference-grid">
+      <div className="vv-vendor-dashboard-primary">
       <Card className="vv-admin-reference-panel !p-0">
         <div className="vv-admin-reference-panel-head">
           <div>
@@ -161,6 +162,12 @@ export function RemoteVendorDashboard() {
         ))}
         {!recentListings.length && <EmptyState icon={Package} title="No listings yet" body="Create a listing. It stays a draft until you submit it and it is approved." action={<Button size="sm" onClick={() => nav.go('v_listing_edit')}>Add listing</Button>} />}
       </Card>
+      <div className="vv-admin-reference-footer-stats">
+        <button type="button" onClick={() => nav.go('messages')}><b>{conversations ? conversations.length : 0}</b><span>Conversations</span></button>
+        <button type="button" onClick={() => nav.go('v_listings')}><b>{topCategories.length}</b><span>Live categories</span></button>
+        <button type="button" onClick={() => nav.go('v_work')}><b>{bookings.length}</b><span>Total bookings</span></button>
+      </div>
+      </div>
 
       <div className="space-y-4">
         <Card className="vv-admin-reference-panel">
@@ -195,11 +202,6 @@ export function RemoteVendorDashboard() {
       </div>
     </div>
 
-    <div className="vv-admin-reference-footer-stats">
-      <button type="button" onClick={() => nav.go('messages')}><b>{conversations ? conversations.length : 0}</b><span>Conversations</span></button>
-      <button type="button" onClick={() => nav.go('v_listings')}><b>{topCategories.length}</b><span>Live categories</span></button>
-      <button type="button" onClick={() => nav.go('v_work')}><b>{bookings.length}</b><span>Total bookings</span></button>
-    </div>
   </div></VendorWorkspace>
 }
 

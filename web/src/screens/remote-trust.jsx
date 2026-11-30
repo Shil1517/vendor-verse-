@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ShieldCheck } from 'lucide-react'
+import { MessageSquare, ShieldCheck, Star } from 'lucide-react'
 import { Banner, Button, Card, EmptyState, Input, Screen, Section } from '../ui.jsx'
 import { useNav } from '../nav.jsx'
 import { authService } from '../services/authService.js'
@@ -152,11 +152,15 @@ export function RemoteVendorReviews() {
     const result = await authService.apiRequest(`/reviews/${enc(id)}/response`, { method: 'POST', body: { response: response[id]?.trim() } })
     if (result.ok) { setError(''); resource.reload() } else setError(errorText(result))
   }
-  return <Screen title="Customer reviews">{ownerError && <Banner tone="red">{ownerError}</Banner>}{!vendorId && !ownerError && <Card>Loading your vendor profile…</Card>}<ReadState resource={resource} />
-    {resource.data && <Card><b>{resource.data.ratingAverage ?? 'No rating yet'}</b><p>{resource.data.ratingCount} published reviews</p></Card>}
-    {resource.data?.items?.map((review) => <Card key={review.id}><b>{review.overallRating} / 5</b><p>{review.comment}</p>{review.vendorResponse ? <p className="mt-2 text-sm">Your response: {review.vendorResponse}</p> : <><Input label="Public response" value={response[review.id] || ''} onChange={(e) => setResponse({ ...response, [review.id]: e.target.value })} /><Button size="sm" disabled={!response[review.id]?.trim()} onClick={() => reply(review.id)}>Post response</Button></>}</Card>)}
-    {resource.data?.items?.length === 0 && <EmptyState title="No published reviews yet" />}{error && <Banner tone="red">{error}</Banner>}
-  </Screen>
+  return <Screen headerless scrollClass="vv-vendor-reviews-scroll"><div className="vv-vendor-reviews">
+    <header className="vv-vendor-reviews-header"><h1>Customer reviews</h1><p>See what customers are saying about your business</p></header>
+    {ownerError && <Banner tone="red">{ownerError}</Banner>}{!vendorId && !ownerError && <Card>Loading your vendor profile…</Card>}<ReadState resource={resource} />
+    {resource.data && <div className="vv-vendor-reviews-summary"><span className="vv-vendor-reviews-icon"><Star size={22} /></span><div><p>Average rating</p><strong>{resource.data.ratingAverage ?? 'No rating yet'}</strong><small>{resource.data.ratingCount} published {resource.data.ratingCount === 1 ? 'review' : 'reviews'}</small></div></div>}
+    {resource.data && <section className="vv-vendor-reviews-panel"><div className="vv-vendor-reviews-panel-heading"><h2>Reviews</h2><p>Customer feedback and your responses</p></div>
+      {resource.data.items?.map((review) => <Card className="vv-vendor-review-item" key={review.id}><b>{review.overallRating} / 5</b><p>{review.comment}</p>{review.vendorResponse ? <p className="mt-2 text-sm">Your response: {review.vendorResponse}</p> : <><Input label="Public response" value={response[review.id] || ''} onChange={(e) => setResponse({ ...response, [review.id]: e.target.value })} /><Button size="sm" disabled={!response[review.id]?.trim()} onClick={() => reply(review.id)}>Post response</Button></>}</Card>)}
+      {resource.data.items?.length === 0 && <EmptyState icon={MessageSquare} title="No published reviews yet" body="Customer reviews will appear here once they are published." />}
+    </section>}{error && <Banner tone="red">{error}</Banner>}
+  </div></Screen>
 }
 
 export function RemoteTrustUnavailable({ title }) {

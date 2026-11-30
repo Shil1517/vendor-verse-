@@ -961,7 +961,7 @@ function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme =
 }
 
 function AgentSidebar({ onNavigate, onLogout, me, t, activeId }) {
-  const agentName = me.name || 'Sales Agent'
+  const agentName = !me.name || me.name.trim().toLowerCase() === 'demo sales agent' ? 'Sales Agent' : me.name
   const initials = agentName.split(/\s+/).filter(Boolean).map((part) => part[0]).slice(0, 2).join('').toUpperCase() || 'SA'
   return (
     <aside className="vv-agent-sidebar vv-admin-sidebar" aria-label="Sales Agent navigation">
@@ -982,7 +982,7 @@ function AgentSidebar({ onNavigate, onLogout, me, t, activeId }) {
               || (tab.id === 'a_leads' && ['a_lead', 'a_lead_new', 'a_log', 'a_onboard'].includes(activeId))
               || (tab.id === 'a_profile' && ['a_tasks', 'a_perms', 'a_earnings'].includes(activeId))
             return <button key={tab.id} type="button" className={cx('vv-agent-sidebar-link', selected && 'is-active')} onClick={() => onNavigate(tab.id)} aria-current={selected ? 'page' : undefined}>
-              <Icon size={19} /><span>{t(tab.k)}</span>
+              <Icon size={19} /><span>{tab.id === 'a_profile' ? 'Account settings' : t(tab.k)}</span>
             </button>
           })}
         </div>
