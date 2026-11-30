@@ -369,6 +369,18 @@
 .vv-admin-report-copy strong { color: #294455; font-size: 13px; }
 .vv-admin-report-copy small, .vv-admin-report-date { color: #8297a4; font-size: 12px; overflow-wrap: anywhere; }
 .vv-admin-reports-loading-label { display: flex; align-items: center; gap: 9px; padding: 16px 0 4px; color: #668294; font-size: 12px; font-weight: 650; }
+.vv-admin-skeleton > div { display: grid; gap: 12px; padding-top: 14px; }
+.vv-admin-skeleton-item { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 14px 8px; border-bottom: 1px solid #edf2f5; }
+.vv-admin-skeleton-item:last-child { border-bottom: 0; }
+.vv-admin-skeleton-icon { flex: none; width: 42px; height: 42px; border-radius: 12px; background: #eaf2f6; }
+.vv-admin-skeleton-copy { display: grid; flex: 1; gap: 8px; min-width: 0; }
+.vv-admin-skeleton-copy i, .vv-admin-skeleton-end { display: block; width: min(220px, 65%); height: 11px; border-radius: 999px; background: #eaf2f6; }
+.vv-admin-skeleton-copy i:nth-child(2) { width: min(140px, 45%); height: 9px; }
+.vv-admin-skeleton-copy i:nth-child(3) { width: min(300px, 85%); height: 9px; }
+.vv-admin-skeleton-end { flex: none; width: 72px; height: 25px; }
+.vv-admin-skeleton--cards .vv-admin-skeleton-item { min-height: 90px; padding: 18px; border: 1px solid #e3edf2; border-radius: 12px; background: #fbfdfe; }
+.vv-admin-skeleton-item { animation: vv-admin-loading-pulse 1.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .vv-admin-skeleton-item { animation: none; } }
 .vv-admin-report-skeleton i, .vv-verification-skeleton i { display: block; border-radius: 6px; background: #eaf2f6; animation: vv-admin-loading-pulse 1.5s ease-in-out infinite; }
 .vv-admin-report-skeleton .vv-admin-report-copy i { width: min(180px, 70%); height: 10px; }
 .vv-admin-report-skeleton .vv-admin-report-copy i + i { width: min(120px, 50%); height: 8px; }
@@ -766,6 +778,15 @@
 .vv-maintenance-actions { display: flex; justify-content: flex-end; margin-top: 18px !important; padding-top: 16px; border-top: 1px solid #edf2f5; }
 .vv-maintenance-actions > button { min-width: 130px; height: 40px; border-radius: 9px; background: #315f82; font-size: 13px; }
 .vv-maintenance-actions > button:hover { background: #254b69; }
+.vv-maintenance-layout { width: 100%; }
+.vv-admin-route .vv-maintenance-layout .vv-maintenance-panel { width: 100%; max-width: none; }
+.vv-maintenance-panel .vv-maintenance-control { margin-top: 16px !important; padding: 18px !important; border: 1px solid #e1ebf0; border-radius: 12px; background: #fbfdfe; }
+.vv-maintenance-control > div { margin: 0; }
+.vv-maintenance-version { margin-top: 18px !important; padding-top: 16px; border-top: 1px solid #e7eff3; }
+.vv-maintenance-version p { margin: 7px 0 0; color: #718896; font-size: 12px; line-height: 1.5; }
+.vv-maintenance-demo-note { margin: 16px 0 0; color: #718896; font-size: 12px; line-height: 1.5; }
+.vv-maintenance-preview { margin-top: 16px; padding: 14px; border-radius: 10px; background: #edf6fa; color: #315f82; font-size: 12px; }
+.vv-maintenance-preview p { margin: 5px 0 0; line-height: 1.5; }
 .vv-config-panel > .vv-config-entry { margin: 0 !important; padding: 16px 4px; border-bottom: 1px solid #edf2f5; }
 .vv-config-entry:last-child { border-bottom: 0; }
 .vv-config-entry-head { display: flex; align-items: flex-start; gap: 14px; }

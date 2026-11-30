@@ -99,7 +99,11 @@ export function RemoteActivity() {
       requirements: { title: r.title },
     })), [localRfqs])
   const allRfqs = useMemo(() => [...directoryRfqs, ...(rfqs.data?.rfqs || [])], [directoryRfqs, rfqs.data])
-  const count = (r, key) => (key === 'rfqs' ? (r.data ? allRfqs.length : (directoryRfqs.length || undefined)) : (r.data ? (r.data[key] || []).length : undefined))
+  // Counts are meaningful even while their panels are loading. A zero is less
+  // ambiguous than the generic "-" placeholder and keeps every tab stable.
+  const count = (r, key) => (key === 'rfqs'
+    ? (r.data ? allRfqs.length : directoryRfqs.length)
+    : (r.data ? (r.data[key] || []).length : 0))
   const tabs = [
     { id: 'bookings', label: 'Bookings', count: count(bookings, 'bookings') },
     { id: 'rfqs', label: 'RFQs', count: count(rfqs, 'rfqs') },

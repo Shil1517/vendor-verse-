@@ -21,6 +21,38 @@ import { FIELD_CATEGORY_MAP, getPopularSubcategories, matchesSearchText, vendorM
 const newKey = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`
 const deviceZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
 
+/* Public taxonomy is data from the active market, not the static demo catalogue.
+   These routes are deliberately lightweight because listing and RFQ forms read the
+   same category configuration from the API. */
+export function RemoteCategories() {
+  const nav = useNav()
+  const [query, setQuery] = useState('')
+  const categories = useLoad(() => authService.listCategories({ countryCode: 'IN' }), [])
+  const rows = (categories.data?.categories || []).filter((item) => `${item.name || ''} ${(item.subcategories || []).map((sub) => sub.name).join(' ')}`.toLowerCase().includes(query.trim().toLowerCase()))
+  return <Screen title="Categories" subtitle="Browse categories available in your market" back={false} scrollClass="vv-verification-scroll">
+    <Input label="Search categories" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search categories" />
+    {categories.loading && <Loading variant="rows" />}
+    {categories.error && <ErrorBox message={categories.error} onRetry={categories.reload} />}
+    {categories.data && <div className="space-y-3">{rows.map((item) => <Card key={item.categoryId} onClick={() => nav.go('c_category', { id: item.categoryId })}><b>{item.name}</b><p className="text-xs text-ink-500">{item.subcategories?.length || 0} subcategories · {item.lifecycle || 'Active'}</p>{item.subcategories?.length > 0 && <p className="mt-2 text-sm text-ink-600">{item.subcategories.map((sub) => sub.name).join(' · ')}</p>}</Card>)}{rows.length === 0 && <EmptyState icon={Search} title="No categories found" body="Try a different search term or change your location." />}</div>}
+  </Screen>
+}
+
+export function RemoteCategory({ params = {} }) {
+  const nav = useNav()
+  const valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(params.id || '')
+  const category = useLoad(() => valid ? authService.getCategory(params.id, { countryCode: 'IN' }) : Promise.resolve({ ok: false, message: 'Choose a category from the category directory.' }), [params.id, valid])
+  if (category.loading) return <Screen title="Category"><Loading variant="detail" /></Screen>
+  if (category.error) return <Screen title="Category"><ErrorBox message={category.error} onRetry={category.reload} /><Button onClick={() => nav.go('c_categories')}>Browse categories</Button></Screen>
+  const item = category.data?.category
+  if (!item) return <Screen title="Category"><EmptyState icon={Search} title="Category unavailable" action={<Button onClick={() => nav.go('c_categories')}>Browse categories</Button>} /></Screen>
+  const configuration = item.configuration || {}
+  return <Screen title={item.name} subtitle="Category details" back>
+    <Card><KV rows={[["Category", item.name], ["Booking modes", (configuration.bookingModes || []).join(', ') || 'Not provided'], ["Availability", (configuration.availabilityModels || []).join(', ') || 'Not provided']]} /></Card>
+    <Section title="Subcategories">{item.subcategories?.length ? item.subcategories.map((sub) => <Card key={sub.subcategoryId}><b>{sub.name}</b></Card>) : <EmptyState icon={Briefcase} title="No subcategories available" />}</Section>
+    <Section title="Category configuration"><Card><pre className="overflow-auto text-xs">{JSON.stringify(configuration, null, 2)}</pre></Card></Section>
+  </Screen>
+}
+
 /* ---------- shared formatting ---------- */
 export function minorToText(minor, currency) {
   if (minor === null || minor === undefined || !currency) return null
@@ -927,7 +959,7 @@ export function RemoteBookNew({ params = {} }) {
   const [start, setStart] = useState('')
   const [end, setEnd] = useState('')
   const [notes, setNotes] = useState('')
-  const [repeat, setRepeat] = useState(1)
+  const [repeat, setRepeat] = useState(params.mode === 'recurring' ? 4 : 1)
   const [windowId, setWindowId] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')

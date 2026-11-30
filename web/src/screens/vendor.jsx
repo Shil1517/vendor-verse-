@@ -725,7 +725,7 @@ function VendorSidebar({ active, vendor, collapsed, onNavigate }) {
         ))}
       </nav>
       <div className="vx-side-bottom">
-        <button type="button" className="vx-nav-item vx-switch-mode" title={collapsed ? "Switch to customer mode" : undefined} onClick={() => { setMe({ ...me, role: 'customer', name: me.customerName || me.name, buyerMode: false }); nav.reset('vb_home'); onNavigate?.() }}><UserRound size={16} /><span className="vx-lbl">Customer Mode</span><ChevronRight className="vx-switch-arrow" size={15} /></button>
+        <button type="button" className="vx-nav-item vx-switch-mode" title={collapsed ? "Switch to customer mode" : undefined} onClick={() => { setMe({ ...me, role: 'customer', name: me.customerName || me.name, buyerMode: false }); nav.reset('c_dash'); onNavigate?.() }}><UserRound size={16} /><span className="vx-lbl">Customer Mode</span><ChevronRight className="vx-switch-arrow" size={15} /></button>
         <div className="vx-side-user"><span className="vx-side-avatar">{initials}</span><div className="vx-lbl"><b>{displayName}</b><small>{businessSupplier ? 'Supplier' : 'Vendor'}</small></div></div>
         <button type="button" className="vx-nav-item vx-logout" title={collapsed ? 'Log out' : undefined} onClick={logout}><LogOut size={16} strokeWidth={1.85} /><span className="vx-lbl">Log out</span></button>
       </div>
@@ -758,7 +758,9 @@ const CUSTOMER_PARENT = {
   chat: 'messages',
 }
 /** Every customer page that renders inside the workspace shell (sidebar entries, their children, and pages reached from the dashboard). */
-export const CUSTOMER_WORKSPACE_IDS = [...CUSTOMER_NAV.flatMap(([, items]) => items.map(([, , id]) => id)), ...Object.keys(CUSTOMER_PARENT), 'messages', 'chat']
+// Vendor onboarding is launched from the customer workspace. Keep every step in
+// that shell so changing modes never drops the customer into the marketplace UI.
+export const CUSTOMER_WORKSPACE_IDS = [...CUSTOMER_NAV.flatMap(([, items]) => items.map(([, , id]) => id)), ...Object.keys(CUSTOMER_PARENT), 'messages', 'chat', 'v_register_type', 'v_register_svc', 'v_register_mfr', 'v_register']
 
 function CustomerSidebar({ active, collapsed, onNavigate }) {
   const nav = useNav()
@@ -796,7 +798,7 @@ function CustomerSidebar({ active, collapsed, onNavigate }) {
           </Fragment>
         ))}
       </nav>
-      <button type="button" className="vx-nav-item vx-switch-mode" title={collapsed ? "Become a vendor" : undefined} onClick={() => { nav.go('v_register_type'); onNavigate?.() }}><Store size={16} /><span className="vx-lbl">Become a vendor</span></button>
+      <button type="button" className={cx('vx-nav-item vx-switch-mode', active === 'v_register_type' && 'is-active')} title={collapsed ? "Become a vendor" : undefined} onClick={() => { nav.go('v_register_type'); onNavigate?.() }}><Store size={16} /><span className="vx-lbl">Become a vendor</span></button>
       <div className="vx-customer-account"><span className="vx-customer-account-avatar">{(me.name || 'Customer').split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</span><span className="vx-customer-account-copy"><b>{me.name || 'Customer'}</b><small>Customer</small></span></div>
       <button type="button" className="vx-nav-item vx-logout" title={collapsed ? 'Log out' : undefined} onClick={logout}><LogOut size={15} strokeWidth={1.85} aria-hidden="true" /><span className="vx-lbl">Log out</span></button>
     </aside>

@@ -705,7 +705,6 @@ export function CustomerSettings() {
           <Toggle label="Quotation alerts" on={prefs.quotes} onChange={P('quotes')} />
           <Toggle label="Offers & promotions" on={prefs.promos} onChange={P('promos')} />
         </Card>
-        <Banner tone="blue" title="More channels coming">Email, SMS, push and WhatsApp alerts will be enabled once providers are ready.</Banner>
       </Section>
       <Section title="Active sessions">
         <Group>{sessions.map((s, i) => <ListRow key={s.id} icon={Smartphone} tone="slate" title={s.d} subtitle={s.w} last={i === sessions.length - 1} right={i > 0 ? <button onClick={() => { setSessions(sessions.filter((x) => x.id !== s.id)); toast('Signed out of device') }} className="text-[13px] font-bold text-red-600">Sign out</button> : <Badge tone="green">Current</Badge>} />)}</Group>

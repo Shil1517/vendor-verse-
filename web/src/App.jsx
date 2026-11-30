@@ -151,7 +151,7 @@ function ScreenHost({ onMenu }) {
   const persistentShell = workspaceRoute || agentWorkspaceRoute || adminWorkspaceRoute
   const shellKey = workspaceRoute ? `workspace-${businessWorkspaceRoute ? 'business' : customerWorkspaceRoute ? 'customer' : 'vendor'}` : nav.depth + nav.id
   return (
-    <div key={shellKey} className={cx('h-full min-w-0', formRoute && 'vv-form-route', nav.id === 'v_register' && 'vv-vendor-register-route', !persistentShell && (nav.dir === 'push' ? 'animate-slide-in' : 'animate-fade-in'), customerRoute && 'vv-customer-route', customerPortalRoute && 'vv-customer-portal', ['c_explore', 'v_explore', 'c_explore_suppliers', 'vb_explore'].includes(nav.id) && 'vv-explore-route',           ['c_explore_suppliers', 'vb_explore'].includes(nav.id) && 'vv-supplier-route', nav.id === 'v_dash' && 'vv-vendor-dashboard-route', workspaceRoute && 'vv-vendor-workspace-route', businessWorkspaceRoute && 'vv-business-workspace-route', agentWorkspaceRoute && 'vv-agent-route', adminWorkspaceRoute && 'vv-admin-route', ['v_profile', 'v_reviews', 'v_verify', 'v_perf'].includes(nav.id) && 'vv-vendor-detail-route', vendorMessagesRoute && 'vv-vendor-message-route')}>
+    <div key={shellKey} className={cx('h-full min-w-0', formRoute && 'vv-form-route', nav.id === 'v_register' && 'vv-vendor-register-route', nav.id === 'v_register_type' && 'vv-vendor-type-route', !persistentShell && (nav.dir === 'push' ? 'animate-slide-in' : 'animate-fade-in'), customerRoute && 'vv-customer-route', customerPortalRoute && 'vv-customer-portal', ['c_explore', 'v_explore', 'c_explore_suppliers', 'vb_explore'].includes(nav.id) && 'vv-explore-route',           ['c_explore_suppliers', 'vb_explore'].includes(nav.id) && 'vv-supplier-route', nav.id === 'v_dash' && 'vv-vendor-dashboard-route', workspaceRoute && 'vv-vendor-workspace-route', businessWorkspaceRoute && 'vv-business-workspace-route', agentWorkspaceRoute && 'vv-agent-route', adminWorkspaceRoute && 'vv-admin-route', ['v_profile', 'v_reviews', 'v_verify', 'v_perf'].includes(nav.id) && 'vv-vendor-detail-route', vendorMessagesRoute && 'vv-vendor-message-route')}>
       {workspaceRoute ? <VendorWorkspace variant={businessWorkspaceRoute ? 'business' : customerWorkspaceRoute ? 'customer' : 'vendor'} header={businessWorkspaceRoute ? ({ onWorkspaceToggle, mobile, mobileOpen, collapsed }) => <WebHeader onMenu={onMenu} hideTabs workspaceHeader blueBrand workspaceToggle={onWorkspaceToggle} workspaceMobile={mobile} workspaceMobileOpen={mobileOpen} workspaceCollapsed={collapsed} /> : undefined}><C key={nav.depth + nav.id} params={nav.params || {}} /></VendorWorkspace> : <C params={nav.params || {}} />}
     </div>
   )
@@ -830,17 +830,9 @@ function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme =
   const [headerLanguage, setHeaderLanguage] = useState(lang)
   const [headerSearch, setHeaderSearch] = useState(nav.params?.q || '')
   const [authDialog, setAuthDialog] = useState(null)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const accountHome = me.role === 'customer' || !me.role ? 'c_dash' : HOME[me.role] || 'c_dash'
   useEffect(() => setHeaderSearch(nav.params?.q || ''), [nav.id, nav.params?.q])
   useEffect(() => setHeaderLanguage(lang), [lang])
-  useEffect(() => { setMobileMenuOpen(false) }, [nav.id])
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)')
-    const onChange = (event) => { if (event.matches) setMobileMenuOpen(false) }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
   useEffect(() => {
     const open = (event) => setAuthDialog({
       mode: event.detail?.mode === 'signup' ? 'signup' : 'signin',
@@ -905,7 +897,6 @@ function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme =
       {mockMarketplaceHeader && marketplaceAnnouncement && <div className="vv-mock-announcement">Discover and work with verified vendors worldwide.</div>}
       <div className="mx-auto flex h-[72px] max-w-[1600px] items-center gap-3 px-4 sm:px-7 lg:px-10">
         {mockMarketplaceHeader ? <>
-          <button type="button" className="vv-mock-menu-btn" aria-label="Open navigation menu" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}><Menu size={20} aria-hidden="true" /></button>
           <button onClick={() => nav.reset('c_home')} className="vv-mock-brand" aria-label="VendorVerse home"><img src="/vendorverse-logo.png" alt="VendorVerse" className="vv-mock-brand-logo" /></button>
           <NavbarProductSearch
             value={headerSearch}
@@ -953,7 +944,6 @@ function WebHeader({ onMenu, hideTabs, workspaceHeader = false, workspaceTheme =
       </div>
       {mockMarketplaceHeader && marketplaceCategories && <nav className="vv-mock-category-nav" aria-label="Categories"><div className="vv-category-nav-items"><div className="vv-category-menu"><button type="button" className={cx('vv-category-home-btn', nav.id === 'c_home' && 'is-active')} aria-label="Home" title="Home" aria-current={nav.id === 'c_home' ? 'page' : undefined} onClick={() => nav.reset('c_home')}><Home size={16} aria-hidden="true" /></button></div><div className="vv-category-nav-links">{MARKETPLACE_CATEGORIES.map(([label, group]) => <button key={group} className={cx(nav.id === 'c_explore' && nav.params?.group === group && 'is-active')} onClick={() => nav.go('c_explore', { group, mode: 'vendors' })}><span>{label}</span></button>)}</div><div className="vv-mock-mobile-utils">{renderMarketplaceLanguage()}{renderMarketplaceLocation()}</div></div></nav>}
       <div className="sr-only" aria-live="polite">{screen.title}</div>
-      {mockMarketplaceHeader && <MarketplaceMobileDrawer open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} nav={nav} me={me} setMe={setMe} threads={threads} toast={toast} accountHome={accountHome} onOpenAuth={(mode, role, extra = {}) => setAuthDialog({ mode, role, ...extra })} renderLocation={renderMarketplaceLocation} renderLanguage={renderMarketplaceLanguage} />}
       <LocationDialog open={locationOpen} onClose={() => setLocationOpen(false)} />
       {authDialog && <MarketplaceAuthDialog mode={authDialog.mode} initialRole={authDialog.role} next={authDialog.next} nextParams={authDialog.nextParams} onClose={() => setAuthDialog(null)} onChangeMode={(mode) => setAuthDialog((current) => ({ ...current, mode }))} />}
     </header>

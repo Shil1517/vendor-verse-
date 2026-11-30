@@ -5660,7 +5660,47 @@ html[data-theme] .vv-vendor-workspace.vx-shell :is(.vx-side, .vx-top, .vx-panel,
 .vv-customer-route .vv-vendor-workspace .vx-customer-account { margin: auto 0 8px; padding: 7px 10px; }
 .vv-customer-route.vv-vendor-workspace-route .vv-screen-layout .vv-customer-dashboard-scroll > div:not(.vv-profile-page):not(.vv-profile-edit-page) { max-width: none !important; width: 100% !important; }
 .vv-customer-route :is(.vv-cdash-activity, .vv-cdash-actions-panel) { padding: clamp(22px, 2vw, 32px); }
-.vv-customer-route :is(.vv-cdash-stat, .vv-customer-dashboard .vv-customer-dashboard-stat) { min-height: 180px; padding: 20px !important; }
+.vv-customer-route :is(.vv-cdash-stat, .vv-customer-dashboard .vv-customer-dashboard-stat) {
+  min-height: 96px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px !important;
+  border-color: #dbe8f1;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbfe 100%);
+}
+.vv-customer-route :is(.vv-cdash-stat, .vv-customer-dashboard .vv-customer-dashboard-stat)::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: #2563eb;
+  opacity: .78;
+}
+.vv-customer-route .vv-cdash-stat-icon { width: 38px; height: 38px; border-radius: 11px; }
+.vv-customer-route .vv-cdash-stat-label { order: 2; color: #496b85; font-size: 13px; font-weight: 700; }
+.vv-customer-route .vv-cdash-stat-value { order: 3; margin-left: auto; color: #173c58; font-size: 28px; }
+
+/* Compact metric cards: retain the dashboard-card hierarchy without turning
+   the metrics into dense list rows. */
+.vv-customer-route :is(.vv-cdash-stat, .vv-customer-dashboard .vv-customer-dashboard-stat) {
+  min-height: 124px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 15px 16px !important;
+  border-color: #e0eaf1;
+  background: #fff;
+}
+.vv-customer-route :is(.vv-cdash-stat, .vv-customer-dashboard .vv-customer-dashboard-stat)::after { display: none; }
+.vv-customer-route .vv-cdash-stat-icon { width: 34px; height: 34px; border-radius: 10px; }
+.vv-customer-route .vv-cdash-stat-value { order: 1; margin: 2px 0 0; color: #173c58; font-size: 27px; line-height: 1; }
+.vv-customer-route .vv-cdash-stat-label { order: 2; color: #54728e; font-size: 12px; font-weight: 700; }
+.vv-customer-route .vv-cdash-stat:hover { border-color: #b8d0e4; background: #fbfdff; box-shadow: 0 7px 18px rgba(26,63,93,.06); }
 .vv-customer-route :is(.vv-cdash-action, .vv-customer-dashboard .vv-customer-dashboard-action) { min-height: 100px; padding: 18px !important; }
 .vv-customer-route .vv-cdash-section-head h2 { font-size: 20px; }
 .vv-customer-route .vv-cdash-section-head p { font-size: 14px; }

@@ -67,10 +67,13 @@ vendor-verse-/
 
 The NestJS bootstrap and active modules are in `backend/src/`. The implemented
 feature slices include auth/accounts, geography, taxonomy, vendor onboarding,
-listings/availability, files, notifications, vendor verification, vendor roles
-and RFQs/quotes. Booking, contract and purchase-order API modules remain
-unimplemented; the architecture folders under `backend/modules/` remain planned
-module boundaries.
+listings/availability, files, notifications, vendor verification, vendor roles,
+RFQs/quotes, bookings, contracts and purchase orders. The client-facing booking
+module is `backend/src/remote-bookings/`; `backend/src/bookings/` remains for
+the RFQ accepted-terms handoff until the overlapping APIs are reconciled. See
+[11-booking-flows.md](11-booking-flows.md) for the role journeys and current
+limits. The architecture folders under `backend/modules/` remain planned module
+boundaries.
 
 ## 3. Backend modules and the features they own
 
@@ -179,6 +182,7 @@ Rules:
 
 | Date & time (YYYY-MM-DD HH:MM, local) | Updated by | Change | Reason |
 |---|---|---|---|
+| 2026-11-30 15:59 | Amit | Modified: active transaction module inventory | Correct stale booking implementation wording and link the implemented booking-flow guide. |
 | 2026-11-13 14:15 | Sahil Soni | Modified: active backend module status | Search module added under `backend/src/search/` (universal search, D-025); it reuses `discover/` for public results. |
 | 2026-11-13 13:36 | Sahil Soni | Modified: booking module location | Our booking module is now `backend/src/remote-bookings/`; `backend/src/bookings/` belongs to the RFQ handoff API. |
 | 2026-11-13 12:44 | Amit | Modified: active transaction module inventory | Record the booking, contract and purchase-order API implementation and clarify that payment APIs are excluded from this slice. |
