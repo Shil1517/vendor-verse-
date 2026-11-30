@@ -319,6 +319,12 @@
 .vv-admin-overview-card > strong { margin-top: 13px; color: #203b4d; font-size: 26px; line-height: 1; }
 .vv-admin-overview-card-label { margin-top: 6px; color: #496272; font-size: 13px; font-weight: 650; }
 .vv-admin-overview-card-note { margin-top: 6px; color: #8a9da8; font-size: 11px; }
+.vv-admin-overview-loading-badge { display: flex; align-items: center; gap: 7px; }
+.vv-admin-overview-loading-badge .vv-admin-roles-spinner { width: 14px; height: 14px; }
+.vv-admin-overview-skeleton-count, .vv-admin-overview-skeleton-note { display: block; border-radius: 999px; background: #e8f0f4; animation: vv-admin-loading-pulse 1.5s ease-in-out infinite; }
+.vv-admin-overview-skeleton-count { width: 34px; height: 26px; margin-top: 13px; }
+.vv-admin-overview-skeleton-note { width: 76px; height: 11px; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .vv-admin-overview-skeleton-count, .vv-admin-overview-skeleton-note { animation: none; } }
 .vv-admin-overview-empty { padding: 18px 0; color: #718896; font-size: 13px; }
 .vv-admin-audit-link { display: flex; width: 100%; align-items: center; gap: 13px; padding: 16px 18px; border: 1px solid #e0e9ee; border-radius: 14px; background: #fff; color: #315f82; text-align: left; }
 .vv-admin-audit-link:hover { border-color: #abc8d7; background: #fafdff; }
@@ -362,6 +368,25 @@
 .vv-admin-report-copy { display: grid; flex: 1; min-width: 0; gap: 4px; }
 .vv-admin-report-copy strong { color: #294455; font-size: 13px; }
 .vv-admin-report-copy small, .vv-admin-report-date { color: #8297a4; font-size: 12px; overflow-wrap: anywhere; }
+.vv-admin-reports-loading-label { display: flex; align-items: center; gap: 9px; padding: 16px 0 4px; color: #668294; font-size: 12px; font-weight: 650; }
+.vv-admin-report-skeleton i, .vv-verification-skeleton i { display: block; border-radius: 6px; background: #eaf2f6; animation: vv-admin-loading-pulse 1.5s ease-in-out infinite; }
+.vv-admin-report-skeleton .vv-admin-report-copy i { width: min(180px, 70%); height: 10px; }
+.vv-admin-report-skeleton .vv-admin-report-copy i + i { width: min(120px, 50%); height: 8px; }
+.vv-admin-report-skeleton-date { width: 86px; height: 9px; }
+.vv-verification-skeleton-grid { margin-top: 12px; }
+.vv-verification-skeleton-head { display: flex; justify-content: space-between; gap: 16px; }
+.vv-role-review-skeleton-heading { flex: 1; min-width: 0; }
+.vv-verification-skeleton > div:nth-child(2) > i:first-child { width: 120px; height: 10px; margin-bottom: 8px; }
+.vv-verification-skeleton-head > div { flex: 1; display: grid; gap: 8px; }
+.vv-verification-skeleton-head > div i:first-child { width: 45%; height: 13px; }
+.vv-verification-skeleton-head > div i:last-child { width: 32%; height: 9px; }
+.vv-verification-skeleton-head > i { width: 76px; height: 25px; border-radius: 999px; }
+.vv-verification-skeleton-evidence { height: 38px; }
+.vv-verification-skeleton > div:nth-child(3) > i:first-child { width: 90px; height: 10px; margin-bottom: 8px; }
+.vv-verification-skeleton-field { height: 66px; }
+.vv-verification-skeleton-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.vv-verification-skeleton-actions i { width: 82px; height: 35px; }
+@media (prefers-reduced-motion: reduce) { .vv-admin-report-skeleton i, .vv-verification-skeleton i { animation: none; } }
 @media (max-width: 600px) { .vv-admin-reports-panel { padding: 17px; } .vv-admin-report-date { display: none; } }
 /* Vendor verification queue */
 .vv-admin-route .vv-screen-layout:has(.vv-verification-scroll), .vv-admin-route .vv-screen-layout:has(.vv-verification-scroll) > header, .vv-admin-route .vv-verification-scroll { background: #f4f7f9; }
@@ -442,6 +467,11 @@
 .vv-role-catalogue-row-docs p { margin: 4px 0 0; color: #607b8a; font-size: 12px; line-height: 1.45; }
 .vv-role-catalogue-row > button { min-height: 34px; height: auto; padding: 7px 11px; border: 1px solid #d5e4ec; border-radius: 8px; background: #fff; color: #315f82; font-size: 12px; box-shadow: none; }
 .vv-role-catalogue-row > button:hover { background: #f2f7fa; border-color: #a9c5d5; }
+.vv-role-catalogue-skeleton i { display: block; width: 80px; height: 11px; border-radius: 6px; background: #eaf2f6; animation: vv-admin-loading-pulse 1.5s ease-in-out infinite; }
+.vv-role-catalogue-skeleton div i + i { width: 65%; height: 9px; margin-top: 9px; }
+.vv-role-catalogue-skeleton > div:nth-child(2) i:first-child { width: 120px; max-width: 100%; }
+.vv-role-catalogue-skeleton > i { width: 60px; height: 28px; }
+@media (prefers-reduced-motion: reduce) { .vv-role-catalogue-skeleton i { animation: none; } }
 @media (max-width: 1150px) { .vv-role-catalogue-row { grid-template-columns: minmax(0, 1fr) auto auto; } .vv-role-catalogue-row-docs { grid-column: 1 / -1; grid-row: 2; } }
 @media (max-width: 480px) { .vv-role-catalogue-row { gap: 8px; } .vv-role-catalogue-row-title .vv-verification-avatar { display: none; } }
 /* Keep the creation form in view while browsing the catalogue on desktop. */
@@ -491,6 +521,23 @@
   .vv-admin-route .vv-role-catalogue-scroll > div, .vv-admin-route .vv-role-catalogue-scroll .vv-role-review-content { height: auto; min-height: max-content; overflow: visible; }
   .vv-role-catalogue-layout { height: auto; min-height: 500px; }
   .vv-role-catalogue-list { height: 500px; }
+}
+
+/* Let the entire catalogue scroll together, including on shorter screens. */
+.vv-admin-route .vv-role-catalogue-scroll { overflow-y: auto !important; }
+.vv-admin-route .vv-role-catalogue-scroll > div, .vv-admin-route .vv-role-catalogue-scroll .vv-role-review-content { height: auto; min-height: 0; overflow: visible; }
+.vv-admin-route .vv-role-catalogue-scroll .vv-role-review-content { display: grid; }
+.vv-role-catalogue-layout { height: auto; min-height: 0; align-items: start; }
+.vv-role-catalogue-layout > .vv-role-catalogue-create { position: static; height: auto; max-height: none; overflow: visible; }
+.vv-role-catalogue-list { display: block; height: auto; min-height: 0; max-height: none; overflow: visible; }
+.vv-role-catalogue-rows { overflow: visible; }
+
+@media (min-width: 901px) {
+  .vv-role-catalogue-layout { align-items: start; }
+  .vv-role-catalogue-layout > .vv-role-catalogue-create { position: sticky; top: 12px; }
+  .vv-role-catalogue-list { display: flex; flex-direction: column; max-height: calc(100dvh - 220px); min-height: 300px; overflow: hidden; }
+  .vv-role-catalogue-list-heading { flex: none; }
+  .vv-role-catalogue-rows { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #bfd2dc transparent; }
 }
 /* Company verification */
 .vv-company-review-panel { padding: 22px; border: 1px solid #dfe9ef; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px rgba(42,75,96,.04); }

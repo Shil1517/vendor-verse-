@@ -1,4 +1,3 @@
-import { AdminLoading } from './admin-loading.jsx'
 import { validateReviewDecision } from '../services/verification.js'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -239,7 +238,7 @@ function RemoteAdminVerificationQueue() {
       <div className="vv-verification-notice"><ShieldCheck size={18} /><div><strong>Verification review</strong><p>Each decision requires a reason and is recorded in the audit log.</p></div></div>
       <div className="vv-verification-filters"><Chips scroll={false} value={status} onChange={setStatus} options={[{ id: 'submitted', label: 'Submitted' }, { id: 'in_review', label: 'In review' }, { id: 'info_requested', label: 'Info requested' }, { id: 'approved', label: 'Approved' }, { id: 'rejected', label: 'Rejected' }, { id: '', label: 'All' }]} /></div>
       {error && <Banner tone="red" title="Verification request failed">{error}</Banner>}
-      {loading && <AdminLoading label="Loading review queue" variant="cards" />}
+      {loading && <div role="status" aria-label="Loading review queue"><div className="vv-verification-grid vv-verification-skeleton-grid" aria-hidden="true">{Array.from({ length: 2 }, (_, i) => <div className="vv-verification-card vv-verification-skeleton" key={i}><div className="vv-verification-skeleton-head"><div><i /><i /></div><i /></div><i className="vv-verification-skeleton-evidence" /><div><i /><i className="vv-verification-skeleton-field" /></div><div className="vv-verification-skeleton-actions"><i /><i /><i /><i /></div></div>)}</div></div>}
       <div className="vv-verification-grid">{items.map((item) => (
         <Card key={item.id} className="vv-verification-card">
           <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-sm font-bold">{item.level} · Vendor {item.vendorId}</p><p className="mt-1 text-xs text-ink-500">Submitted {new Date(item.submittedAt).toLocaleString()}</p></div><StatusBadge s={item.status} /></div>

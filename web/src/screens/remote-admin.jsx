@@ -1,4 +1,3 @@
-import { AdminLoading } from './admin-loading.jsx'
 import { ArrowRight, ClipboardCheck, FileClock, FileText, Info } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Banner, Button, Card, EmptyState, Input, Screen, Section } from '../ui.jsx'
@@ -57,7 +56,10 @@ export function RemoteAdminDashboard() {
   const activeCount = counts.filter(([, value]) => Number(value) > 0).length
   return <Screen title="Operations overview" subtitle="A clear view of your marketplace operations" back={false} scrollClass="vv-admin-overview-scroll">
     <div className="vv-admin-overview">
-      {resource.loading ? <AdminLoading label="Loading overview" variant="cards" /> : <State resource={resource} />}
+      {resource.loading ? <section className="vv-admin-overview-section" role="status" aria-label="Loading overview">
+        <div className="vv-admin-overview-section-head"><div><h2>Operational queues</h2><p>Current counts across your marketplace</p></div><span className="vv-admin-overview-loading-badge"><span className="vv-admin-roles-spinner" aria-hidden="true" /> Loading</span></div>
+        <div className="vv-admin-overview-grid" aria-hidden="true">{Object.values(links).map(([label]) => <div className="vv-admin-overview-card vv-admin-overview-skeleton" key={label}><span className="vv-admin-overview-card-top"><span className="vv-admin-overview-card-icon"><ClipboardCheck size={18} /></span><ArrowRight size={16} /></span><span className="vv-admin-overview-skeleton-count" /><span className="vv-admin-overview-card-label">{label}</span><span className="vv-admin-overview-skeleton-note" /></div>)}</div>
+      </section> : <State resource={resource} />}
       {resource.data && <section className="vv-admin-overview-section" aria-labelledby="admin-work-title">
         <div className="vv-admin-overview-section-head"><div><h2 id="admin-work-title">Operational queues</h2><p>Current counts across your marketplace</p></div><span>{activeCount} with activity</span></div>
         {counts.length ? <div className="vv-admin-overview-grid">{counts.map(([key, value]) => {
@@ -265,7 +267,7 @@ export function RemoteAdminReports() {
       <div className="vv-admin-reports-notice"><Info size={18} /><div><strong>Analytics and exports</strong><p>Detailed analytics and exports are not available in the live API yet.</p></div></div>
       <section className="vv-admin-reports-panel" aria-labelledby="admin-reports-title">
         <div className="vv-admin-reports-heading"><div><h2 id="admin-reports-title">Submitted reports</h2><p>Reports received from marketplace users</p></div>{reports.data && <span>{reports.data.items?.length || 0} total</span>}</div>
-        {reports.loading ? <AdminLoading label="Loading reports" /> : <State resource={reports} />}
+        {reports.loading ? <div className="vv-admin-reports-loading" role="status" aria-label="Loading reports"><div aria-hidden="true">{Array.from({ length: 3 }, (_, i) => <div className="vv-admin-report-row vv-admin-report-skeleton" key={i}><span className="vv-admin-report-icon"><FileText size={19} /></span><span className="vv-admin-report-copy"><i /><i /></span><i className="vv-admin-report-skeleton-date" /><ArrowRight size={17} /></div>)}</div></div> : <State resource={reports} />}
         {reports.data?.items?.map((report) => <button type="button" className="vv-admin-report-row" key={report.id} onClick={() => nav.go('ad_cases')}><span className="vv-admin-report-icon"><FileText size={19} /></span><span className="vv-admin-report-copy"><strong>{report.reason}</strong><small>{report.targetType} ? {report.targetId}</small></span><span className="vv-admin-report-date">{date(report.createdAt)}</span><ArrowRight size={17} /></button>)}
         {reports.data?.items?.length === 0 && <div className="vv-admin-reports-empty"><span className="vv-admin-report-icon"><FileText size={23} /></span><h3>No reports yet</h3><p>Reports submitted by marketplace users will appear here.</p></div>}
       </section>
